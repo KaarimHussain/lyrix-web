@@ -48,7 +48,7 @@ async function Code({ code, lang = "tsx" }: { code: string; lang?: string }) {
     });
     return (
         <div
-            className="rounded-xl border border-border overflow-x-auto text-sm font-mono [&>pre]:p-4 [&>pre]:font-mono [&>pre]:!bg-secondary-foreground"
+            className="rounded-xl border border-border overflow-x-auto text-sm font-mono [&>pre]:p-4 [&>pre]:font-mono [&>pre]:bg-secondary-foreground!"
             dangerouslySetInnerHTML={{ __html: html }}
         />
     );
@@ -57,10 +57,8 @@ async function Code({ code, lang = "tsx" }: { code: string; lang?: string }) {
 // ---- section (RSC — no "use client") ----
 export async function SolutionSection() {
     return (
-        <section className="relative py-24 md:py-32 bg-background">
+        <section className="relative py-10 md:py-20 bg-background">
             <div className="container-layout">
-                <hr className="border-border mb-16 md:mb-24" />
-
                 <div className="flex flex-col items-start gap-4 mb-10">
                     <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
                         02 / HOW IT WORKS

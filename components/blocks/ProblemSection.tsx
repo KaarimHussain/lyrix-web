@@ -43,7 +43,7 @@ const problems = [
 
 export function ProblemSection() {
     return (
-        <section className="relative py-24 md:py-32 bg-background">
+        <section className="relative py-10 md:py-20 bg-background">
             <div className="container-layout">
                 <hr className="border-border mb-16 md:mb-24" />
 
@@ -109,7 +109,7 @@ export function ProblemSection() {
                     transition={{ duration: 0.5, delay: 0.7 }}
                     className="flex items-center gap-4"
                 >
-                    <div className="h-[1px] w-12 bg-border" />
+                    <div className="h-px w-12 bg-border" />
                     <p className="text-primary font-medium tracking-tight">Lyrix is the alternative.</p>
                 </motion.div>
             </div>

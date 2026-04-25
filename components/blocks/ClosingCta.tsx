@@ -7,7 +7,7 @@ import Link from "next/link";
 export function ClosingCta() {
     return (
         <section
-            className="relative py-32 md:py-48 overflow-hidden flex flex-col items-center justify-center border-t border-white/5"
+            className="relative py-10 md:py-20 overflow-hidden flex flex-col items-center justify-center border-t border-white/5"
             style={{ backgroundColor: "oklch(0.13 0.01 85)", color: "oklch(0.98 0.01 85)" }}
         >
 

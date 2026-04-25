@@ -36,9 +36,8 @@ const roadmapPhases = [
 
 export function RoadmapTeaser() {
     return (
-        <section className="relative py-24 md:py-32 bg-background">
+        <section className="relative py-10 md:py-20 bg-background">
             <div className="container-layout">
-                <hr className="border-border mb-16 md:mb-24" />
 
                 <div className="flex flex-col items-start gap-4 mb-16">
                     <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">

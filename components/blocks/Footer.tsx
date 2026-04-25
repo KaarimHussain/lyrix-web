@@ -6,7 +6,7 @@ import Link from "next/link";
 export function Footer() {
     return (
         <footer
-            className="relative pt-24 pb-8 overflow-hidden flex flex-col items-center border-t border-white/5"
+            className="relative pt-10 pb-8 overflow-hidden flex flex-col items-center"
             style={{ backgroundColor: "oklch(0.13 0.01 85)", color: "oklch(0.98 0.01 85)" }}
         >
 

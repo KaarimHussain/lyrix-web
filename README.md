@@ -1,100 +1,152 @@
 # Lyrix
 
-**Lyrix** is a Developer Focused and Friendly CMS tool where devs can create websites or apps using Lyrix Features.
+Lyrix is an open-source, code-first visual CMS and block editor for Next.js. It is built for teams who want the speed of a visual editor without giving up ownership of their React components, page structure, data, and deployment pipeline.
 
-Unlike other CMS platforms where you fight with abstractions, Lyrix lets you own your content as much as you own your code! You define blocks directly in JavaScript or TypeScript, and pages are composed visually using those blocks, while remaining fully owned, versioned, and rendered inside your Next.js application.
-
-Lyrix is inspired by the idea of Gutenberg, but designed specifically for modern Next.js workflows and developer-first teams.
-
----
+The current repository is the Lyrix web platform: marketing pages, feature pages, authentication, dashboard workflows, project APIs, docs routes, and MongoDB-backed product foundations. The CLI/starter-template phase is the next major milestone.
 
 ## Why Lyrix?
 
-Other CMS platforms introduce:
-- Complex schemas
-- Vendor lock-in
-- Indirection between code and content
-- A nightmare when creating plugins
+Traditional CMS platforms often add a layer between developers and the product they are building. Lyrix takes a developer-first approach:
 
-Lyrix takes a different approach, where creating a plugin is as easy as creating a TS or JS Function!
+- Blocks are real code, not opaque vendor widgets.
+- Pages are structured data that can be rendered inside a Next.js app.
+- Plugins are designed to feel like writing TypeScript or JavaScript functions.
+- Rendering stays framework-native instead of relying on iframe previews or runtime hacks.
 
-- **Blocks are code**
-- **Pages are data**
-- **Rendering is native to Next.js**
+## Current Features
 
-A true Developer Friendly CMS. No proprietary pipelines.
+- Public marketing site and feature pages for Lyrix AI, Renderer, Plugin Engine, Studio, Team Sync, and Visual Editor.
+- Next.js App Router application using React, TypeScript, and Tailwind CSS.
+- NextAuth authentication with credentials and OAuth support.
+- Email verification, OTP, forgot-password, and reset-password flows.
+- MongoDB/Mongoose data layer for users, accounts, projects, OTPs, and recent activity.
+- Dashboard with project listing, search, pagination, stats, project status actions, quick actions, and recent activity.
+- Project CRUD APIs with authenticated ownership checks.
+- Dashboard project cache using session storage, a 15-minute refresh policy, manual refresh, and cache invalidation after mutations.
+- Reusable UI primitives and product sections under `components/`.
+- SEO metadata, Open Graph image handling, and JSON-LD metadata.
 
----
+## Tech Stack
 
-## Core Concepts
+- Next.js 16
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- NextAuth 5 beta
+- MongoDB and Mongoose
+- Nodemailer
+- Lucide React
+- Framer Motion
 
-### Code-First Blocks
-Blocks are simple JavaScript or TypeScript definitions:
+## Getting Started
 
-- Written and versioned in Git
-- Typed and reusable
-- Rendered using real React components
+Install dependencies:
 
-### Visual Composition
-Pages are built visually by arranging blocks, without losing control over code or structure.
+```bash
+npm install
+```
 
-### Framework-Native Rendering
-Lyrix renders directly inside Next.js:
-- App Router–friendly
-- No iframe previews
-- No runtime hacks
+Create a local environment file:
 
----
+```bash
+cp .env.local.example .env.local
+```
 
-## What Lyrix Is Not
+If an example file is not available yet, create `.env.local` and provide the variables listed below.
 
-- Not a traditional, restrictive CMS
-- Not a low-code website builder
-- Not a hosted platform (by default)
+Run the development server:
 
-Lyrix is a **developer tool**, first and foremost.
+```bash
+npm run dev
+```
 
----
+Open the app at:
+
+```text
+http://localhost:3000
+```
+
+## Environment Variables
+
+The app expects these variables for the current auth, database, and email flows:
+
+```bash
+MONGODB_URI=
+AUTH_SECRET=
+AUTH_URL=
+AUTH_GOOGLE_ID=
+AUTH_GOOGLE_SECRET=
+SMTP_HOST=
+SMTP_PORT=
+SMTP_SECURE=
+SMTP_USER=
+SMTP_PASS=
+SMTP_FROM=
+```
+
+## Available Scripts
+
+```bash
+npm run dev      # Start the local Next.js dev server
+npm run build    # Build the production app
+npm run start    # Start the production server
+npm run lint     # Run ESLint
+```
+
+## Project Structure
+
+```text
+app/
+  (main)/              Public site, feature pages, auth pages, pricing, roadmap
+  api/                 Auth, project, settings, and recent activity API routes
+  dashboard/           Authenticated product dashboard
+  docs/                Documentation routes
+components/
+  blocks/              Marketing and feature page sections
+  dashboard/           Dashboard-specific UI
+  docs/                Documentation navigation
+  providers/           Session and notification providers
+  ui/                  Reusable UI primitives
+lib/
+  services/            Server-side service helpers
+  mongodb.ts           MongoDB adapter connection
+  mongoose.ts          Mongoose connection
+models/                Mongoose models
+public/                Static assets
+```
+
+## API Surface
+
+Current authenticated project endpoints include:
+
+- `GET /api/projects` - list projects with search, status filtering, pagination, and dashboard stats.
+- `POST /api/projects` - create a new project.
+- `GET /api/projects/[id]` - load a single owned project.
+- `PATCH /api/projects/[id]` - update project metadata, status, and options.
+- `DELETE /api/projects/[id]` - delete an owned project.
+- `GET /api/activity/recent` - load recent dashboard activity.
 
 ## Project Status
 
-🚧 **Early development**
+Lyrix is in early active development. The web platform foundation is in place, and the next major focus is the CLI and starter-template workflow.
 
-Lyrix is currently in active development. APIs and internal structures may change as the project evolves.
+The planned CLI experience is:
 
----
-
-## Planned Features
-
-- Block registry and runtime renderer
-- Visual editor for composing pages
-- JSON-based page serialization
-- Next.js App Router support
-- Optional plugin system
-- Playground and examples
-
----
-
-## Repository Structure (Planned)
-
-```text
-lyrix/
- ├─ packages/
- │   ├─ core        # block definitions, schemas, shared types
- │   ├─ renderer    # Next.js runtime renderer
- │   └─ editor      # visual editor (React)
- ├─ apps/
- │   └─ playground  # demo Next.js app
- ├─ docs/
- └─ examples/
-
+```bash
+npx create-lyrix-app <project-name>
 ```
+
+The first CLI milestone should introduce a dedicated `lyrix-cli` package, a minimal `new` command, template copying, placeholder replacement, dependency installation, and clear post-create instructions.
+
+See `LYRIX_PROJECT_STATUS.md` for the current execution plan and milestone breakdown.
+
 ## Philosophy
 
-Lyrix is built around a core philosophy:
-> You own your content as much as you own your code!
+Lyrix is built around a simple idea:
 
-In other CMS platforms, creating a plugin is a nightmare. In Lyrix, creating a plugin is as easy as creating a TS or JS Function! If you believe a CMS should be developer-focused and friendly, Lyrix is for you.
+> You own your content as much as you own your code.
+
+The goal is to make visual editing, AI-assisted composition, and plugin workflows feel native to modern Next.js development instead of bolted on from the outside.
 
 ## License
 
@@ -102,5 +154,4 @@ MIT
 
 ## Contributing
 
-Contributions, ideas, and discussions are welcome.
-More details coming soon.
+Contributions, ideas, and discussions are welcome. More detailed contributor docs will be added as the CLI and package structure settle.

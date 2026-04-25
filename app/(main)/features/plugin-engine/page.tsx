@@ -9,7 +9,7 @@ export default function PluginEnginePage() {
   return (
     <main className="flex min-h-[50vh] flex-col bg-background text-foreground selection:bg-amber-500/20 selection:text-amber-700">
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex flex-col items-center justify-center overflow-hidden border-b border-border/50 pb-16">
+      <section className="relative min-h-[70vh] flex flex-col items-center justify-center overflow-hidden border-b border-border/50 pb-16 pt-25">
         <Image
           src="/svgs/Plugin-Engine-BG.svg"
           alt=""
@@ -19,7 +19,7 @@ export default function PluginEnginePage() {
           height={1080}
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-amber-950/35 via-background/25 to-background/55" />
+        <div className="absolute inset-0 bg-linear-to-b from-amber-950/35 via-background/25 to-background/55" />
         {/* Background glow effects */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-amber-600/20 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-600/30 to-transparent" />
@@ -30,7 +30,7 @@ export default function PluginEnginePage() {
             <span>Extend Anytime, Anywhere</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/60">
+          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-b from-white to-white">
             <span className="text-amber-700">Plugin</span> Engine
           </h1>
 
@@ -42,7 +42,7 @@ export default function PluginEnginePage() {
             <Button size="lg" className="bg-amber-600 hover:bg-amber-700 text-white rounded-xl h-12 px-8 font-semibold transition-all w-full sm:w-auto">
               Explore Plugins <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
-            <Button size="lg" variant="outline" className="rounded-xl h-12 px-8 border-amber-500/30 hover:bg-amber-500/10">
+            <Button size="lg" variant="outline" className="rounded-xl h-12 px-8 border-amber-500/30 hover:bg-amber-500/10 bg-white/70">
               View Documentation
             </Button>
           </div>

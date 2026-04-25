@@ -100,6 +100,27 @@ type NotificationItem = {
 };
 
 const PAGE_SIZE = 6;
+const PROJECTS_CACHE_TTL_MS = 15 * 60 * 1000;
+const PROJECTS_CACHE_PREFIX = "lyrix:dashboard:projects:v1:";
+
+type CachedProjectsEntry = {
+  timestamp: number;
+  data: {
+    projects: Project[];
+    pagination: {
+      page: number;
+      limit: number;
+      total: number;
+      totalPages: number;
+    };
+    stats: {
+      totalProjects: number;
+      liveProjects: number;
+      totalBlocks: number;
+      totalPages: number;
+    };
+  };
+};
 
 const notifications: NotificationItem[] = [
   {
@@ -324,6 +345,49 @@ export default function DashboardPage() {
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const notificationMenuRef = useRef<HTMLDivElement | null>(null);
 
+  const getProjectsCacheKey = useCallback((page: number, query: string) => {
+    return `${PROJECTS_CACHE_PREFIX}${page}:${query}`;
+  }, []);
+
+  const readProjectsCache = useCallback((key: string): CachedProjectsEntry | null => {
+    if (typeof window === "undefined") return null;
+    try {
+      const raw = window.sessionStorage.getItem(key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as CachedProjectsEntry;
+      if (!parsed?.timestamp || !parsed?.data) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  }, []);
+
+  const writeProjectsCache = useCallback((key: string, data: CachedProjectsEntry["data"]) => {
+    if (typeof window === "undefined") return;
+    try {
+      const payload: CachedProjectsEntry = { timestamp: Date.now(), data };
+      window.sessionStorage.setItem(key, JSON.stringify(payload));
+    } catch {
+      // Ignore cache writes when storage is unavailable or full.
+    }
+  }, []);
+
+  const clearProjectsCache = useCallback(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const keysToClear: string[] = [];
+      for (let index = 0; index < window.sessionStorage.length; index += 1) {
+        const key = window.sessionStorage.key(index);
+        if (key?.startsWith(PROJECTS_CACHE_PREFIX)) {
+          keysToClear.push(key);
+        }
+      }
+      keysToClear.forEach((key) => window.sessionStorage.removeItem(key));
+    } catch {
+      // Ignore cache clear failures.
+    }
+  }, []);
+
   const user: DashboardUser = {
     name: session?.user?.name || "User",
     email: session?.user?.email || "",
@@ -346,7 +410,20 @@ export default function DashboardPage() {
     return () => window.clearTimeout(handle);
   }, [searchInput]);
 
-  const fetchProjects = useCallback(async (showToastOnError = false) => {
+  const fetchProjects = useCallback(async (showToastOnError = false, forceRefresh = false) => {
+    const cacheKey = getProjectsCacheKey(currentPage, search);
+    if (!forceRefresh) {
+      const cached = readProjectsCache(cacheKey);
+      if (cached && Date.now() - cached.timestamp < PROJECTS_CACHE_TTL_MS) {
+        setProjects(cached.data.projects);
+        setPagination(cached.data.pagination);
+        setStats(cached.data.stats);
+        setProjectsError(null);
+        setProjectsLoading(false);
+        return;
+      }
+    }
+
     setProjectsLoading(true);
     setProjectsError(null);
 
@@ -383,13 +460,19 @@ export default function DashboardPage() {
       }
 
       const mapped = (payload.projects || []).map(mapApiProject);
+      const nextPagination =
+        payload.pagination || { page: currentPage, limit: PAGE_SIZE, total: 0, totalPages: 1 };
+      const nextStats =
+        payload.stats || { totalProjects: 0, liveProjects: 0, totalBlocks: 0, totalPages: 0 };
+
       setProjects(mapped);
-      if (payload.pagination) {
-        setPagination(payload.pagination);
-      }
-      if (payload.stats) {
-        setStats(payload.stats);
-      }
+      setPagination(nextPagination);
+      setStats(nextStats);
+      writeProjectsCache(cacheKey, {
+        projects: mapped,
+        pagination: nextPagination,
+        stats: nextStats,
+      });
     } catch {
       const offlineMessage =
         "Network error while loading projects. Check your internet connection and try again.";
@@ -404,7 +487,7 @@ export default function DashboardPage() {
     } finally {
       setProjectsLoading(false);
     }
-  }, [notify, currentPage, search]);
+  }, [notify, currentPage, search, getProjectsCacheKey, readProjectsCache, writeProjectsCache]);
 
   const fetchRecentActivity = useCallback(async () => {
     setRecentActivityLoading(true);
@@ -422,7 +505,7 @@ export default function DashboardPage() {
         return;
       }
 
-      const mapped = (payload.activity || []).map((item: any) => ({
+      const mapped = (payload.activity || []).map((item: ApiActivityItem) => ({
         id: item.id,
         action: item.action,
         target: item.target,
@@ -465,12 +548,13 @@ export default function DashboardPage() {
           title: "Project deleted",
           description: `"${project.name}" has been removed.`,
         });
+        clearProjectsCache();
 
         const isLastOnPage = projects.length === 1 && currentPage > 1;
         if (isLastOnPage) {
           setCurrentPage((prev) => Math.max(1, prev - 1));
         } else {
-          void fetchProjects(false);
+          void fetchProjects(false, true);
         }
       } catch {
         notify({
@@ -480,7 +564,7 @@ export default function DashboardPage() {
         });
       }
     },
-    [notify, projects.length, currentPage, fetchProjects]
+    [notify, projects.length, currentPage, fetchProjects, clearProjectsCache]
   );
 
   const handleToggleStatus = useCallback(
@@ -511,7 +595,8 @@ export default function DashboardPage() {
               ? `"${project.name}" is now live.`
               : `"${project.name}" moved to draft.`,
         });
-        void fetchProjects(false);
+        clearProjectsCache();
+        void fetchProjects(false, true);
       } catch {
         notify({
           type: "error",
@@ -520,7 +605,7 @@ export default function DashboardPage() {
         });
       }
     },
-    [notify, fetchProjects]
+    [notify, fetchProjects, clearProjectsCache]
   );
 
   const handleCopyProjectId = useCallback(
@@ -546,6 +631,15 @@ export default function DashboardPage() {
   useEffect(() => {
     void fetchProjects(false);
   }, [fetchProjects]);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      clearProjectsCache();
+      void fetchProjects(false, true);
+    }, PROJECTS_CACHE_TTL_MS);
+
+    return () => window.clearInterval(intervalId);
+  }, [fetchProjects, clearProjectsCache]);
 
   useEffect(() => {
     void fetchRecentActivity();
@@ -684,18 +778,34 @@ export default function DashboardPage() {
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <h3 id="projects-heading" className="text-sm font-semibold text-foreground">Your Projects</h3>
 
-                <div className="relative w-full sm:w-56">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
-                  <label htmlFor="project-search" className="sr-only">Search projects</label>
-                  <input
-                    id="project-search"
-                    type="search"
-                    placeholder="Search projects"
-                    value={searchInput}
-                    onChange={(event) => setSearchInput(event.target.value)}
-                    className="h-9 w-full rounded-lg border border-border bg-muted/40 pl-8 pr-3 text-sm placeholder:text-muted-foreground transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    aria-describedby="project-search-results"
-                  />
+                <div className="flex w-full sm:w-auto items-center gap-2">
+                  <div className="relative w-full sm:w-56">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" aria-hidden="true" />
+                    <label htmlFor="project-search" className="sr-only">Search projects</label>
+                    <input
+                      id="project-search"
+                      type="search"
+                      placeholder="Search projects"
+                      value={searchInput}
+                      onChange={(event) => setSearchInput(event.target.value)}
+                      className="h-9 w-full rounded-lg border border-border bg-muted/40 pl-8 pr-3 text-sm placeholder:text-muted-foreground transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      aria-describedby="project-search-results"
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-9 shrink-0 gap-1.5"
+                    disabled={projectsLoading}
+                    onClick={() => {
+                      clearProjectsCache();
+                      void fetchProjects(true, true);
+                    }}
+                  >
+                    <RefreshCw className={`w-3.5 h-3.5 ${projectsLoading ? "animate-spin" : ""}`} />
+                    Refresh
+                  </Button>
                 </div>
               </div>
 
@@ -717,7 +827,8 @@ export default function DashboardPage() {
                     size="sm"
                     className="mt-4 h-8 gap-1.5"
                     onClick={() => {
-                      void fetchProjects(true);
+                      clearProjectsCache();
+                      void fetchProjects(true, true);
                     }}
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
