@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import dbConnect from "@/lib/mongoose";
 import Project from "@/models/Project";
+import bcrypt from "bcryptjs";
+import { NotificationService } from "@/lib/services/notification.service";
 
 export async function GET(
   _request: Request,
@@ -111,7 +113,31 @@ export async function PATCH(
       updates.enableTeamCollab = body.enableTeamCollab;
     }
 
-    if (Object.keys(updates).length === 0) {
+    const isUpdatingLxAdminPassword = typeof body?.lxAdminPassword === "string";
+    const currentLxAdminPassword =
+      typeof body?.currentLxAdminPassword === "string"
+        ? body.currentLxAdminPassword
+        : "";
+
+    if (isUpdatingLxAdminPassword) {
+      const lxAdminPassword = body.lxAdminPassword.trim();
+
+      if (lxAdminPassword.length < 8) {
+        return NextResponse.json(
+          { error: "Lyrix admin password must be at least 8 characters." },
+          { status: 400 }
+        );
+      }
+
+      if (currentLxAdminPassword && currentLxAdminPassword === lxAdminPassword) {
+        return NextResponse.json(
+          { error: "New password must be different from the current password." },
+          { status: 400 }
+        );
+      }
+    }
+
+    if (Object.keys(updates).length === 0 && !isUpdatingLxAdminPassword) {
       return NextResponse.json(
         { error: "No valid fields provided for update." },
         { status: 400 }
@@ -119,6 +145,43 @@ export async function PATCH(
     }
 
     await dbConnect();
+
+    if (isUpdatingLxAdminPassword) {
+      const projectWithCredentials = await Project.findOne({
+        _id: id,
+        ownerId: session.user.id,
+      })
+        .select("+lxAdminPasswordHash")
+        .lean();
+
+      if (!projectWithCredentials) {
+        return NextResponse.json({ error: "Project not found." }, { status: 404 });
+      }
+
+      if (projectWithCredentials.lxAdminPasswordHash) {
+        if (!currentLxAdminPassword) {
+          return NextResponse.json(
+            { error: "Current Lyrix Admin password is required." },
+            { status: 400 }
+          );
+        }
+
+        const isCurrentPasswordValid = await bcrypt.compare(
+          currentLxAdminPassword,
+          projectWithCredentials.lxAdminPasswordHash
+        );
+
+        if (!isCurrentPasswordValid) {
+          return NextResponse.json(
+            { error: "Current Lyrix Admin password is incorrect." },
+            { status: 401 }
+          );
+        }
+      }
+
+      updates.lxAdminPasswordHash = await bcrypt.hash(body.lxAdminPassword.trim(), 12);
+      updates.lxAdminCredentialsCreatedAt = new Date();
+    }
 
     if (typeof updates.slug === "string") {
       const existingSlug = await Project.findOne({
@@ -145,6 +208,23 @@ export async function PATCH(
 
     if (!project) {
       return NextResponse.json({ error: "Project not found." }, { status: 404 });
+    }
+
+    if (isUpdatingLxAdminPassword) {
+      try {
+        await NotificationService.create({
+          ownerId: session.user.id,
+          title: "Admin credentials updated",
+          message: `${project.name} Lyrix Admin credentials were updated.`,
+          category: "security",
+          href: `/dashboard/projects/${project._id}`,
+        });
+      } catch (notificationError) {
+        console.warn(
+          "Failed to write notification for credential update:",
+          notificationError
+        );
+      }
     }
 
     return NextResponse.json({ project }, { status: 200 });

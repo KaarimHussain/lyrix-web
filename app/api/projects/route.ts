@@ -3,7 +3,9 @@ import { auth } from "@/auth";
 import dbConnect from "@/lib/mongoose";
 import Project from "@/models/Project";
 import { RecentActivityService } from "@/lib/services/recent-activity.service";
+import { NotificationService } from "@/lib/services/notification.service";
 import mongoose from "mongoose";
+import { randomBytes } from "crypto";
 
 function slugify(value: string) {
   return value
@@ -12,6 +14,20 @@ function slugify(value: string) {
     .replace(/[^a-z0-9-]+/g, "-")
     .replace(/-+/g, "-")
     .replace(/^-|-$/g, "");
+}
+
+async function generateLxProjectId() {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const suffix = randomBytes(4).toString("hex").slice(0, 7);
+    const lxProjectId = `lx-prj-${suffix}`;
+    const existing = await Project.findOne({ lxProjectId }).select("_id").lean();
+
+    if (!existing) {
+      return lxProjectId;
+    }
+  }
+
+  throw new Error("Unable to generate a unique Lyrix project ID.");
 }
 
 export async function GET(request: Request) {
@@ -157,6 +173,7 @@ export async function POST(request: Request) {
 
     const project = await Project.create({
       ownerId: session.user.id,
+      lxProjectId: await generateLxProjectId(),
       name,
       slug,
       type,
@@ -176,6 +193,18 @@ export async function POST(request: Request) {
       });
     } catch (activityError) {
       console.warn("Failed to write recent activity for project creation:", activityError);
+    }
+
+    try {
+      await NotificationService.create({
+        ownerId: session.user.id,
+        title: "Project created",
+        message: `${project.name} is ready for setup.`,
+        category: "project",
+        href: `/dashboard/projects/${project._id}`,
+      });
+    } catch (notificationError) {
+      console.warn("Failed to write notification for project creation:", notificationError);
     }
 
     return NextResponse.json({ project }, { status: 201 });

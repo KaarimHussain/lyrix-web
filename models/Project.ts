@@ -6,6 +6,9 @@ export type ProjectStatus = "draft" | "live";
 
 export interface IProject extends Document {
   ownerId: Types.ObjectId;
+  lxProjectId: string;
+  lxAdminPasswordHash?: string | null;
+  lxAdminCredentialsCreatedAt?: Date | null;
   name: string;
   slug: string;
   type: ProjectType;
@@ -27,6 +30,22 @@ const ProjectSchema = new Schema<IProject>(
       ref: "User",
       required: true,
       index: true,
+    },
+    lxProjectId: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      match: [/^lx-prj-[a-z0-9]{7}$/, "Invalid Lyrix project ID"],
+    },
+    lxAdminPasswordHash: {
+      type: String,
+      default: null,
+      select: false,
+    },
+    lxAdminCredentialsCreatedAt: {
+      type: Date,
+      default: null,
     },
     name: {
       type: String,
@@ -90,6 +109,7 @@ const ProjectSchema = new Schema<IProject>(
 );
 
 ProjectSchema.index({ ownerId: 1, slug: 1 }, { unique: true });
+ProjectSchema.index({ lxProjectId: 1 }, { unique: true });
 
 const Project = models.Project || model<IProject>("Project", ProjectSchema);
 

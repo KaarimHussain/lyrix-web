@@ -19,6 +19,11 @@ import { useNotification } from "@/components/providers/notification-provider";
 
 type ProjectType = "website" | "landing" | "docs" | "app";
 type Environment = "development" | "staging" | "production";
+type CreatedProject = {
+    _id: string;
+    name: string;
+    lxProjectId: string;
+};
 
 const projectTypeOptions: { key: ProjectType; title: string; description: string; icon: React.ElementType }[] = [
     { key: "website", title: "Website", description: "Multi-page marketing or content site.", icon: Globe },
@@ -39,6 +44,10 @@ export default function NewProjectPage() {
     const [enableVersioning, setEnableVersioning] = useState(true);
     const [enableTeamCollab, setEnableTeamCollab] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [createdProject, setCreatedProject] = useState<CreatedProject | null>(null);
+    const [lxAdminPassword, setLxAdminPassword] = useState("");
+    const [lxAdminConfirmPassword, setLxAdminConfirmPassword] = useState("");
+    const [isSavingCredentials, setIsSavingCredentials] = useState(false);
 
     const user = {
         name: session?.user?.name || "User",
@@ -94,7 +103,7 @@ export default function NewProjectPage() {
                 }),
             });
 
-            let payload: { error?: string; project?: { slug?: string } } = {};
+            let payload: { error?: string; project?: CreatedProject } = {};
             try {
                 payload = await response.json();
             } catch {
@@ -113,11 +122,12 @@ export default function NewProjectPage() {
             notify({
                 type: "success",
                 title: "Project created",
-                description: "Your new project is ready.",
+                description: "Now create the Lyrix Admin credentials for this starter.",
             });
 
-            router.push("/dashboard");
-            router.refresh();
+            if (payload.project) {
+                setCreatedProject(payload.project);
+            }
         } catch {
             notify({
                 type: "error",
@@ -126,6 +136,70 @@ export default function NewProjectPage() {
             });
         } finally {
             setIsSubmitting(false);
+        }
+    };
+
+    const handleSaveCredentials = async () => {
+        if (!createdProject || isSavingCredentials) return;
+
+        if (lxAdminPassword.length < 8) {
+            notify({
+                type: "error",
+                title: "Password too short",
+                description: "Use at least 8 characters for the Lyrix Admin password.",
+            });
+            return;
+        }
+
+        if (lxAdminPassword !== lxAdminConfirmPassword) {
+            notify({
+                type: "error",
+                title: "Passwords do not match",
+                description: "Confirm the same password before saving credentials.",
+            });
+            return;
+        }
+
+        setIsSavingCredentials(true);
+        try {
+            const response = await fetch(`/api/projects/${createdProject._id}`, {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ lxAdminPassword }),
+            });
+
+            let payload: { error?: string } = {};
+            try {
+                payload = await response.json();
+            } catch {
+                payload = {};
+            }
+
+            if (!response.ok) {
+                notify({
+                    type: "error",
+                    title: "Could not save credentials",
+                    description: payload.error || "Please try again.",
+                });
+                return;
+            }
+
+            notify({
+                type: "success",
+                title: "Credentials created",
+                description: "Use this Lyrix project ID with the password you just created.",
+            });
+
+            router.push("/dashboard");
+            router.refresh();
+        } catch {
+            notify({
+                type: "error",
+                title: "Connection issue",
+                description: "We couldn't save the Lyrix Admin credentials. Please try again.",
+            });
+        } finally {
+            setIsSavingCredentials(false);
         }
     };
 
@@ -158,6 +232,72 @@ export default function NewProjectPage() {
                 </header>
 
                 <main className="flex-1 w-full max-w-7xl mx-auto px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+                    {createdProject ? (
+                        <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-7 max-w-2xl">
+                            <div>
+                                <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Step 5</p>
+                                <h2 className="text-xl sm:text-2xl font-semibold tracking-tight mt-1">Create Lyrix Admin Credentials</h2>
+                                <p className="text-sm text-muted-foreground mt-1">
+                                    These credentials will unlock the Gutenberg-style editor in the Lyrix starter at <span className="font-mono text-foreground">/lx-admin</span>.
+                                </p>
+                            </div>
+
+                            <div className="rounded-xl border border-primary/20 bg-primary/10 px-4 py-3">
+                                <p className="text-xs uppercase tracking-wider text-muted-foreground">Lyrix Project ID</p>
+                                <p className="mt-1 font-mono text-lg font-semibold">{createdProject.lxProjectId}</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-4">
+                                <div className="space-y-1.5">
+                                    <label htmlFor="lx-admin-password" className="text-sm font-medium">Admin Password</label>
+                                    <input
+                                        id="lx-admin-password"
+                                        type="password"
+                                        value={lxAdminPassword}
+                                        onChange={(event) => setLxAdminPassword(event.target.value)}
+                                        placeholder="Choose a secure password"
+                                        className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    />
+                                </div>
+                                <div className="space-y-1.5">
+                                    <label htmlFor="lx-admin-confirm-password" className="text-sm font-medium">Confirm Password</label>
+                                    <input
+                                        id="lx-admin-confirm-password"
+                                        type="password"
+                                        value={lxAdminConfirmPassword}
+                                        onChange={(event) => setLxAdminConfirmPassword(event.target.value)}
+                                        placeholder="Confirm the password"
+                                        className="h-10 w-full rounded-lg border border-border bg-background px-3 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    />
+                                </div>
+                            </div>
+
+                            <div className="flex flex-wrap gap-3 pt-2">
+                                <Button
+                                    className="h-10 px-5"
+                                    onClick={handleSaveCredentials}
+                                    disabled={isSavingCredentials}
+                                >
+                                    {isSavingCredentials ? (
+                                        <>
+                                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                            Saving...
+                                        </>
+                                    ) : (
+                                        "Save Credentials"
+                                    )}
+                                </Button>
+                                <Button
+                                    variant="outline"
+                                    className="h-10 px-5"
+                                    onClick={() => router.push("/dashboard")}
+                                    disabled={isSavingCredentials}
+                                >
+                                    Finish Later
+                                </Button>
+                            </div>
+                        </section>
+                    ) : (
                     <section className="rounded-2xl border border-border bg-card p-5 sm:p-6 space-y-7 max-w-4xl">
                         <div>
                             <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">Step 1</p>
@@ -293,6 +433,7 @@ export default function NewProjectPage() {
                             </Button>
                         </div>
                     </section>
+                    )}
                 </main>
             </div>
         </div>

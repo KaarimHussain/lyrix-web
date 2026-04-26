@@ -84,6 +84,15 @@ type ApiActivityItem = {
   createdAt: string;
 };
 
+type ApiNotificationItem = {
+  id: string;
+  title: string;
+  message: string;
+  href?: string | null;
+  unread: boolean;
+  createdAt: string;
+};
+
 type DashboardUser = {
   name: string;
   email: string;
@@ -96,6 +105,7 @@ type NotificationItem = {
   title: string;
   message: string;
   time: string;
+  href?: string | null;
   unread: boolean;
 };
 
@@ -121,30 +131,6 @@ type CachedProjectsEntry = {
     };
   };
 };
-
-const notifications: NotificationItem[] = [
-  {
-    id: "notif_01",
-    title: "Project published",
-    message: "Personal Portfolio is now live on your domain.",
-    time: "2m ago",
-    unread: true,
-  },
-  {
-    id: "notif_02",
-    title: "Plugin update available",
-    message: "Lyrix AI Copy has a new version ready to install.",
-    time: "1h ago",
-    unread: true,
-  },
-  {
-    id: "notif_03",
-    title: "Security check complete",
-    message: "No suspicious sign-ins were detected in the last 24 hours.",
-    time: "Yesterday",
-    unread: false,
-  },
-];
 
 function formatRelativeTime(input: string): string {
   const date = new Date(input);
@@ -204,7 +190,7 @@ function ProjectCard({
   }, []);
 
   return (
-    <article className="group rounded-2xl border border-border bg-card p-5 transition-all duration-300 hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5 focus-within:border-primary/40 focus-within:shadow-lg focus-within:shadow-primary/5">
+    <article className="group relative rounded-2xl border border-t-primary border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/35 hover:shadow-xl hover:shadow-primary/5 focus-within:border-primary/40 focus-within:shadow-xl focus-within:shadow-primary/5">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex flex-col gap-1">
           <h3 className="text-base font-semibold text-foreground leading-tight truncate">
@@ -214,14 +200,18 @@ function ProjectCard({
             <Globe className="w-3 h-3 shrink-0" aria-hidden="true" />
             <span className="truncate">{project.url}</span>
           </p>
+          <p className="text-[11px] font-mono text-muted-foreground/80 truncate">
+            /{project.slug}
+          </p>
         </div>
 
         <div className="flex items-center gap-2">
           <span
-            className={`rounded-full border px-2 py-0.5 text-[10px] font-bold uppercase tracking-widest font-mono ${project.status === "live"
+            className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest font-mono ${
+              project.status === "live"
                 ? "border-primary/20 bg-primary/10 text-primary"
                 : "border-border bg-muted text-muted-foreground"
-              }`}
+            }`}
           >
             {project.status}
           </span>
@@ -241,10 +231,10 @@ function ProjectCard({
             {menuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-xl border border-border bg-card shadow-xl"
+                className="absolute right-0 z-30 mt-2 w-52 overflow-hidden rounded-xl border border-border bg-card shadow-xl shadow-black/10"
               >
                 <Link
-                  href={`/dashboard/projects/${project.id}/edit`}
+                  href={`/dashboard/projects/${project.id}`}
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-2 px-3 py-2.5 text-sm text-foreground hover:bg-muted/40"
                 >
@@ -252,7 +242,7 @@ function ProjectCard({
                   Open Details
                 </Link>
                 <Link
-                  href={`/dashboard/projects/${project.id}`}
+                  href={`/dashboard/projects/${project.id}/edit`}
                   onClick={() => setMenuOpen(false)}
                   className="flex items-center gap-2 px-3 py-2.5 text-sm text-foreground hover:bg-muted/40"
                 >
@@ -299,18 +289,24 @@ function ProjectCard({
         </div>
       </div>
 
-      <div className="mt-4 flex items-center gap-4">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Blocks className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{project.blocks} blocks</span>
+      <div className="mt-5 grid grid-cols-2 gap-2">
+        <div className="rounded-xl border border-border bg-background/60 px-3 py-2">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+            <Blocks className="w-3.5 h-3.5" aria-hidden="true" />
+            Blocks
+          </div>
+          <p className="mt-1 text-lg font-semibold">{project.blocks}</p>
         </div>
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <FileJson className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{project.pages} pages</span>
+        <div className="rounded-xl border border-border bg-background/60 px-3 py-2">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider text-muted-foreground">
+            <FileJson className="w-3.5 h-3.5" aria-hidden="true" />
+            Pages
+          </div>
+          <p className="mt-1 text-lg font-semibold">{project.pages}</p>
         </div>
       </div>
 
-      <div className="mt-4 border-t border-border/60 pt-2 flex items-center justify-between">
+      <div className="mt-4 border-t border-border/60 pt-3 flex items-center justify-between">
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <Clock className="w-3 h-3" aria-hidden="true" />
           <span>{project.lastUpdated}</span>
@@ -342,6 +338,9 @@ export default function DashboardPage() {
   const [stats, setStats] = useState({ totalProjects: 0, liveProjects: 0, totalBlocks: 0, totalPages: 0 });
   const [recentActivity, setRecentActivity] = useState<ActivityItem[]>([]);
   const [recentActivityLoading, setRecentActivityLoading] = useState(true);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [unreadNotifications, setUnreadNotifications] = useState(0);
+  const [notificationsLoading, setNotificationsLoading] = useState(true);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const notificationMenuRef = useRef<HTMLDivElement | null>(null);
 
@@ -521,6 +520,44 @@ export default function DashboardPage() {
     }
   }, []);
 
+  const fetchNotifications = useCallback(async () => {
+    setNotificationsLoading(true);
+
+    try {
+      const response = await fetch("/api/notifications?limit=5", {
+        method: "GET",
+        cache: "no-store",
+      });
+      const payload: {
+        notifications?: ApiNotificationItem[];
+        unreadCount?: number;
+      } = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        setNotifications([]);
+        setUnreadNotifications(0);
+        return;
+      }
+
+      setNotifications(
+        (payload.notifications || []).map((item) => ({
+          id: item.id,
+          title: item.title,
+          message: item.message,
+          href: item.href,
+          unread: item.unread,
+          time: formatRelativeTime(item.createdAt),
+        }))
+      );
+      setUnreadNotifications(payload.unreadCount || 0);
+    } catch {
+      setNotifications([]);
+      setUnreadNotifications(0);
+    } finally {
+      setNotificationsLoading(false);
+    }
+  }, []);
+
   const handleDeleteProject = useCallback(
     async (project: Project) => {
       const confirmed = window.confirm(
@@ -645,6 +682,10 @@ export default function DashboardPage() {
     void fetchRecentActivity();
   }, [fetchRecentActivity]);
 
+  useEffect(() => {
+    void fetchNotifications();
+  }, [fetchNotifications]);
+
   const statsCards = [
     { label: "Total Projects", value: stats.totalProjects, icon: Layers },
     { label: "Live Sites", value: stats.liveProjects, icon: Zap },
@@ -696,7 +737,7 @@ export default function DashboardPage() {
                   aria-haspopup="menu"
                 >
                   <Bell className="w-4 h-4" aria-hidden="true" />
-                  {notifications.some((item) => item.unread) && (
+                  {unreadNotifications > 0 && (
                     <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-primary" />
                   )}
                 </button>
@@ -709,23 +750,48 @@ export default function DashboardPage() {
                     <div className="px-4 py-3 border-b border-border flex items-center justify-between">
                       <p className="text-sm font-semibold text-foreground">Notifications</p>
                       <span className="text-[10px] font-mono uppercase tracking-wider text-muted-foreground">
-                        {notifications.filter((item) => item.unread).length} unread
+                        {unreadNotifications} unread
                       </span>
                     </div>
 
                     <div className="max-h-80 overflow-auto">
-                      {notifications.map((item) => (
-                        <div key={item.id} className="px-4 py-3 border-b border-border last:border-b-0 hover:bg-muted/30 transition-colors">
-                          <div className="flex items-start gap-2">
-                            <span className={`mt-1 inline-block h-2 w-2 rounded-full ${item.unread ? "bg-primary" : "bg-muted-foreground/30"}`} />
-                            <div className="min-w-0">
-                              <p className="text-sm font-medium text-foreground">{item.title}</p>
-                              <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{item.message}</p>
-                              <p className="text-[10px] font-mono text-muted-foreground mt-1">{item.time}</p>
-                            </div>
-                          </div>
+                      {notificationsLoading ? (
+                        <div className="px-4 py-3 text-xs text-muted-foreground">
+                          Loading notifications...
                         </div>
-                      ))}
+                      ) : notifications.length === 0 ? (
+                        <div className="px-4 py-6 text-center text-xs text-muted-foreground">
+                          No notifications yet.
+                        </div>
+                      ) : (
+                        notifications.map((item) => {
+                          const content = (
+                            <div className="flex items-start gap-2">
+                              <span className={`mt-1 inline-block h-2 w-2 rounded-full ${item.unread ? "bg-primary" : "bg-muted-foreground/30"}`} />
+                              <div className="min-w-0">
+                                <p className="text-sm font-medium text-foreground">{item.title}</p>
+                                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{item.message}</p>
+                                <p className="text-[10px] font-mono text-muted-foreground mt-1">{item.time}</p>
+                              </div>
+                            </div>
+                          );
+
+                          return item.href ? (
+                            <Link
+                              key={item.id}
+                              href={item.href}
+                              onClick={() => setIsNotificationOpen(false)}
+                              className="block px-4 py-3 border-b border-border last:border-b-0 hover:bg-muted/30 transition-colors"
+                            >
+                              {content}
+                            </Link>
+                          ) : (
+                            <div key={item.id} className="px-4 py-3 border-b border-border last:border-b-0 hover:bg-muted/30 transition-colors">
+                              {content}
+                            </div>
+                          );
+                        })
+                      )}
                     </div>
 
                     <div className="p-2 border-t border-border bg-background/70">

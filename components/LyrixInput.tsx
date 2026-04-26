@@ -50,7 +50,8 @@ export default function LyrixInput({
     ...props
 }: LyrixInputProps) {
     const [showPassword, setShowPassword] = React.useState(false);
-    const inputId = id ?? React.useId();
+    const generatedId = React.useId();
+    const inputId = id ?? generatedId;
 
     const isPassword = variant === "password";
     const isSearch = variant === "search";
