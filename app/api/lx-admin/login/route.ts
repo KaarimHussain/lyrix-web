@@ -3,8 +3,8 @@ import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/mongoose";
 import Project from "@/models/Project";
 
-const LOGIN_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
-const LOGIN_RATE_LIMIT_MAX_FAILURES = 5;
+const LOGIN_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const LOGIN_RATE_LIMIT_MAX_FAILURES = 5; // 5 failed attempts
 
 type LoginAttempt = {
   count: number;
