@@ -3,6 +3,68 @@ import bcrypt from "bcryptjs";
 import dbConnect from "@/lib/mongoose";
 import Project from "@/models/Project";
 
+const LOGIN_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const LOGIN_RATE_LIMIT_MAX_FAILURES = 5;
+
+type LoginAttempt = {
+  count: number;
+  resetAt: number;
+};
+
+const loginAttempts = new Map<string, LoginAttempt>();
+
+function getClientIp(request: Request) {
+  const forwardedFor = request.headers.get("x-forwarded-for");
+
+  if (forwardedFor) {
+    return forwardedFor.split(",")[0]?.trim() || "unknown";
+  }
+
+  return (
+    request.headers.get("x-real-ip") ||
+    request.headers.get("cf-connecting-ip") ||
+    "unknown"
+  );
+}
+
+function getRateLimitKey(request: Request, lxProjectId: string) {
+  return `${lxProjectId}:${getClientIp(request)}`;
+}
+
+function isRateLimited(key: string) {
+  const attempt = loginAttempts.get(key);
+
+  if (!attempt) {
+    return false;
+  }
+
+  if (attempt.resetAt <= Date.now()) {
+    loginAttempts.delete(key);
+    return false;
+  }
+
+  return attempt.count >= LOGIN_RATE_LIMIT_MAX_FAILURES;
+}
+
+function recordFailedAttempt(key: string) {
+  const now = Date.now();
+  const existing = loginAttempts.get(key);
+
+  if (!existing || existing.resetAt <= now) {
+    loginAttempts.set(key, {
+      count: 1,
+      resetAt: now + LOGIN_RATE_LIMIT_WINDOW_MS,
+    });
+    return;
+  }
+
+  existing.count += 1;
+}
+
+function clearFailedAttempts(key: string) {
+  loginAttempts.delete(key);
+}
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -19,6 +81,15 @@ export async function POST(request: Request) {
       );
     }
 
+    const rateLimitKey = getRateLimitKey(request, lxProjectId);
+
+    if (isRateLimited(rateLimitKey)) {
+      return NextResponse.json(
+        { error: "Too many login attempts. Please try again later." },
+        { status: 429 }
+      );
+    }
+
     await dbConnect();
 
     const project = await Project.findOne({ lxProjectId })
@@ -26,6 +97,7 @@ export async function POST(request: Request) {
       .lean();
 
     if (!project?.lxAdminPasswordHash) {
+      recordFailedAttempt(rateLimitKey);
       return NextResponse.json(
         { error: "Lyrix Admin credentials have not been created for this project." },
         { status: 401 }
@@ -38,11 +110,14 @@ export async function POST(request: Request) {
     );
 
     if (!isValidPassword) {
+      recordFailedAttempt(rateLimitKey);
       return NextResponse.json(
         { error: "Invalid Lyrix project ID or password." },
         { status: 401 }
       );
     }
+
+    clearFailedAttempts(rateLimitKey);
 
     return NextResponse.json(
       {
