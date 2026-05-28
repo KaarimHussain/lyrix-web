@@ -1,13 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import dbConnect from "@/lib/mongoose";
-import User from "@/models/User";
+import prisma from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
   try {
     const { name, email, password } = await req.json();
 
-    // --- Validation ---
     if (!name || !email || !password) {
       return NextResponse.json(
         { error: "Name, email, and password are required" },
@@ -30,10 +28,9 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await dbConnect();
-
-    // Check for existing user
-    const existingUser = await User.findOne({ email: email.toLowerCase() });
+    const existingUser = await prisma.user.findUnique({
+      where: { email: email.toLowerCase() },
+    });
     if (existingUser) {
       return NextResponse.json(
         { error: "An account with this email already exists" },
@@ -41,38 +38,33 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Hash password
     const hashedPassword = await bcrypt.hash(password, 12);
-
-    // Create user
-    const user = await User.create({
-      name: name.trim(),
-      email: email.toLowerCase().trim(),
-      password: hashedPassword,
-      emailVerified: null,
-      image: null,
+    const user = await prisma.user.create({
+      data: {
+        name: name.trim(),
+        email: email.toLowerCase().trim(),
+        password: hashedPassword,
+        emailVerified: null,
+        image: null,
+      },
     });
 
     return NextResponse.json(
       {
         message: "Account created successfully",
-        user: {
-          id: user._id.toString(),
-          name: user.name,
-          email: user.email,
-        },
+        user: { id: user.id, name: user.name, email: user.email },
       },
       { status: 201 }
     );
   } catch (error: unknown) {
     console.error("Registration error:", error);
 
-    // Handle Mongoose duplicate key error
+    // Prisma unique constraint violation
     if (
       typeof error === "object" &&
       error !== null &&
       "code" in error &&
-      (error as { code: number }).code === 11000
+      (error as { code: string }).code === "P2002"
     ) {
       return NextResponse.json(
         { error: "An account with this email already exists" },

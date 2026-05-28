@@ -1,11 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import dbConnect from "@/lib/mongoose";
-import User from "@/models/User";
-import VerificationOtp from "@/models/VerificationOtp";
+import prisma from "@/lib/prisma";
 import { generateOtp, OTP_EXPIRY_MINUTES } from "@/lib/otp";
 import { sendOtpEmail } from "@/lib/mail";
 
-/** POST — Send OTP to user's email */
 export async function POST(req: NextRequest) {
   try {
     const { email } = await req.json();
@@ -14,30 +11,32 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "Email is required" }, { status: 400 });
     }
 
-    await dbConnect();
-
-    const user = await User.findOne({ email: email.toLowerCase() });
+    const user = await prisma.user.findUnique({
+      where: { email: email.toLowerCase() },
+    });
     if (!user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
     if (user.emailVerified) {
-      return NextResponse.json({ error: "Email already verified" }, { status: 400 });
+      return NextResponse.json(
+        { error: "Email already verified" },
+        { status: 400 }
+      );
     }
 
-    // Delete any existing OTPs for this user
-    await VerificationOtp.deleteMany({ userId: user._id });
+    await prisma.verificationOtp.deleteMany({ where: { userId: user.id } });
 
-    // Create new OTP
     const otp = generateOtp();
-    await VerificationOtp.create({
-      userId: user._id,
-      email: user.email,
-      otp,
-      expiresAt: new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000),
+    await prisma.verificationOtp.create({
+      data: {
+        userId: user.id,
+        email: user.email,
+        otp,
+        expiresAt: new Date(Date.now() + OTP_EXPIRY_MINUTES * 60 * 1000),
+      },
     });
 
-    // Send email
     await sendOtpEmail(user.email, otp, user.name);
 
     return NextResponse.json({ message: "OTP sent successfully" });

@@ -1,5 +1,4 @@
-import dbConnect from "@/lib/mongoose";
-import RecentActivity from "@/models/RecentActivity";
+import prisma from "@/lib/prisma";
 
 export type RecentActivityRecord = {
   id: string;
@@ -16,14 +15,7 @@ export class RecentActivityService {
     target: string;
     project: string;
   }) {
-    await dbConnect();
-
-    return RecentActivity.create({
-      ownerId: input.ownerId,
-      action: input.action,
-      target: input.target,
-      project: input.project,
-    });
+    return prisma.recentActivity.create({ data: input });
   }
 
   static async logProjectCreated(input: {
@@ -38,22 +30,24 @@ export class RecentActivityService {
     });
   }
 
-  static async getRecentByOwner(ownerId: string, limit = 5): Promise<RecentActivityRecord[]> {
-    await dbConnect();
-
+  static async getRecentByOwner(
+    ownerId: string,
+    limit = 5
+  ): Promise<RecentActivityRecord[]> {
     const safeLimit = Math.min(20, Math.max(1, limit));
 
-    const docs = await RecentActivity.find({ ownerId })
-      .sort({ createdAt: -1 })
-      .limit(safeLimit)
-      .lean();
+    const docs = await prisma.recentActivity.findMany({
+      where: { ownerId },
+      orderBy: { createdAt: "desc" },
+      take: safeLimit,
+    });
 
     return docs.map((doc) => ({
-      id: String(doc._id),
+      id: doc.id,
       action: doc.action,
       target: doc.target,
       project: doc.project,
-      createdAt: new Date(doc.createdAt).toISOString(),
+      createdAt: doc.createdAt.toISOString(),
     }));
   }
 }

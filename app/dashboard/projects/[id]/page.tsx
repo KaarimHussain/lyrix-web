@@ -25,7 +25,7 @@ import { useNotification } from "@/components/providers/notification-provider";
 import LyrixInput from "@/components/LyrixInput";
 
 type ProjectDetail = {
-  _id: string;
+  id: string;
   lxProjectId: string;
   lxAdminCredentialsCreatedAt?: string | null;
   name: string;
@@ -175,7 +175,7 @@ export default function ProjectDetailsPage() {
 
     setSavingCredentials(true);
     try {
-      const response = await fetch(`/api/projects/${project._id}`, {
+      const response = await fetch(`/api/projects/${project.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -337,7 +337,7 @@ export default function ProjectDetailsPage() {
                       <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
                         <li className="flex items-start gap-2">
                           <CheckCircle2 className="h-4 w-4 mt-0.5 text-primary shrink-0" />
-                          Internal ID: <span className="font-mono text-foreground">{project._id}</span>
+                          Internal ID: <span className="font-mono text-foreground">{project.id}</span>
                         </li>
                         <li className="flex items-start gap-2">
                           <CheckCircle2 className="h-4 w-4 mt-0.5 text-primary shrink-0" />
@@ -372,7 +372,7 @@ export default function ProjectDetailsPage() {
                     <section className="rounded-2xl border border-border bg-card p-5">
                       <h3 className="text-sm font-semibold">Quick Actions</h3>
                       <div className="mt-3 space-y-2">
-                        <Link href={`/dashboard/projects/${project._id}/edit`} className="block">
+                        <Link href={`/dashboard/projects/${project.id}/edit`} className="block">
                           <Button variant="outline" className="w-full justify-start gap-2">
                             <Edit3 className="h-4 w-4" />
                             Edit Configuration

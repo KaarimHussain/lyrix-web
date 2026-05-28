@@ -10,7 +10,7 @@ import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { useNotification } from "@/components/providers/notification-provider";
 
 type ProjectEdit = {
-  _id: string;
+  id: string;
   name: string;
   slug: string;
   url?: string | null;

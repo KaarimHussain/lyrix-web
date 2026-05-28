@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import dbConnect from "@/lib/mongoose";
-import User from "@/models/User";
-import VerificationOtp from "@/models/VerificationOtp";
+import prisma from "@/lib/prisma";
 
 export async function POST(req: NextRequest) {
   try {
@@ -22,12 +20,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await dbConnect();
-
-    // Verify OTP
-    const record = await VerificationOtp.findOne({
-      email: email.toLowerCase(),
-      otp,
+    const record = await prisma.verificationOtp.findFirst({
+      where: { email: email.toLowerCase(), otp },
     });
 
     if (!record) {
@@ -38,19 +32,22 @@ export async function POST(req: NextRequest) {
     }
 
     if (record.expiresAt < new Date()) {
-      await VerificationOtp.deleteOne({ _id: record._id });
+      await prisma.verificationOtp.delete({ where: { id: record.id } });
       return NextResponse.json(
         { error: "Reset code has expired" },
         { status: 400 }
       );
     }
 
-    // Hash and update password
     const hashedPassword = await bcrypt.hash(newPassword, 12);
-    await User.updateOne({ _id: record.userId }, { password: hashedPassword });
+    await prisma.user.update({
+      where: { id: record.userId },
+      data: { password: hashedPassword },
+    });
 
-    // Clean up OTPs
-    await VerificationOtp.deleteMany({ email: email.toLowerCase() });
+    await prisma.verificationOtp.deleteMany({
+      where: { email: email.toLowerCase() },
+    });
 
     return NextResponse.json({ message: "Password updated successfully." });
   } catch (error) {

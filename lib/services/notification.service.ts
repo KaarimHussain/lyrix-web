@@ -1,6 +1,7 @@
-import mongoose from "mongoose";
-import dbConnect from "@/lib/mongoose";
-import Notification, { NotificationCategory } from "@/models/Notification";
+import prisma from "@/lib/prisma";
+import type { NotificationCategory } from "@prisma/client";
+
+export type { NotificationCategory };
 
 type CreateNotificationInput = {
   ownerId: string;
@@ -16,35 +17,24 @@ type GetNotificationsOptions = {
   unreadOnly?: boolean;
 };
 
-function toObjectId(id: string) {
-  return new mongoose.Types.ObjectId(id);
-}
-
 function serializeNotification(notification: {
-  _id: unknown;
+  id: string;
   title: string;
   message: string;
   category: NotificationCategory;
-  href?: string | null;
-  readAt?: Date | string | null;
-  createdAt: Date | string;
+  href: string | null;
+  readAt: Date | null;
+  createdAt: Date;
 }) {
   return {
-    id: String(notification._id),
+    id: notification.id,
     title: notification.title,
     message: notification.message,
     category: notification.category,
-    href: notification.href ?? null,
+    href: notification.href,
     unread: !notification.readAt,
-    createdAt:
-      notification.createdAt instanceof Date
-        ? notification.createdAt.toISOString()
-        : String(notification.createdAt),
-    readAt: notification.readAt
-      ? notification.readAt instanceof Date
-        ? notification.readAt.toISOString()
-        : String(notification.readAt)
-      : null,
+    createdAt: notification.createdAt.toISOString(),
+    readAt: notification.readAt ? notification.readAt.toISOString() : null,
   };
 }
 
@@ -56,17 +46,9 @@ export class NotificationService {
     category = "system",
     href = null,
   }: CreateNotificationInput) {
-    await dbConnect();
-
-    const notification = await Notification.create({
-      ownerId,
-      title,
-      message,
-      category,
-      href,
-      readAt: null,
+    const notification = await prisma.notification.create({
+      data: { ownerId, title, message, category, href, readAt: null },
     });
-
     return serializeNotification(notification);
   }
 
@@ -75,17 +57,19 @@ export class NotificationService {
     limit = 10,
     unreadOnly = false,
   }: GetNotificationsOptions) {
-    await dbConnect();
-
     const safeLimit = Math.min(50, Math.max(1, limit));
-    const query: Record<string, unknown> = { ownerId: toObjectId(ownerId) };
-    if (unreadOnly) {
-      query.readAt = null;
-    }
+    const where = {
+      ownerId,
+      ...(unreadOnly ? { readAt: null } : {}),
+    };
 
     const [notifications, unreadCount] = await Promise.all([
-      Notification.find(query).sort({ createdAt: -1 }).limit(safeLimit).lean(),
-      Notification.countDocuments({ ownerId: ownerId, readAt: null }),
+      prisma.notification.findMany({
+        where,
+        orderBy: { createdAt: "desc" },
+        take: safeLimit,
+      }),
+      prisma.notification.count({ where: { ownerId, readAt: null } }),
     ]);
 
     return {
@@ -95,13 +79,10 @@ export class NotificationService {
   }
 
   static async markAllRead(ownerId: string) {
-    await dbConnect();
-
-    await Notification.updateMany(
-      { ownerId, readAt: null },
-      { $set: { readAt: new Date() } }
-    );
-
+    await prisma.notification.updateMany({
+      where: { ownerId, readAt: null },
+      data: { readAt: new Date() },
+    });
     return { ok: true };
   }
 }

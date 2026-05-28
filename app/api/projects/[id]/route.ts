@@ -1,9 +1,9 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import dbConnect from "@/lib/mongoose";
-import Project from "@/models/Project";
+import prisma from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { NotificationService } from "@/lib/services/notification.service";
+import type { ProjectType, ProjectEnvironment, ProjectStatus } from "@prisma/client";
 
 export async function GET(
   _request: Request,
@@ -16,18 +16,14 @@ export async function GET(
     }
 
     const { id } = await params;
-    await dbConnect();
 
-    const project = await Project.findOne({
-      _id: id,
-      ownerId: session.user.id,
-    }).lean();
+    const project = await prisma.project.findFirst({
+      where: { id, ownerId: session.user.id },
+      omit: { lxAdminPasswordHash: true },
+    });
 
     if (!project) {
-      return NextResponse.json(
-        { error: "Project not found." },
-        { status: 404 }
-      );
+      return NextResponse.json({ error: "Project not found." }, { status: 404 });
     }
 
     return NextResponse.json({ project }, { status: 200 });
@@ -83,16 +79,22 @@ export async function PATCH(
 
     if (typeof body?.type === "string") {
       if (!["website", "landing", "docs", "app"].includes(body.type)) {
-        return NextResponse.json({ error: "Invalid project type." }, { status: 400 });
+        return NextResponse.json(
+          { error: "Invalid project type." },
+          { status: 400 }
+        );
       }
-      updates.type = body.type;
+      updates.type = body.type as ProjectType;
     }
 
     if (typeof body?.environment === "string") {
       if (!["development", "staging", "production"].includes(body.environment)) {
-        return NextResponse.json({ error: "Invalid environment." }, { status: 400 });
+        return NextResponse.json(
+          { error: "Invalid environment." },
+          { status: 400 }
+        );
       }
-      updates.environment = body.environment;
+      updates.environment = body.environment as ProjectEnvironment;
     }
 
     if (typeof body?.status === "string") {
@@ -102,7 +104,7 @@ export async function PATCH(
           { status: 400 }
         );
       }
-      updates.status = body.status;
+      updates.status = body.status as ProjectStatus;
     }
 
     if (typeof body?.enableVersioning === "boolean") {
@@ -121,14 +123,12 @@ export async function PATCH(
 
     if (isUpdatingLxAdminPassword) {
       const lxAdminPassword = body.lxAdminPassword.trim();
-
       if (lxAdminPassword.length < 8) {
         return NextResponse.json(
           { error: "Lyrix admin password must be at least 8 characters." },
           { status: 400 }
         );
       }
-
       if (currentLxAdminPassword && currentLxAdminPassword === lxAdminPassword) {
         return NextResponse.json(
           { error: "New password must be different from the current password." },
@@ -144,33 +144,28 @@ export async function PATCH(
       );
     }
 
-    await dbConnect();
+    // Verify ownership and fetch credentials if needed
+    const existingProject = await prisma.project.findFirst({
+      where: { id, ownerId: session.user.id },
+      select: { id: true, name: true, lxAdminPasswordHash: true },
+    });
+
+    if (!existingProject) {
+      return NextResponse.json({ error: "Project not found." }, { status: 404 });
+    }
 
     if (isUpdatingLxAdminPassword) {
-      const projectWithCredentials = await Project.findOne({
-        _id: id,
-        ownerId: session.user.id,
-      })
-        .select("+lxAdminPasswordHash")
-        .lean();
-
-      if (!projectWithCredentials) {
-        return NextResponse.json({ error: "Project not found." }, { status: 404 });
-      }
-
-      if (projectWithCredentials.lxAdminPasswordHash) {
+      if (existingProject.lxAdminPasswordHash) {
         if (!currentLxAdminPassword) {
           return NextResponse.json(
             { error: "Current Lyrix Admin password is required." },
             { status: 400 }
           );
         }
-
         const isCurrentPasswordValid = await bcrypt.compare(
           currentLxAdminPassword,
-          projectWithCredentials.lxAdminPasswordHash
+          existingProject.lxAdminPasswordHash
         );
-
         if (!isCurrentPasswordValid) {
           return NextResponse.json(
             { error: "Current Lyrix Admin password is incorrect." },
@@ -178,20 +173,22 @@ export async function PATCH(
           );
         }
       }
-
-      updates.lxAdminPasswordHash = await bcrypt.hash(body.lxAdminPassword.trim(), 12);
+      updates.lxAdminPasswordHash = await bcrypt.hash(
+        body.lxAdminPassword.trim(),
+        12
+      );
       updates.lxAdminCredentialsCreatedAt = new Date();
     }
 
     if (typeof updates.slug === "string") {
-      const existingSlug = await Project.findOne({
-        ownerId: session.user.id,
-        slug: updates.slug,
-        _id: { $ne: id },
-      })
-        .select("_id")
-        .lean();
-
+      const existingSlug = await prisma.project.findFirst({
+        where: {
+          ownerId: session.user.id,
+          slug: updates.slug as string,
+          NOT: { id },
+        },
+        select: { id: true },
+      });
       if (existingSlug) {
         return NextResponse.json(
           { error: "A project with this slug already exists. Choose another slug." },
@@ -200,15 +197,11 @@ export async function PATCH(
       }
     }
 
-    const project = await Project.findOneAndUpdate(
-      { _id: id, ownerId: session.user.id },
-      { $set: updates },
-      { new: true }
-    ).lean();
-
-    if (!project) {
-      return NextResponse.json({ error: "Project not found." }, { status: 404 });
-    }
+    const project = await prisma.project.update({
+      where: { id },
+      data: updates,
+      omit: { lxAdminPasswordHash: true },
+    });
 
     if (isUpdatingLxAdminPassword) {
       try {
@@ -217,7 +210,7 @@ export async function PATCH(
           title: "Admin credentials updated",
           message: `${project.name} Lyrix Admin credentials were updated.`,
           category: "security",
-          href: `/dashboard/projects/${project._id}`,
+          href: `/dashboard/projects/${project.id}`,
         });
       } catch (notificationError) {
         console.warn(
@@ -248,14 +241,12 @@ export async function DELETE(
     }
 
     const { id } = await params;
-    await dbConnect();
 
-    const deleted = await Project.findOneAndDelete({
-      _id: id,
-      ownerId: session.user.id,
-    }).lean();
+    const deleted = await prisma.project.deleteMany({
+      where: { id, ownerId: session.user.id },
+    });
 
-    if (!deleted) {
+    if (deleted.count === 0) {
       return NextResponse.json({ error: "Project not found." }, { status: 404 });
     }
 

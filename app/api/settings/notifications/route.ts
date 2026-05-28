@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import dbConnect from "@/lib/mongoose";
-import User from "@/models/User";
+import prisma from "@/lib/prisma";
 
 type NotificationPreferences = {
   projectUpdates: boolean;
@@ -20,13 +19,30 @@ const DEFAULT_PREFS: NotificationPreferences = {
 };
 
 function sanitize(input: unknown): NotificationPreferences {
-  const value = (typeof input === "object" && input !== null ? input : {}) as Record<string, unknown>;
+  const value = (
+    typeof input === "object" && input !== null ? input : {}
+  ) as Record<string, unknown>;
   return {
-    projectUpdates: typeof value.projectUpdates === "boolean" ? value.projectUpdates : DEFAULT_PREFS.projectUpdates,
-    pluginReleases: typeof value.pluginReleases === "boolean" ? value.pluginReleases : DEFAULT_PREFS.pluginReleases,
-    billing: typeof value.billing === "boolean" ? value.billing : DEFAULT_PREFS.billing,
-    changelog: typeof value.changelog === "boolean" ? value.changelog : DEFAULT_PREFS.changelog,
-    marketing: typeof value.marketing === "boolean" ? value.marketing : DEFAULT_PREFS.marketing,
+    projectUpdates:
+      typeof value.projectUpdates === "boolean"
+        ? value.projectUpdates
+        : DEFAULT_PREFS.projectUpdates,
+    pluginReleases:
+      typeof value.pluginReleases === "boolean"
+        ? value.pluginReleases
+        : DEFAULT_PREFS.pluginReleases,
+    billing:
+      typeof value.billing === "boolean"
+        ? value.billing
+        : DEFAULT_PREFS.billing,
+    changelog:
+      typeof value.changelog === "boolean"
+        ? value.changelog
+        : DEFAULT_PREFS.changelog,
+    marketing:
+      typeof value.marketing === "boolean"
+        ? value.marketing
+        : DEFAULT_PREFS.marketing,
   };
 }
 
@@ -37,11 +53,10 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    await dbConnect();
-
-    const user = await User.findById(session.user.id)
-      .select("notificationPreferences")
-      .lean();
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { notificationPreferences: true },
+    });
 
     if (!user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
@@ -53,7 +68,10 @@ export async function GET() {
     );
   } catch (error) {
     console.error("GET /api/settings/notifications failed:", error);
-    return NextResponse.json({ error: "Unable to load notification settings." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to load notification settings." },
+      { status: 500 }
+    );
   }
 }
 
@@ -67,19 +85,11 @@ export async function PATCH(request: Request) {
     const body = await request.json();
     const notifications = sanitize(body?.notifications);
 
-    await dbConnect();
-
-    const user = await User.findByIdAndUpdate(
-      session.user.id,
-      { $set: { notificationPreferences: notifications } },
-      { new: true }
-    )
-      .select("notificationPreferences")
-      .lean();
-
-    if (!user) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
-    }
+    const user = await prisma.user.update({
+      where: { id: session.user.id },
+      data: { notificationPreferences: notifications },
+      select: { notificationPreferences: true },
+    });
 
     return NextResponse.json(
       { notifications: sanitize(user.notificationPreferences) },
@@ -87,6 +97,9 @@ export async function PATCH(request: Request) {
     );
   } catch (error) {
     console.error("PATCH /api/settings/notifications failed:", error);
-    return NextResponse.json({ error: "Unable to update notification settings." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to update notification settings." },
+      { status: 500 }
+    );
   }
 }

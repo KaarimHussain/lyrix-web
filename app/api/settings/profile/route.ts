@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import dbConnect from "@/lib/mongoose";
-import User from "@/models/User";
+import prisma from "@/lib/prisma";
 
 export async function GET() {
   try {
@@ -10,20 +9,25 @@ export async function GET() {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    await dbConnect();
-
-    const user = await User.findById(session.user.id)
-      .select("name email")
-      .lean();
+    const user = await prisma.user.findUnique({
+      where: { id: session.user.id },
+      select: { name: true, email: true },
+    });
 
     if (!user) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ profile: { name: user.name, email: user.email } }, { status: 200 });
+    return NextResponse.json(
+      { profile: { name: user.name, email: user.email } },
+      { status: 200 }
+    );
   } catch (error) {
     console.error("GET /api/settings/profile failed:", error);
-    return NextResponse.json({ error: "Unable to load profile settings." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to load profile settings." },
+      { status: 500 }
+    );
   }
 }
 
@@ -41,23 +45,21 @@ export async function PATCH(request: Request) {
       return NextResponse.json({ error: "Name is required." }, { status: 400 });
     }
 
-    await dbConnect();
+    const user = await prisma.user.update({
+      where: { id: session.user.id },
+      data: { name },
+      select: { name: true, email: true },
+    });
 
-    const user = await User.findByIdAndUpdate(
-      session.user.id,
-      { $set: { name } },
-      { new: true }
-    )
-      .select("name email")
-      .lean();
-
-    if (!user) {
-      return NextResponse.json({ error: "User not found" }, { status: 404 });
-    }
-
-    return NextResponse.json({ profile: { name: user.name, email: user.email } }, { status: 200 });
+    return NextResponse.json(
+      { profile: { name: user.name, email: user.email } },
+      { status: 200 }
+    );
   } catch (error) {
     console.error("PATCH /api/settings/profile failed:", error);
-    return NextResponse.json({ error: "Unable to update profile settings." }, { status: 500 });
+    return NextResponse.json(
+      { error: "Unable to update profile settings." },
+      { status: 500 }
+    );
   }
 }

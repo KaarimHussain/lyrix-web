@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
-import dbConnect from "@/lib/mongoose";
-import Project from "@/models/Project";
+import prisma from "@/lib/prisma";
 import { RecentActivityService } from "@/lib/services/recent-activity.service";
 import { NotificationService } from "@/lib/services/notification.service";
-import mongoose from "mongoose";
 import { randomBytes } from "crypto";
+import type { ProjectType, ProjectEnvironment } from "@prisma/client";
 
 function slugify(value: string) {
   return value
@@ -20,13 +19,12 @@ async function generateLxProjectId() {
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const suffix = randomBytes(4).toString("hex").slice(0, 7);
     const lxProjectId = `lx-prj-${suffix}`;
-    const existing = await Project.findOne({ lxProjectId }).select("_id").lean();
-
-    if (!existing) {
-      return lxProjectId;
-    }
+    const existing = await prisma.project.findUnique({
+      where: { lxProjectId },
+      select: { id: true },
+    });
+    if (!existing) return lxProjectId;
   }
-
   throw new Error("Unable to generate a unique Lyrix project ID.");
 }
 
@@ -45,43 +43,41 @@ export async function GET(request: Request) {
     const limit = Math.min(50, Math.max(1, limitRaw));
     const skip = (page - 1) * limit;
 
-    await dbConnect();
-
-    const query: Record<string, unknown> = { ownerId: session.user.id };
-    if (status === "live" || status === "draft") {
-      query.status = status;
-    }
-    if (q) {
-      const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
-      query.$or = [{ name: regex }, { slug: regex }, { url: regex }];
-    }
-
-    const [projects, totalFiltered, totalProjectsCount, statsAggregate] = await Promise.all([
-      Project.find(query).sort({ updatedAt: -1 }).skip(skip).limit(limit).lean(),
-      Project.countDocuments(query),
-      Project.countDocuments({ ownerId: session.user.id }),
-      Project.aggregate([
-        { $match: { ownerId: new mongoose.Types.ObjectId(session.user.id) } },
-        {
-          $group: {
-            _id: null,
-            totalBlocks: { $sum: "$blocksCount" },
-            totalPages: { $sum: "$pagesCount" },
-            liveProjects: {
-              $sum: {
-                $cond: [{ $eq: ["$status", "live"] }, 1, 0],
-              },
-            },
-          },
-        },
-      ]),
-    ]);
-
-    const statsDoc = statsAggregate[0] || {
-      totalBlocks: 0,
-      totalPages: 0,
-      liveProjects: 0,
+    const where = {
+      ownerId: session.user.id,
+      ...(status === "live" || status === "draft"
+        ? { status: status as "live" | "draft" }
+        : {}),
+      ...(q
+        ? {
+            OR: [
+              { name: { contains: q, mode: "insensitive" as const } },
+              { slug: { contains: q, mode: "insensitive" as const } },
+              { url: { contains: q, mode: "insensitive" as const } },
+            ],
+          }
+        : {}),
     };
+
+    const [projects, totalFiltered, totalProjectsCount, statsAggregate, liveProjectsCount] =
+      await Promise.all([
+        prisma.project.findMany({
+          where,
+          orderBy: { updatedAt: "desc" },
+          skip,
+          take: limit,
+          omit: { lxAdminPasswordHash: true },
+        }),
+        prisma.project.count({ where }),
+        prisma.project.count({ where: { ownerId: session.user.id } }),
+        prisma.project.aggregate({
+          where: { ownerId: session.user.id },
+          _sum: { blocksCount: true, pagesCount: true },
+        }),
+        prisma.project.count({
+          where: { ownerId: session.user.id, status: "live" },
+        }),
+      ]);
 
     return NextResponse.json(
       {
@@ -94,9 +90,9 @@ export async function GET(request: Request) {
         },
         stats: {
           totalProjects: totalProjectsCount,
-          liveProjects: statsDoc.liveProjects ?? 0,
-          totalBlocks: statsDoc.totalBlocks ?? 0,
-          totalPages: statsDoc.totalPages ?? 0,
+          liveProjects: liveProjectsCount,
+          totalBlocks: statsAggregate._sum.blocksCount ?? 0,
+          totalPages: statsAggregate._sum.pagesCount ?? 0,
         },
         filters: {
           q,
@@ -159,11 +155,10 @@ export async function POST(request: Request) {
       );
     }
 
-    await dbConnect();
-
-    const existing = await Project.findOne({ ownerId: session.user.id, slug })
-      .select("_id")
-      .lean();
+    const existing = await prisma.project.findUnique({
+      where: { ownerId_slug: { ownerId: session.user.id, slug } },
+      select: { id: true },
+    });
     if (existing) {
       return NextResponse.json(
         { error: "A project with this slug already exists. Choose a different slug." },
@@ -171,19 +166,22 @@ export async function POST(request: Request) {
       );
     }
 
-    const project = await Project.create({
-      ownerId: session.user.id,
-      lxProjectId: await generateLxProjectId(),
-      name,
-      slug,
-      type,
-      environment,
-      status: "draft",
-      url: null,
-      enableVersioning,
-      enableTeamCollab,
-      blocksCount: 0,
-      pagesCount: 0,
+    const project = await prisma.project.create({
+      data: {
+        ownerId: session.user.id,
+        lxProjectId: await generateLxProjectId(),
+        name,
+        slug,
+        type: type as ProjectType,
+        environment: environment as ProjectEnvironment,
+        status: "draft",
+        url: null,
+        enableVersioning,
+        enableTeamCollab,
+        blocksCount: 0,
+        pagesCount: 0,
+      },
+      omit: { lxAdminPasswordHash: true },
     });
 
     try {
@@ -201,7 +199,7 @@ export async function POST(request: Request) {
         title: "Project created",
         message: `${project.name} is ready for setup.`,
         category: "project",
-        href: `/dashboard/projects/${project._id}`,
+        href: `/dashboard/projects/${project.id}`,
       });
     } catch (notificationError) {
       console.warn("Failed to write notification for project creation:", notificationError);

@@ -1,10 +1,9 @@
 import { NextResponse } from "next/server";
 import bcrypt from "bcryptjs";
-import dbConnect from "@/lib/mongoose";
-import Project from "@/models/Project";
+import prisma from "@/lib/prisma";
 
-const LOGIN_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
-const LOGIN_RATE_LIMIT_MAX_FAILURES = 5; // 5 failed attempts
+const LOGIN_RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
+const LOGIN_RATE_LIMIT_MAX_FAILURES = 5;
 
 type LoginAttempt = {
   count: number;
@@ -15,11 +14,9 @@ const loginAttempts = new Map<string, LoginAttempt>();
 
 function getClientIp(request: Request) {
   const forwardedFor = request.headers.get("x-forwarded-for");
-
   if (forwardedFor) {
     return forwardedFor.split(",")[0]?.trim() || "unknown";
   }
-
   return (
     request.headers.get("x-real-ip") ||
     request.headers.get("cf-connecting-ip") ||
@@ -33,31 +30,21 @@ function getRateLimitKey(request: Request, lxProjectId: string) {
 
 function isRateLimited(key: string) {
   const attempt = loginAttempts.get(key);
-
-  if (!attempt) {
-    return false;
-  }
-
+  if (!attempt) return false;
   if (attempt.resetAt <= Date.now()) {
     loginAttempts.delete(key);
     return false;
   }
-
   return attempt.count >= LOGIN_RATE_LIMIT_MAX_FAILURES;
 }
 
 function recordFailedAttempt(key: string) {
   const now = Date.now();
   const existing = loginAttempts.get(key);
-
   if (!existing || existing.resetAt <= now) {
-    loginAttempts.set(key, {
-      count: 1,
-      resetAt: now + LOGIN_RATE_LIMIT_WINDOW_MS,
-    });
+    loginAttempts.set(key, { count: 1, resetAt: now + LOGIN_RATE_LIMIT_WINDOW_MS });
     return;
   }
-
   existing.count += 1;
 }
 
@@ -90,11 +77,16 @@ export async function POST(request: Request) {
       );
     }
 
-    await dbConnect();
-
-    const project = await Project.findOne({ lxProjectId })
-      .select("+lxAdminPasswordHash name slug lxProjectId")
-      .lean();
+    const project = await prisma.project.findUnique({
+      where: { lxProjectId },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        lxProjectId: true,
+        lxAdminPasswordHash: true,
+      },
+    });
 
     if (!project?.lxAdminPasswordHash) {
       recordFailedAttempt(rateLimitKey);
@@ -122,7 +114,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         project: {
-          id: String(project._id),
+          id: project.id,
           name: project.name,
           slug: project.slug,
           lxProjectId: project.lxProjectId,

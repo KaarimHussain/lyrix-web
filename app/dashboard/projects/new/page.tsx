@@ -20,7 +20,7 @@ import { useNotification } from "@/components/providers/notification-provider";
 type ProjectType = "website" | "landing" | "docs" | "app";
 type Environment = "development" | "staging" | "production";
 type CreatedProject = {
-    _id: string;
+    id: string;
     name: string;
     lxProjectId: string;
 };
@@ -162,7 +162,7 @@ export default function NewProjectPage() {
 
         setIsSavingCredentials(true);
         try {
-            const response = await fetch(`/api/projects/${createdProject._id}`, {
+            const response = await fetch(`/api/projects/${createdProject.id}`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ lxAdminPassword }),

@@ -30,7 +30,7 @@ import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { useNotification } from "@/components/providers/notification-provider";
 
 type ApiProject = {
-  _id: string;
+  id: string;
   name: string;
   slug: string;
   url?: string | null;
@@ -152,7 +152,7 @@ function formatRelativeTime(input: string): string {
 
 function mapApiProject(project: ApiProject): Project {
   return {
-    id: project._id,
+    id: project.id,
     name: project.name,
     slug: project.slug,
     url: project.url?.trim() ? project.url : "-",

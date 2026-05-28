@@ -1,9 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import dbConnect from "@/lib/mongoose";
-import User from "@/models/User";
-import VerificationOtp from "@/models/VerificationOtp";
+import prisma from "@/lib/prisma";
 
-/** POST — Verify OTP and mark email as verified */
 export async function POST(req: NextRequest) {
   try {
     const { email, otp } = await req.json();
@@ -15,11 +12,8 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    await dbConnect();
-
-    const record = await VerificationOtp.findOne({
-      email: email.toLowerCase(),
-      otp,
+    const record = await prisma.verificationOtp.findFirst({
+      where: { email: email.toLowerCase(), otp },
     });
 
     if (!record) {
@@ -30,21 +24,21 @@ export async function POST(req: NextRequest) {
     }
 
     if (record.expiresAt < new Date()) {
-      await VerificationOtp.deleteOne({ _id: record._id });
+      await prisma.verificationOtp.delete({ where: { id: record.id } });
       return NextResponse.json(
         { error: "Code has expired. Please request a new one." },
         { status: 400 }
       );
     }
 
-    // Mark email as verified
-    await User.updateOne(
-      { _id: record.userId },
-      { emailVerified: new Date() }
-    );
+    await prisma.user.update({
+      where: { id: record.userId },
+      data: { emailVerified: new Date() },
+    });
 
-    // Clean up OTPs
-    await VerificationOtp.deleteMany({ email: email.toLowerCase() });
+    await prisma.verificationOtp.deleteMany({
+      where: { email: email.toLowerCase() },
+    });
 
     return NextResponse.json({ message: "Email verified successfully" });
   } catch (error) {
