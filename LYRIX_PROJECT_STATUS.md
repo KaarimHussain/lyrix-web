@@ -1,7 +1,7 @@
 # Lyrix Project Status and Next Execution Plan
 
-**Last Updated:** May 14, 2026  
-**Focus Phase:** CLI and starter template — COMPLETE
+**Last Updated:** May 28, 2026  
+**Focus Phase:** Database migration complete — landing page redesign next
 
 ## 1. Current Snapshot
 
@@ -49,9 +49,14 @@ This command clones the `lyrix-starter` template from GitHub, patches the projec
 
 ## Auth and Backend Foundations
 
-- NextAuth integration is present.
+- NextAuth integration is present with credentials and Google OAuth.
 - Email verification, OTP, forgot/reset password flows are present.
-- MongoDB/Mongoose models and DB connectors are in place.
+- **Database migrated from MongoDB/Mongoose → Neon PostgreSQL + Prisma 5** (May 28, 2026).
+  - All 6 models (User, Account, Session, Project, Notification, RecentActivity, VerificationOtp) now live in Prisma schema at `prisma/schema.prisma`.
+  - `lib/prisma.ts` replaces `lib/mongodb.ts` and `lib/mongoose.ts`.
+  - `@auth/prisma-adapter` replaces `@auth/mongodb-adapter`.
+  - All 11 API routes and 2 services rewritten for Prisma client.
+  - `postinstall: prisma generate` added to `package.json` for Vercel builds.
 - API route structure for auth/projects/settings/activity exists.
 
 ## Developer Platform Foundations
@@ -82,17 +87,19 @@ This command clones the `lyrix-starter` template from GitHub, patches the projec
 
 ## 4. What To Work On Next
 
-The CLI and starter template are shipped. The recommended next focus areas are:
+The CLI and starter template are shipped and the database migration is complete. The recommended next focus areas are:
 
-1. **Connect starter to the web dashboard more deeply** — the current `/lx-admin` login proxies auth through `LYRIX_WEB_URL`. Harden this integration, document the env setup clearly, and test end-to-end with a real project ID.
+1. **Landing page redesign** — the current landing page has low conversion for developers and customers. A full redesign is planned using a BaseHub-inspired dark, dev-first aesthetic with a clear value prop: App Router-native CMS, no proprietary query language, self-hosted single-file free tier. Target audience is Next.js developers burned by clunky CMS integrations.
 
-2. **Lyrix block registry and plugin engine** — the starter has a renderer and component service but the plugin engine is still a product surface. Define the block definition type, plugin registration API, and a working example plugin in the starter.
+2. **Connect starter to the web dashboard more deeply** — the current `/lx-admin` login proxies auth through `LYRIX_WEB_URL`. Harden this integration, document the env setup clearly, and test end-to-end with a real project ID.
 
-3. **Lyrix AI integration** — the feature page exists on the web platform. Begin wiring an AI extension point in the starter (even if placeholder-backed for MVP).
+3. **Lyrix block registry and plugin engine** — the starter has a renderer and component service but the plugin engine is still a product surface. Define the block definition type, plugin registration API, and a working example plugin in the starter.
 
-4. **CLI improvements** — add `--no-install` flag support, optional `--pm` flag, and improve Windows path handling in the `execSync` install step (currently uses `cd ${targetDir} && npm install` which may fail on Windows without quoting).
+4. **Lyrix AI integration** — the feature page exists on the web platform. Begin wiring an AI extension point in the starter (even if placeholder-backed for MVP).
 
-5. **Tests and CI** — no tests exist yet for the CLI or starter. Add unit tests for name validation and integration tests for the scaffold output.
+5. **CLI improvements** — add `--no-install` flag support, optional `--pm` flag, and improve Windows path handling in the `execSync` install step (currently uses `cd ${targetDir} && npm install` which may fail on Windows without quoting).
+
+6. **Tests and CI** — no tests exist yet for the CLI or starter. Add unit tests for name validation and integration tests for the scaffold output.
 
 ## 5. CLI v1.0.1 — What Was Shipped
 

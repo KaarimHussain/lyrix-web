@@ -2,7 +2,7 @@
 
 Lyrix is an open-source, code-first visual CMS and block editor for Next.js. It is built for teams who want the speed of a visual editor without giving up ownership of their React components, page structure, data, and deployment pipeline.
 
-The current repository is the Lyrix web platform: marketing pages, feature pages, authentication, dashboard workflows, project APIs, docs routes, and MongoDB-backed product foundations. The CLI/starter-template phase is the next major milestone.
+The current repository is the Lyrix web platform: marketing pages, feature pages, authentication, dashboard workflows, project APIs, docs routes, and a Neon PostgreSQL + Prisma-backed product foundation. The CLI and starter template are shipped.
 
 ## Why Lyrix?
 
@@ -17,9 +17,9 @@ Traditional CMS platforms often add a layer between developers and the product t
 
 - Public marketing site and feature pages for Lyrix AI, Renderer, Plugin Engine, Studio, Team Sync, and Visual Editor.
 - Next.js App Router application using React, TypeScript, and Tailwind CSS.
-- NextAuth authentication with credentials and OAuth support.
+- NextAuth authentication with credentials and Google OAuth support.
 - Email verification, OTP, forgot-password, and reset-password flows.
-- MongoDB/Mongoose data layer for users, accounts, projects, OTPs, and recent activity.
+- Neon PostgreSQL + Prisma 5 data layer for users, accounts, sessions, projects, notifications, OTPs, and recent activity.
 - Dashboard with project listing, search, pagination, stats, project status actions, quick actions, and recent activity.
 - Project CRUD APIs with authenticated ownership checks.
 - Dashboard project cache using session storage, a 15-minute refresh policy, manual refresh, and cache invalidation after mutations.
@@ -33,7 +33,7 @@ Traditional CMS platforms often add a layer between developers and the product t
 - TypeScript
 - Tailwind CSS 4
 - NextAuth 5 beta
-- MongoDB and Mongoose
+- Neon PostgreSQL + Prisma 5
 - Nodemailer
 - Lucide React
 - Framer Motion
@@ -68,14 +68,22 @@ http://localhost:3000
 
 ## Environment Variables
 
-The app expects these variables for the current auth, database, and email flows:
+The app expects these variables in `.env.local` for local development:
 
 ```bash
-MONGODB_URI=
+# Neon PostgreSQL (pooled URL for app runtime)
+DATABASE_URL=
+
+# Neon PostgreSQL (direct URL for prisma db push / migrations)
+DIRECT_URL=
+
+# NextAuth
 AUTH_SECRET=
 AUTH_URL=
 AUTH_GOOGLE_ID=
 AUTH_GOOGLE_SECRET=
+
+# SMTP (Nodemailer — for OTP and password reset emails)
 SMTP_HOST=
 SMTP_PORT=
 SMTP_SECURE=
@@ -84,13 +92,17 @@ SMTP_PASS=
 SMTP_FROM=
 ```
 
+> **Note:** Prisma CLI (`prisma db push`, `prisma studio`) reads from `.env`, not `.env.local`. Create a `.env` file with `DATABASE_URL` and `DIRECT_URL` for local schema operations. Both files are gitignored. On Vercel, set all variables in the project dashboard.
+
 ## Available Scripts
 
 ```bash
-npm run dev      # Start the local Next.js dev server
-npm run build    # Build the production app
-npm run start    # Start the production server
-npm run lint     # Run ESLint
+npm run dev          # Start the local Next.js dev server
+npm run build        # Build the production app
+npm run start        # Start the production server
+npm run lint         # Run ESLint
+npx prisma db push   # Push schema changes to Neon (requires .env with DATABASE_URL)
+npx prisma studio    # Open Prisma Studio to browse the database
 ```
 
 ## Project Structure
@@ -108,10 +120,10 @@ components/
   providers/           Session and notification providers
   ui/                  Reusable UI primitives
 lib/
-  services/            Server-side service helpers
-  mongodb.ts           MongoDB adapter connection
-  mongoose.ts          Mongoose connection
-models/                Mongoose models
+  services/            Server-side service helpers (notification, recent-activity)
+  prisma.ts            Prisma client singleton
+prisma/
+  schema.prisma        Prisma schema — all models and enums for Neon PostgreSQL
 public/                Static assets
 ```
 
