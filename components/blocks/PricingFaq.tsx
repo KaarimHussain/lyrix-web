@@ -4,20 +4,20 @@ import { motion } from "framer-motion";
 
 const faqs = [
     {
-        question: "Do I have to pay to use the visual editor locally?",
-        answer: "No. The local visual editor and block registry are completely free and open-source under the MIT license. You can build as many pages as you want.",
+        question: "What is included in the open-source version?",
+        answer: "The GitHub starter includes the visual editor, block registry, native renderer, local content storage, and Lyrix AI through a local/custom model or a provider API key you bring yourself.",
     },
     {
-        question: "What exactly am I paying for in the Pro tier?",
-        answer: "You are paying for managed infrastructure: cloud synchronization of your content schemas, multi-user collaboration, hosting of the editor UI if you don't want to self-host, and prioritized support.",
+        question: "What does the Cloud subscription add?",
+        answer: "Lyrix Cloud is the paid, managed workspace. It adds cloud projects, team collaboration and permissions, activity history, project sync, and support around the open-source foundation.",
     },
     {
-        question: "Does Lyrix lock me into a specific hosting provider?",
-        answer: "Absolutely not. Lyrix outputs pure JSON data. You can fetch this data in Next.js and render it anywhere—Vercel, AWS, Cloudflare, or a VPS. We have zero opinions on your deployment target.",
+        question: "Can I use my own AI provider?",
+        answer: "Yes. The open-source workflow is designed for a local or custom model and for bring-your-own API keys. You choose the model provider and retain control of its credentials and usage.",
     },
     {
-        question: "Can I self-host the entire Pro tier?",
-        answer: "Currently, the collaboration and cloud sync features are managed by us. However, the core block resolution and rendering engine are completely open-source and run in your own infrastructure.",
+        question: "Can I start open source and move to Cloud later?",
+        answer: "Yes. Start self-hosted when you need full local control, then choose Cloud when a managed team workspace and cloud-only services become valuable to your workflow.",
     },
 ];
 

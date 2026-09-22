@@ -15,8 +15,10 @@ import { cn } from "@/lib/utils";
 import { Box, X, Menu, LogOut, LayoutDashboard } from "lucide-react";
 import Image from "next/image";
 import { signOut } from "next-auth/react";
+import { usePathname } from "next/navigation";
 
 export default function NavbarClient({ isAuthenticated }: { isAuthenticated: boolean }) {
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = React.useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -141,6 +143,8 @@ export default function NavbarClient({ isAuthenticated }: { isAuthenticated: boo
     ),
     []
   );
+
+  if (pathname === "/") return null;
 
   return (
     <header

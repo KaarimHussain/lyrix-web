@@ -1,0 +1,1 @@
+Lyrix lets teams build visually without giving up the React components, Next.js rendering, or deployment pipeline they already own.

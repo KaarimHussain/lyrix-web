@@ -9,7 +9,7 @@ export default function PluginEnginePage() {
   return (
     <main className="flex min-h-[50vh] flex-col bg-background text-foreground selection:bg-amber-500/20 selection:text-amber-700">
       {/* Hero Section */}
-      <section className="relative min-h-[70vh] flex flex-col items-center justify-center overflow-hidden border-b border-border/50 pb-16 pt-25">
+      <section className="relative flex min-h-[640px] items-center justify-center overflow-hidden border-b border-border/50 px-4 pb-20 pt-32 md:min-h-[680px] md:px-6 md:pb-24 md:pt-36">
         <Image
           src="/svgs/Plugin-Engine-BG.svg"
           alt=""
@@ -24,17 +24,17 @@ export default function PluginEnginePage() {
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-amber-600/20 rounded-full blur-[100px] pointer-events-none" />
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-600/30 to-transparent" />
 
-        <div className="container px-4 md:px-6 relative z-10 flex flex-col items-center text-center">
+        <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 text-amber-700 text-sm font-medium mb-6 border border-amber-700/50 backdrop-blur-sm">
             <Blocks className="w-4 h-4" />
             <span>Extend Anytime, Anywhere</span>
           </div>
 
-          <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-b from-white to-white">
+          <h1 className="mb-5 text-4xl font-bold tracking-tight text-foreground md:text-6xl lg:text-7xl">
             <span className="text-amber-700">Plugin</span> Engine
           </h1>
 
-          <p className="text-lg md:text-xl max-w-[700px] mx-auto mb-8 font-light">
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
             Don&apos;t fight restrictive APIs. In Lyrix, creating a plugin to modify behavior or add new editing capabilities is as simple as writing a TypeScript function.
           </p>
           
@@ -58,7 +58,7 @@ export default function PluginEnginePage() {
             </div>
             <h3 className="text-xl font-semibold mb-3">Function-Based Hooks</h3>
             <p className="text-muted-foreground leading-relaxed text-sm">
-              Tap into Lyrix's lifecycles simply by exporting hooks. Hook into saving, publishing, or rendering effortlessly.
+              Tap into Lyrix&apos;s lifecycles simply by exporting hooks. Hook into saving, publishing, or rendering effortlessly.
             </p>
           </div>
           

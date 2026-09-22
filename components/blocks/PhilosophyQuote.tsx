@@ -10,7 +10,7 @@ export function PhilosophyQuote() {
 
             <div className="container-layout relative z-10">
 
-                <div className="py-10 md:py-20 flex flex-col items-center text-center max-w-4xl mx-auto px-4">
+                <div className="py-5 md:py-10 flex flex-col items-center text-center max-w-4xl mx-auto px-4">
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}

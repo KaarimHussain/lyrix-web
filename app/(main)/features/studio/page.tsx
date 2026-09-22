@@ -1,6 +1,5 @@
 import React from "react";
 import { 
-  Sparkles, 
   ArrowRight, 
   Share2, 
   RefreshCw, 
@@ -19,7 +18,7 @@ export default function StudioPage() {
     return (
         <main className="flex min-h-[50vh] flex-col bg-background text-foreground selection:bg-rose-500/20 selection:text-rose-700">
             {/* Hero Section */}
-            <section className="relative min-h-[70vh] flex flex-col items-center justify-center overflow-hidden border-b border-border/50 pb-16">
+            <section className="relative flex min-h-[640px] items-center justify-center overflow-hidden border-b border-border/50 px-4 pb-20 pt-32 md:min-h-[680px] md:px-6 md:pb-24 md:pt-36">
                 <Image
                     src="/svgs/Studio-BG.svg"
                     alt=""
@@ -35,17 +34,17 @@ export default function StudioPage() {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-rose-600/15 rounded-full blur-[100px] pointer-events-none" />
                 <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-rose-500/30 to-transparent" />
 
-                <div className="container px-4 md:px-6 relative z-10 flex flex-col items-center text-center">
+                <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center text-center">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/10 text-rose-600 text-sm font-medium mb-6 border border-rose-500/30 backdrop-blur-sm">
                         <Activity className="w-4 h-4" />
                         <span>Advanced Content Infrastructure</span>
                     </div>
 
-                    <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-gradient-to-b from-white to-white/70">
+                    <h1 className="mb-5 text-4xl font-bold tracking-tight text-foreground md:text-6xl lg:text-7xl">
                         The <span className="text-rose-600">Studio</span>
                     </h1>
 
-                    <p className="text-lg md:text-xl max-w-[800px] mx-auto mb-8 font-light text-black leading-relaxed">
+                    <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
                         Deep tools for serious projects. Visualize your content graph, manage schema migrations, inspect block dependencies, and keep large-scale Lyrix projects healthy at every layer.
                     </p>
 

@@ -1,148 +1,226 @@
-import { codeToHtml } from "shiki";
+"use client";
 
-// ---- code strings ----
-const wpCode = `// functions.php
-register_post_type('hero_block', [...]);
-add_meta_box(
-  'hero_fields', 'Hero Fields',
-  'render_hero_meta', 'hero_block'
-);
-// + 200 more lines...`;
+import { useRef } from "react";
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
+import { Check } from "lucide-react";
 
-const lyrixCode = `import { defineBlock } from 'lyrix/blocks'
+const fadeUp = {
+  hidden: { opacity: 0, y: 18 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, delay: i * 0.08, ease: [0.21, 0.47, 0.32, 0.98] },
+  }),
+};
 
-export const HeroBlock = defineBlock({
-  name: 'Hero',
-  schema: {
-    title: { type: 'string' },
-    subtitle: { type: 'string' },
+const solutions = [
+  {
+    title: "App Router native",
+    description:
+      "No adapters, no custom hooks. getPage() returns typed JSON. Server Components by default.",
   },
-  render: ({ title, subtitle }) => (
-    <section>...</section>
-  )
-})`;
+  {
+    title: "No query language",
+    description:
+      "defineBlock() is the entire API — schema and render function in one typed object.",
+  },
+  {
+    title: "Self-hosted free tier",
+    description:
+      ".lyrix.db lives in your repo. Git-tracked, zero infra, deploys anywhere Next.js does.",
+  },
+];
 
-const jsonCode = `// what your app receives
-{
-  blocks: [
-    { type: "Hero",     data: { title: "Welcome", subtitle: "..." } },
-    { type: "Features", data: { items: [...] } },
-    { type: "CTA",      data: { label: "Get Started" } },
-  ]
-}`;
+type FlowProps = {
+  spine: MotionValue<number>;
+  b1: MotionValue<number>;
+  b2: MotionValue<number>;
+  b3: MotionValue<number>;
+  b4: MotionValue<number>;
+};
 
-const renderCode = `// page.tsx — the entire rendering pattern
-const { blocks } = await getPage(slug)
-const registry = { HeroBlock, FeaturesBlock, CTABlock }
+const GREEN = "oklch(0.55 0.12 155)";
+const GREEN_FILL = "oklch(0.55 0.12 155 / 0.07)";
 
-return blocks.map(({ type, data }) => {
-  const Block = registry[type]
-  return <Block key={type} {...data} />
-})`;
+function WireFlow({ spine, b1, b2, b3, b4 }: FlowProps) {
+  return (
+    <svg
+      viewBox="0 0 460 460"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="w-full h-full"
+      aria-hidden="true"
+    >
+      <defs>
+        <pattern id="sol-dots" x="0" y="0" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="13" cy="13" r="0.75" fill="currentColor" opacity="0.16" />
+        </pattern>
+      </defs>
+      <rect width="460" height="460" fill="url(#sol-dots)" />
 
-// ---- helper ----
-async function Code({ code, lang = "tsx" }: { code: string; lang?: string }) {
-    const html = await codeToHtml(code, {
-        lang,
-        themes: { light: "github-dark", dark: "github-dark" },
-    });
-    return (
-        <div
-            className="rounded-xl border border-border overflow-x-auto text-sm font-mono [&>pre]:p-4 [&>pre]:font-mono [&>pre]:bg-secondary-foreground!"
-            dangerouslySetInnerHTML={{ __html: html }}
-        />
-    );
+      {/* Central spine */}
+      <motion.path
+        d="M 230,32 L 230,428"
+        stroke="currentColor" strokeWidth="1"
+        style={{ pathLength: spine, opacity: 0.16 }}
+      />
+
+      {/* ── Box 1: defineBlock() ── green */}
+      <motion.rect
+        x="148" y="38" width="164" height="48" rx="10"
+        stroke={GREEN} strokeWidth="1.5" fill={GREEN_FILL}
+        style={{ pathLength: b1 }}
+      />
+      <motion.g style={{ opacity: b1 }}>
+        <text x="230" y="69" textAnchor="middle" fill={GREEN}
+          style={{ fontSize: 12, fontFamily: "monospace", fontWeight: 600 }}>
+          defineBlock()
+        </text>
+      </motion.g>
+
+      {/* Arrow 1 → 2 */}
+      <motion.path d="M 230,86 L 230,154" stroke="currentColor" strokeWidth="1.5"
+        style={{ pathLength: b1, opacity: 0.28 }} />
+      <motion.path d="M 223,148 L 230,158 L 237,148" stroke="currentColor" strokeWidth="1.5" fill="none"
+        style={{ pathLength: b1, opacity: 0.28 }} />
+
+      {/* ── Box 2: .lyrix.db ── muted */}
+      <motion.rect
+        x="148" y="162" width="164" height="48" rx="10"
+        stroke="currentColor" strokeWidth="1.5" fill="currentColor" fillOpacity="0.03"
+        style={{ pathLength: b2, opacity: 0.32 }}
+      />
+      <motion.g style={{ opacity: b2 }}>
+        <text x="230" y="193" textAnchor="middle" fill="currentColor" opacity="0.5"
+          style={{ fontSize: 12, fontFamily: "monospace" }}>
+          .lyrix.db
+        </text>
+      </motion.g>
+
+      {/* Arrow 2 → 3 */}
+      <motion.path d="M 230,210 L 230,278" stroke="currentColor" strokeWidth="1.5"
+        style={{ pathLength: b2, opacity: 0.28 }} />
+      <motion.path d="M 223,272 L 230,282 L 237,272" stroke="currentColor" strokeWidth="1.5" fill="none"
+        style={{ pathLength: b2, opacity: 0.28 }} />
+
+      {/* ── Box 3: LyrixRenderer ── muted */}
+      <motion.rect
+        x="148" y="286" width="164" height="48" rx="10"
+        stroke="currentColor" strokeWidth="1.5" fill="currentColor" fillOpacity="0.03"
+        style={{ pathLength: b3, opacity: 0.32 }}
+      />
+      <motion.g style={{ opacity: b3 }}>
+        <text x="230" y="317" textAnchor="middle" fill="currentColor" opacity="0.5"
+          style={{ fontSize: 12, fontFamily: "monospace" }}>
+          LyrixRenderer
+        </text>
+      </motion.g>
+
+      {/* Arrow 3 → 4 */}
+      <motion.path d="M 230,334 L 230,382" stroke="currentColor" strokeWidth="1.5"
+        style={{ pathLength: b3, opacity: 0.28 }} />
+      <motion.path d="M 223,376 L 230,386 L 237,376" stroke="currentColor" strokeWidth="1.5" fill="none"
+        style={{ pathLength: b3, opacity: 0.28 }} />
+
+      {/* ── Box 4: Next.js Page ── green, wider */}
+      <motion.rect
+        x="108" y="388" width="244" height="56" rx="12"
+        stroke={GREEN} strokeWidth="2" fill={GREEN_FILL}
+        style={{ pathLength: b4 }}
+      />
+      <motion.g style={{ opacity: b4 }}>
+        <text x="230" y="423" textAnchor="middle" fill={GREEN}
+          style={{ fontSize: 13, fontFamily: "monospace", fontWeight: 700 }}>
+          Next.js Page
+        </text>
+      </motion.g>
+
+      {/* ── Decorative side branches ── */}
+      <motion.path d="M 148,62 L 82,62"  stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" style={{ pathLength: b1, opacity: 0.14 }} />
+      <motion.path d="M 312,62 L 378,62" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" style={{ pathLength: b1, opacity: 0.14 }} />
+      <motion.path d="M 148,186 L 82,186"  stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" style={{ pathLength: b2, opacity: 0.14 }} />
+      <motion.path d="M 312,186 L 378,186" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" style={{ pathLength: b2, opacity: 0.14 }} />
+      <motion.path d="M 148,310 L 82,310"  stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" style={{ pathLength: b3, opacity: 0.14 }} />
+      <motion.path d="M 312,310 L 378,310" stroke="currentColor" strokeWidth="1" strokeDasharray="3 4" style={{ pathLength: b3, opacity: 0.14 }} />
+
+      {/* Branch endpoint dots */}
+      <motion.circle cx="82"  cy="62"  r="3" fill="currentColor" style={{ opacity: b1 }} opacity="0.18" />
+      <motion.circle cx="378" cy="62"  r="3" fill="currentColor" style={{ opacity: b1 }} opacity="0.18" />
+      <motion.circle cx="82"  cy="186" r="3" fill="currentColor" style={{ opacity: b2 }} opacity="0.18" />
+      <motion.circle cx="378" cy="186" r="3" fill="currentColor" style={{ opacity: b2 }} opacity="0.18" />
+      <motion.circle cx="82"  cy="310" r="3" fill="currentColor" style={{ opacity: b3 }} opacity="0.18" />
+      <motion.circle cx="378" cy="310" r="3" fill="currentColor" style={{ opacity: b3 }} opacity="0.18" />
+    </svg>
+  );
 }
 
-// ---- section (RSC — no "use client") ----
-export async function SolutionSection() {
-    return (
-        <section className="relative py-10 md:py-20 bg-background">
-            <div className="container-layout">
-                <div className="flex flex-col items-start gap-4 mb-10">
-                    <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
-                        02 / HOW IT WORKS
-                    </p>
-                    <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight max-w-3xl">
-                        Blocks are code. Pages are data. Rendering is yours.
-                    </h2>
-                    <p className="text-muted-foreground text-base md:text-lg max-w-xl leading-relaxed">
-                        No proprietary APIs. No abstraction layers. Just React components, typed JSON, and full control over rendering.
-                    </p>
-                </div>
+export function SolutionSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ["start 0.9", "end 0.25"],
+  });
 
-                <div className="flex flex-col gap-4">
-                    {/* Card 1 — before/after */}
-                    <div className="p-6 md:p-8 rounded-2xl border border-border bg-card">
-                        <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-md">
-                            Code-first blocks
-                        </span>
-                        <h3 className="font-semibold text-lg md:text-xl text-foreground mt-3 mb-2">
-                            Define blocks as React components
-                        </h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                            No PHP. No proprietary templating. A block is just a typed React component — lives in your codebase, versioned with git, works with your design system.
-                        </p>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <div>
-                                <span className="text-xs font-medium text-destructive bg-destructive/10 px-3 py-1 rounded-md mb-3 inline-block">
-                                    WordPress way
-                                </span>
-                                <Code code={wpCode} lang="php" />
-                            </div>
-                            <div>
-                                <span className="text-xs font-medium text-green-600 bg-green-500/10 px-3 py-1 rounded-md mb-3 inline-block">
-                                    Lyrix way
-                                </span>
-                                <Code code={lyrixCode} lang="tsx" />
-                            </div>
-                        </div>
-                    </div>
+  const spine = useTransform(scrollYProgress, [0, 0.75], [0, 1]);
+  const b1    = useTransform(scrollYProgress, [0.05, 0.34], [0, 1]);
+  const b2    = useTransform(scrollYProgress, [0.22, 0.51], [0, 1]);
+  const b3    = useTransform(scrollYProgress, [0.38, 0.67], [0, 1]);
+  const b4    = useTransform(scrollYProgress, [0.54, 0.82], [0, 1]);
 
-                    {/* Card 2 — flow + JSON */}
-                    <div className="p-6 md:p-8 rounded-2xl border border-border bg-card">
-                        <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-md">
-                            Pages are data
-                        </span>
-                        <h3 className="font-semibold text-lg md:text-xl text-foreground mt-3 mb-2">
-                            Visual composition outputs typed JSON
-                        </h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                            Editors build pages visually in Lyrix Studio. Under the hood it's a JSON array of blocks — typed, yours, stored wherever you want.
-                        </p>
-                        <div className="flex items-center gap-2 flex-wrap mb-4">
-                            {["Editor composes page", "Lyrix Studio", "JSON → DB / file", "Next.js fetches it"].map((step, i, arr) => (
-                                <div key={i} className="flex items-center gap-2">
-                                    <span className="text-xs font-medium px-3 py-1.5 rounded-lg bg-muted border border-border text-foreground">
-                                        {step}
-                                    </span>
-                                    {i < arr.length - 1 && (
-                                        <span className="text-muted-foreground text-sm">→</span>
-                                    )}
-                                </div>
-                            ))}
-                        </div>
-                        <Code code={jsonCode} lang="json" />
-                    </div>
+  return (
+    <section ref={sectionRef} className="relative py-5 md:py-10 bg-background overflow-hidden">
+      <div className="container-layout">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-20 items-center">
 
-                    {/* Card 3 — render pattern */}
-                    <div className="p-6 md:p-8 rounded-2xl border border-border bg-card">
-                        <span className="text-xs font-medium text-primary bg-primary/10 px-3 py-1 rounded-md">
-                            Rendering is yours
-                        </span>
-                        <h3 className="font-semibold text-lg md:text-xl text-foreground mt-3 mb-2">
-                            You own the entire render lifecycle
-                        </h3>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-6">
-                            No hidden magic. Fetch the JSON, map over the blocks, render your components. That's the entire system.
-                        </p>
-                        <Code code={renderCode} lang="tsx" />
-                        <p className="text-xs text-muted-foreground leading-relaxed mt-4">
-                            You control SSR vs SSG, caching, styling, error boundaries — everything. Lyrix never touches your render output.
-                        </p>
-                    </div>
-                </div>
+          {/* ── Left: Content ── */}
+          <div className="flex flex-col">
+            <motion.p
+              custom={0} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}
+              className="text-[11px] font-mono text-muted-foreground uppercase tracking-[0.12em] mb-5"
+            >
+              02 / How Lyrix Works
+            </motion.p>
+
+            <motion.h2
+              custom={1} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}
+              className="text-4xl md:text-5xl lg:text-[52px] font-bold tracking-[-0.025em] text-foreground leading-[1.06] mb-5"
+            >
+              Blocks are code.<br />Pages are data.
+            </motion.h2>
+
+            <motion.p
+              custom={2} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}
+              className="text-[15px] md:text-[17px] text-muted-foreground leading-[1.75] mb-10 max-w-[420px]"
+            >
+              Lyrix maps directly to how Next.js works — no adapters, no vendor APIs,
+              no new abstractions between your components and your content.
+            </motion.p>
+
+            <div className="flex flex-col divide-y divide-border">
+              {solutions.map((sol, i) => (
+                <motion.div
+                  key={sol.title}
+                  custom={i + 3} variants={fadeUp} initial="hidden" whileInView="visible" viewport={{ once: true }}
+                  className="flex items-start gap-4 py-4 first:pt-0 last:pb-0"
+                >
+                  <div className="w-5 h-5 rounded-full bg-primary/10 flex items-center justify-center shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 text-primary" strokeWidth={2.5} />
+                  </div>
+                  <div>
+                    <p className="text-[14px] font-semibold text-foreground mb-1">{sol.title}</p>
+                    <p className="text-[13px] text-muted-foreground leading-relaxed">{sol.description}</p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
-        </section>
-    );
+          </div>
+
+          {/* ── Right: Wire flow ── */}
+          <div className="relative w-full aspect-square max-w-lg mx-auto lg:mx-0 text-foreground select-none">
+            <WireFlow spine={spine} b1={b1} b2={b2} b3={b3} b4={b4} />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
