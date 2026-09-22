@@ -1,15 +1,15 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import Link from "next/link";
 import { MousePointer2, Sparkles, Zap, Blocks, Users2, Activity, ArrowRight } from "lucide-react";
 
-const fadeUp = {
+const fadeUp: Variants = {
   hidden: { opacity: 0, y: 16 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, delay: i * 0.07, ease: [0.21, 0.47, 0.32, 0.98] },
+    transition: { duration: 0.45, delay: i * 0.07, ease: [0.21, 0.47, 0.32, 0.98] as [number, number, number, number] },
   }),
 };
 
