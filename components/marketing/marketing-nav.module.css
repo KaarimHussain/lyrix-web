@@ -29,12 +29,12 @@
 }
 .desktop > a,
 .trigger {
-  min-height: 40px;
-  padding: 10px 16px;
+  min-height: 46px;
+  padding: 12px 18px;
   border: 0;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
   color: var(--color-ink);
   display: flex;
