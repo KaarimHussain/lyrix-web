@@ -1,15 +1,22 @@
-import { PluginHero } from "@/components/blocks/PluginHero";
-import { PluginGrid } from "@/components/blocks/PluginGrid";
-import { ClosingCta } from "@/components/blocks/ClosingCta";
-import { Footer } from "@/components/blocks/Footer";
+import type { Metadata } from "next";
+import { PageHero, PageShell } from "@/components/landing/PageShell";
+import { PluginGrid } from "@/components/landing/PluginGrid";
+
+export const metadata: Metadata = {
+  title: "Plugins",
+  description: "Official and community-built integrations for Lyrix.",
+};
 
 export default function PluginMarketplacePage() {
-    return (
-        <main className="flex min-h-screen flex-col bg-background text-foreground selection:bg-primary/20 selection:text-primary">
-            <PluginHero />
-            <PluginGrid />
-            <ClosingCta />
-            <Footer />
-        </main>
-    );
+  return (
+    <PageShell>
+      <PageHero
+        eyebrow="Lyrix Ecosystem"
+        title="Plugin"
+        accent="marketplace."
+        text="Official and community-built integrations for Lyrix. Extend your block editor with auth, analytics, data sources, and UI frameworks instantly via CLI."
+      />
+      <PluginGrid />
+    </PageShell>
+  );
 }
