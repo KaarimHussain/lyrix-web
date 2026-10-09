@@ -1,7 +1,7 @@
 # Lyrix Project Status and Next Execution Plan
 
-**Last Updated:** May 28, 2026  
-**Focus Phase:** Database migration complete — landing page redesign next
+**Last Updated:** October 9, 2026  
+**Focus Phase:** Marketing website redesign complete — starter/dashboard integration next
 
 ## 1. Current Snapshot
 
@@ -26,15 +26,35 @@ This command clones the `lyrix-starter` template from GitHub, patches the projec
 
 ## Product and UI
 
-- Public marketing and feature pages exist under `app/(main)` with refreshed feature experiences.
-- Feature positioning now includes dedicated pages for:
-- Lyrix AI
-- Renderer
-- Plugin Engine
-- Studio
-- Team Sync
-- Visual Editor
-- Footer/navbar and feature surfaces have recent UI polish commits.
+### Marketing Website Redesign (completed October 2026)
+
+The whole public site was rebuilt from the approved Penpot design ("Lyrix Landing — Desktop") and merged into `main`.
+
+- **Landing page** (`components/landing/`): one component per section, from Hero and ProductDemo through Run It Your Way (a stacked plan cards layout on mobile), Features, Platform, Showcase, Pricing, Testimonials, FAQ, Blog, ClosingCta and Footer.
+- **Design system:** colour and font tokens in `app/globals.css` (Geist, Instrument Serif, Geist Mono), plus shared `Btn`, `Pill` and `Accent` components in `components/landing/ui.tsx`. Pages are scaled to 0.85 so they don't overwhelm the screen.
+- **Navbar** (`components/marketing/marketing-nav.tsx`): 60px logo; the "Lyrix" wordmark tucks into the logo on scroll and slides back out at the top; larger click targets on the links.
+- **Motion:** scroll reveals with staggered timing (`components/landing/Reveals.tsx` plus CSS), a rise-in for heroes, and a scroll-linked product demo. Respects reduced-motion settings.
+- **Footer watermark:** each letter of "lyrix" lifts and takes a feature colour on hover.
+- **Redesigned pages:**
+  - Shared page frame: `PageShell`, `PageHero`.
+  - Pricing: Cloud $10/mo yearly, $12/mo monthly.
+  - Legal: MIT license, privacy policy, terms (`LegalPage`, with a table of contents).
+  - Plugins, changelog, roadmap, contributing.
+  - The 404 page.
+- **Feature pages** (`FeaturePage` plus `components/landing/features/*Details.tsx`): Visual Editor, Renderer, Lyrix AI, Plugin Engine, Team Sync and Studio, each with an in-depth explanation and illustrations.
+  - Lyrix AI and Plugin Engine are marked "Coming soon".
+  - Team Sync is **Lyrix Cloud only**: not available self-hosted, and marked coming soon.
+  - Studio is presented as the `/lx-admin` dashboard: Pages and Blocks work today; the AI and Site tabs are coming soon.
+- **Removed:**
+  - The `/features/lyrix-ai/chat` page.
+  - The old `landing-page` component and its CSS.
+  - The old pricing, plugin and feature-page blocks.
+  - The unused old navbar (`navbar.tsx` and `navbar-client.tsx`), which loaded images from an external CDN.
+- **Performance:**
+  - All images live locally in `public/images` and were compressed to WebP with ffmpeg: landing images went from ~13.7 MB to ~1.7 MB, and navbar thumbnails from ~32 MB to ~24 KB, resized to 256px.
+  - `next.config.ts` serves AVIF/WebP through `next/image`.
+- **Not part of this redesign:** login, register, the password and email pages, and docs.
+- **Placeholder content to replace later:** the testimonials, the empty product screenshot frames, and the privacy policy's contact email.
 
 ## Dashboard and User Workflow
 
@@ -89,7 +109,7 @@ This command clones the `lyrix-starter` template from GitHub, patches the projec
 
 The CLI and starter template are shipped and the database migration is complete. The recommended next focus areas are:
 
-1. **Landing page redesign** — the current landing page has low conversion for developers and customers. A full redesign is planned using a BaseHub-inspired dark, dev-first aesthetic with a clear value prop: App Router-native CMS, no proprietary query language, self-hosted single-file free tier. Target audience is Next.js developers burned by clunky CMS integrations.
+1. **Landing page redesign** — ✅ Done (October 2026); see "Marketing Website Redesign" above. Remaining: swap the placeholder testimonials, screenshots and privacy contact email for real ones.
 
 2. **Connect starter to the web dashboard more deeply** — the current `/lx-admin` login proxies auth through `LYRIX_WEB_URL`. Harden this integration, document the env setup clearly, and test end-to-end with a real project ID.
 
