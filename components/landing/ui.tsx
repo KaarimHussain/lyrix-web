@@ -2,8 +2,9 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 const tones = {
-  primary: "bg-leaf text-[#fcfcfc]",
-  secondary: "bg-cream text-ink",
+  primary: "bg-leaf text-[#fcfcfc] border-ink [--edge:#181611]",
+  secondary: "bg-cream text-ink border-ink [--edge:#181611]",
+  inverse: "bg-leaf text-[#fcfcfc] border-paper [--edge:#fdfaf3]",
 };
 
 export function Btn({
@@ -11,17 +12,19 @@ export function Btn({
   children,
   tone = "primary",
   size = "md",
+  className = "",
 }: {
   href: string;
   children: ReactNode;
   tone?: keyof typeof tones;
-  size?: "sm" | "md" | "lg";
+  size?: "sm" | "md" | "lg" | "xl";
+  className?: string;
 }) {
-  const sizes = { sm: "h-[35px] px-4 text-sm", md: "h-[41px] px-[22px] text-[15px]", lg: "h-[45px] px-7 text-[15px]" };
+  const sizes = { sm: "h-[35px] px-4 text-sm", md: "h-[41px] px-[22px] text-[15px]", lg: "h-[45px] px-7 text-[15px]", xl: "h-12 px-[30px] text-base" };
   return (
     <Link
       href={href}
-      className={`${tones[tone]} ${sizes[size]} inline-flex items-center justify-center rounded-lg border-[1.5px] border-ink font-geist font-semibold shadow-[3px_3px_0_#181611] transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_#181611] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none`}
+      className={`${tones[tone]} ${sizes[size]} ${className} inline-flex items-center justify-center rounded-lg border-[1.5px] font-geist font-semibold shadow-[3px_3px_0_var(--edge)] transition-[transform,box-shadow] duration-150 hover:-translate-x-px hover:-translate-y-px hover:shadow-[4px_4px_0_var(--edge)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none`}
     >
       {children}
     </Link>
