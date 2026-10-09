@@ -48,7 +48,7 @@ export function FeaturePage({ slug, eyebrow, title, text, soon, primary, points,
               {name}
               {soon && <span className="rounded-full bg-white/14 px-[9px] py-1 font-geist text-xs font-medium normal-case tracking-normal text-paper">Coming soon</span>}
             </p>
-            <h1 className="mt-5 text-[clamp(2.75rem,5.4vw,4.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-paper">
+            <h1 className="mt-5 whitespace-pre-line text-[clamp(2.75rem,5.4vw,4.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-paper">
               {title}
             </h1>
             <p className="mt-6 text-lg leading-[1.55]" style={{ color: tone.body }}>{text}</p>

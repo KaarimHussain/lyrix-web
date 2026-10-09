@@ -13,7 +13,7 @@ export default function RendererPage() {
     <FeaturePage
       slug="renderer"
       eyebrow="High-performance delivery"
-      title="Server-side, not iframes."
+      title={"Server-side,\nnot iframes."}
       text="Skip the bloated iframes. Lyrix renders your visual compositions directly inside your Next.js application for maximum performance and SEO."
       primary={{ label: "Start building", href: "/register" }}
       points={[
