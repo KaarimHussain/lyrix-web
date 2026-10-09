@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Watermark } from "./Watermark";
 
 const columns: [string, [string, string][]][] = [
   ["Product", [["Lyrix AI", "/features/lyrix-ai"], ["Visual Editor", "/features/visual-editor"], ["Renderer", "/features/renderer"], ["Plugin Engine", "/features/plugin-engine"], ["Team Sync", "/features/team-sync"], ["Studio", "/features/studio"]]],
@@ -29,9 +30,7 @@ export function Footer() {
           <p>© {new Date().getFullYear()} Lyrix</p>
         </div>
       </div>
-      <p aria-hidden className="pointer-events-none mt-12 -mb-[0.32em] select-none text-center text-[clamp(10rem,39vw,35rem)] font-semibold leading-none tracking-[-0.06em] text-ink/6">
-        lyrix
-      </p>
+      <Watermark />
     </footer>
   );
 }
