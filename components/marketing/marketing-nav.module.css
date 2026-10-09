@@ -2,6 +2,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 40;
+  zoom: 0.85; /* keep in sync with LandingPage [zoom:0.85] */
   width: 100%;
   max-width: none;
   margin: auto;

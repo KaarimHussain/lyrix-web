@@ -16,7 +16,7 @@ import { Footer } from "./Footer";
 
 export default function LandingPage() {
   return (
-    <main className="bg-paper text-ink">
+    <main className="bg-paper text-ink [zoom:0.85]">
       <Hero />
       <ProductDemo />
       <BackedBy />
