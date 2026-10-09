@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { LayoutTemplate, Layers, Move } from "lucide-react";
 import { FeaturePage } from "@/components/landing/FeaturePage";
+import { VisualEditorDetails } from "@/components/landing/features/VisualEditorDetails";
 
 export const metadata: Metadata = {
   title: "Visual Editor",
@@ -20,6 +21,8 @@ export default function VisualEditorPage() {
         { Icon: Move, title: "True Drag & Drop", text: "Rearrange sections, adjust layouts, and see changes in real-time, exactly as your users will see them." },
         { Icon: Layers, title: "Nested Composition", text: "Build complex, responsive layouts by nesting blocks within slots, giving you unlimited design flexibility." },
       ]}
-    />
+    >
+      <VisualEditorDetails />
+    </FeaturePage>
   );
 }

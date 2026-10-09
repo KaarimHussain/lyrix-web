@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ComponentType } from "react";
+import type { ComponentType, ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PageShell } from "./PageShell";
 import { Btn } from "./ui";
@@ -20,7 +20,7 @@ export const features = {
 
 export type FeatureSlug = keyof typeof features;
 
-export function FeaturePage({ slug, eyebrow, title, text, soon, primary, points }: {
+export function FeaturePage({ slug, eyebrow, title, text, soon, primary, points, children }: {
   slug: FeatureSlug;
   eyebrow: string;
   title: string;
@@ -28,6 +28,7 @@ export function FeaturePage({ slug, eyebrow, title, text, soon, primary, points 
   soon?: boolean;
   primary: { label: string; href: string };
   points: Point[];
+  children?: ReactNode;
 }) {
   const { name, image, tone } = features[slug];
   const shade = (a: number) => `rgba(${tone.rgb},${a})`;
@@ -75,6 +76,8 @@ export function FeaturePage({ slug, eyebrow, title, text, soon, primary, points 
           ))}
         </div>
       </section>
+
+      {children}
 
       <section className="px-4 pb-24 font-geist">
         <div className="mx-auto max-w-[1160px]">
