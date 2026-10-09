@@ -43,7 +43,7 @@ export function FeaturePage({ slug, eyebrow, title, text, soon, cloudOnly, prima
             <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_40%,#8200db_0%,#2a0650_45%,transparent_75%)]" />
           )}
           <div className="absolute inset-0" style={{ background: `linear-gradient(90deg, ${shade(0.95)} 25%, ${shade(0.7)} 55%, transparent 85%)` }} />
-          <div className="rise relative max-w-[580px]">
+          <div className="rise relative max-w-[680px]">
             <p className="flex items-center gap-2.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em]" style={{ color: tone.label }}>
               <span className="size-2.5 rounded-[2px]" style={{ background: tone.label }} />
               {name}
