@@ -4,11 +4,11 @@ import { Footer } from "./Footer";
 import { Reveals } from "./Reveals";
 
 // Shared frame for marketing pages: landing scale, CTA, footer, scroll reveals.
-export function PageShell({ children }: { children: ReactNode }) {
+export function PageShell({ children, cta = true }: { children: ReactNode; cta?: boolean }) {
   return (
     <main className="bg-paper text-ink [zoom:0.85]">
       {children}
-      <ClosingCta />
+      {cta && <ClosingCta />}
       <Footer />
       <Reveals />
     </main>
