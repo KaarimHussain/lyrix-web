@@ -15,7 +15,7 @@
   box-shadow: 0 1px 0 var(--color-line);
 }
 .bar {
-  height: 100px;
+  height: 90px;
   max-width: 1360px;
   margin: auto;
   display: flex;
@@ -70,7 +70,7 @@
 }
 .panel {
   position: absolute;
-  top: 92px;
+  top: 82px;
   left: 5%;
   right: 5%;
   max-width: 780px;
