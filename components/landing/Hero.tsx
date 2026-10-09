@@ -2,7 +2,7 @@ import { Accent, Btn } from "./ui";
 
 export function Hero() {
   return (
-    <section className="px-4 pt-[168px] pb-[88px] text-center max-sm:pt-32">
+    <section className="rise px-4 pt-[168px] pb-[88px] text-center max-sm:pt-32">
       <p className="inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.14em] text-stone">
         <span className="size-[7px] rounded-full bg-leaf" />
         Open source&nbsp;&nbsp;·&nbsp;&nbsp;Next.js App Router

@@ -15,10 +15,10 @@ const faqs = [
 export function FAQ() {
   return (
     <section id="faq" className="px-4 py-[104px] font-geist max-sm:py-16">
-      <h2 className="text-center text-[clamp(2.25rem,4.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
+      <h2 className="reveal text-center text-[clamp(2.25rem,4.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
         Common <Accent><span className="text-[1.13em]">questions.</span></Accent>
       </h2>
-      <div className="mx-auto mt-12 max-w-[680px] space-y-3">
+      <div className="reveal-group mx-auto mt-12 max-w-[680px] space-y-3">
         {faqs.map(([q, a]) => (
           <details key={q} className="group rounded-2xl bg-[#f5f1ea] px-6 py-5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-medium leading-[1.2] text-ink [&::-webkit-details-marker]:hidden">

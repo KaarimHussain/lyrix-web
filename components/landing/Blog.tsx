@@ -14,13 +14,13 @@ export function Blog() {
   return (
     <section className="px-4 py-24 font-geist max-sm:py-16">
       <div className="mx-auto max-w-[1160px]">
-        <div className="flex items-end justify-between gap-4">
+        <div className="reveal flex items-end justify-between gap-4">
           <h2 className="text-[clamp(2.25rem,3.8vw,2.75rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
             Latest <Accent><span className="text-[1.13em]">articles.</span></Accent>
           </h2>
           <Link href="/changelog" className="text-[15px] font-medium text-stone hover:text-ink">See all <span className="ml-1.5">→</span></Link>
         </div>
-        <div className="mt-9 grid gap-5 md:grid-cols-3">
+        <div className="reveal-group mt-9 grid gap-5 md:grid-cols-3">
           {articles.map((a) => (
             <article key={a.title}>
               <div className="relative grid aspect-square place-items-center overflow-hidden rounded-[22px]" style={{ background: a.bg }}>

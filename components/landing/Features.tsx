@@ -16,7 +16,7 @@ const cards = [
 export function Features() {
   return (
     <section className="px-4 pt-5 pb-5">
-      <header className="mx-auto max-w-[800px] text-center">
+      <header className="reveal mx-auto max-w-[800px] text-center">
         <Pill>The editor</Pill>
         <h2 className="mt-[18px] font-geist text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
           Build visually, <Accent><span className="text-[1.13em]">render natively.</span></Accent>
@@ -25,7 +25,7 @@ export function Features() {
           Drag-and-drop pages on top, real React and Next.js underneath.
         </p>
       </header>
-      <div className="mx-auto mt-14 grid max-w-[1200px] gap-5 md:grid-cols-2">
+      <div className="reveal-group mx-auto mt-14 grid max-w-[1200px] gap-5 md:grid-cols-2">
         {cards.map(({ theme, ...card }) => <ImageCard key={card.label} tone={themes[theme]} {...card} />)}
       </div>
     </section>

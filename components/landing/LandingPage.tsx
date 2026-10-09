@@ -13,6 +13,7 @@ import { FAQ } from "./FAQ";
 import { Blog } from "./Blog";
 import { ClosingCta } from "./ClosingCta";
 import { Footer } from "./Footer";
+import { Reveals } from "./Reveals";
 
 export default function LandingPage() {
   return (
@@ -32,6 +33,7 @@ export default function LandingPage() {
       <Blog />
       <ClosingCta />
       <Footer />
+      <Reveals />
     </main>
   );
 }

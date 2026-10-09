@@ -4,7 +4,7 @@ import { Accent, Pill } from "./ui";
 export function Platform() {
   return (
     <section className="px-4 py-[104px] max-sm:py-16">
-      <header className="mx-auto max-w-[620px] text-center">
+      <header className="reveal mx-auto max-w-[620px] text-center">
         <Pill>The platform</Pill>
         <h2 className="mt-[18px] font-geist text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
           Built to <Accent><span className="text-[1.13em]">grow with you.</span></Accent>
@@ -13,7 +13,7 @@ export function Platform() {
           Extend it, share it, and keep everything in one place.
         </p>
       </header>
-      <div className="mx-auto mt-14 grid max-w-[1200px] gap-5 md:grid-cols-2">
+      <div className="reveal-group mx-auto mt-14 grid max-w-[1200px] gap-5 md:grid-cols-2">
         <ImageCard
           scrim="left"
           soon

@@ -13,10 +13,10 @@ const details = [
 export function Details() {
   return (
     <section className="px-4 py-28 font-geist max-sm:py-16">
-      <h2 className="text-center text-[clamp(2.25rem,4.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
+      <h2 className="reveal text-center text-[clamp(2.25rem,4.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
         Small details, <Accent><span className="text-[1.13em]">done right.</span></Accent>
       </h2>
-      <div className="mx-auto mt-[72px] grid max-w-[1160px] gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="reveal-group mx-auto mt-[72px] grid max-w-[1160px] gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
         {details.map(({ Icon, bg, fg, title, text }) => (
           <div key={title} className="max-w-[330px]">
             <span className="grid size-11 place-items-center rounded-[11px]" style={{ background: bg, color: fg }}>

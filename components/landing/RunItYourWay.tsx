@@ -12,7 +12,7 @@ const rows = [
 export function RunItYourWay() {
   return (
     <section className="px-4 py-[104px] max-sm:py-16">
-      <header className="mx-auto max-w-[736px] text-center">
+      <header className="reveal mx-auto max-w-[736px] text-center">
         <Pill>Two ways to run Lyrix</Pill>
         <h2 className="mt-[18px] font-geist text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
           One editor. <Accent><span className="text-[1.13em]">Run it your way.</span></Accent>
@@ -22,7 +22,7 @@ export function RunItYourWay() {
         </p>
       </header>
 
-      <div className="mx-auto mt-14 max-w-[1100px] overflow-x-auto rounded-[26px] border border-line bg-cream p-2.5">
+      <div className="reveal mx-auto mt-14 max-w-[1100px] overflow-x-auto rounded-[26px] border border-line bg-cream p-2.5">
         <table className="w-full min-w-[640px] border-separate border-spacing-0 font-geist">
           <thead>
             <tr>

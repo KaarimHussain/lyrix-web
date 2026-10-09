@@ -6,10 +6,10 @@ export function Pricing() {
   const [yearly, setYearly] = useState(true);
   return (
     <section id="pricing" className="px-4 py-28 font-geist max-sm:py-16">
-      <h2 className="text-center text-[clamp(2.25rem,4.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
+      <h2 className="reveal text-center text-[clamp(2.25rem,4.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
         Simple <Accent><span className="text-[1.13em]">pricing.</span></Accent>
       </h2>
-      <div role="group" aria-label="Billing period" className="mx-auto mt-10 flex w-fit items-center rounded-full bg-[#f1eee7] p-1 text-sm">
+      <div role="group" aria-label="Billing period" className="reveal mx-auto mt-10 flex w-fit items-center rounded-full bg-[#f1eee7] p-1 text-sm">
         <button aria-pressed={!yearly} onClick={() => setYearly(false)} className={`rounded-full px-[22px] py-[9px] ${yearly ? "font-medium text-stone" : "bg-white font-semibold text-ink"}`}>Monthly</button>
         <button aria-pressed={yearly} onClick={() => setYearly(true)} className={`flex items-center gap-2 rounded-full px-[22px] py-[9px] ${yearly ? "bg-white font-semibold text-ink" : "font-medium text-stone"}`}>
           Yearly
@@ -17,7 +17,7 @@ export function Pricing() {
         </button>
       </div>
 
-      <div className="mx-auto mt-10 grid max-w-[820px] gap-5 md:grid-cols-2">
+      <div className="reveal-group mx-auto mt-10 grid max-w-[820px] gap-5 md:grid-cols-2">
         <Plan
           name="Self-hosted"
           price="Free"

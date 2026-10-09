@@ -14,7 +14,7 @@ export function Showcase() {
     <section className="relative overflow-hidden bg-[linear-gradient(#07100b,#0d1d15)] py-[104px] font-geist max-sm:py-16">
       <div className="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.07)_1px,transparent_1px)] bg-[size:28px_28px]" />
       <div className="absolute top-[260px] left-1/2 h-[760px] w-[1100px] max-w-full -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(37,134,81,0.28),transparent)]" />
-      <header className="relative mx-auto max-w-[830px] px-4 text-center">
+      <header className="reveal relative mx-auto max-w-[830px] px-4 text-center">
         <Pill className="bg-[#1b3a2b] text-[#5fd99a]">Showcase</Pill>
         <h2 className="mt-[18px] text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-none tracking-[-0.04em] text-paper">
           See what people are <Accent className="text-[#5fd99a]"><span className="text-[1.13em]">building.</span></Accent>
@@ -22,7 +22,7 @@ export function Showcase() {
         <p className="mt-[18px] text-[19px] leading-[1.4] text-[#8fa79a]">Sites from developers and agencies, built with Lyrix.</p>
       </header>
 
-      <div className="relative mx-auto mt-[78px] grid h-[556px] max-w-[2020px] grid-cols-[500px_800px_500px] items-end justify-center gap-2.5 max-lg:h-auto max-lg:grid-cols-1 max-lg:px-4">
+      <div className="reveal relative mx-auto mt-[78px] grid h-[556px] max-w-[2020px] grid-cols-[500px_800px_500px] items-end justify-center gap-2.5 max-lg:h-auto max-lg:grid-cols-1 max-lg:px-4">
         <Side label={slides[at(-1)]} onClick={() => go(-1)} align="justify-end pr-[85px]" />
         <div>
           <Label text={slides[active]} active />
