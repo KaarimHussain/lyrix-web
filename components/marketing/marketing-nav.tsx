@@ -115,7 +115,7 @@ export default function MarketingNav() {
     >
       <div className={s.bar}>
         <Link href="/" className={s.brand} onClick={close}>
-          <Image src="/images/Logo.png" alt="" width={26} height={30} />
+          <Image src="/images/Logo.png" alt="" width={34} height={39} />
           Lyrix
         </Link>
         <nav className={s.desktop} aria-label="Main navigation">
