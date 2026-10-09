@@ -194,7 +194,7 @@ export default function MarketingNav() {
                     <span className={`${s.thumbnail} ${s[feature.tone]}`}>
                       {feature.image ? (
                         <Image
-                          src={`/images/navbar/${feature.image}.png`}
+                          src={`/images/navbar/${feature.image}.webp`}
                           alt=""
                           fill
                           sizes="56px"

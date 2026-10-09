@@ -38,7 +38,7 @@ export function FeaturePage({ slug, eyebrow, title, text, soon, cloudOnly, prima
       <section className="px-4 pt-[120px] font-geist max-sm:pt-24">
         <div className="relative mx-auto flex min-h-[600px] max-w-[1360px] items-center overflow-hidden rounded-[34px] px-16 py-20 max-md:min-h-[520px] max-md:items-end max-md:px-7 max-md:py-10" style={{ background: tone.bg }}>
           {image ? (
-            <Image src={`/images/landing/${image}.png`} alt="" fill priority sizes="1360px" className="object-cover object-right" />
+            <Image src={`/images/landing/${image}.webp`} alt="" fill priority sizes="1360px" className="object-cover object-right" />
           ) : (
             <div className="absolute inset-0 bg-[radial-gradient(60%_80%_at_80%_40%,#8200db_0%,#2a0650_45%,transparent_75%)]" />
           )}

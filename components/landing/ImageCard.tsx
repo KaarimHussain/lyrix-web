@@ -31,7 +31,7 @@ export function ImageCard({
       className={`relative flex overflow-hidden rounded-[28px] p-11 font-geist max-sm:p-7 ${wide ? "min-h-[520px] gap-8 pb-0 max-md:flex-col md:col-span-2 md:items-start" : "aspect-square flex-col pb-0 max-sm:aspect-auto"}`}
       style={{ background: tone.bg }}
     >
-      <Image src={`/images/landing/${image}.png`} alt="" fill sizes={wide ? "(min-width: 768px) 1200px, 100vw" : "(min-width: 768px) 590px, 100vw"} className="object-cover" />
+      <Image src={`/images/landing/${image}.webp`} alt="" fill sizes={wide ? "(min-width: 768px) 1200px, 100vw" : "(min-width: 768px) 590px, 100vw"} className="object-cover" />
       <div className="absolute" style={scrimStyle} />
       <div className={`relative ${wide ? "md:max-w-[480px]" : ""}`}>
         <p className="flex items-center gap-2.5 font-mono text-[13px] font-semibold uppercase tracking-[0.14em]" style={{ color: tone.label }}>
