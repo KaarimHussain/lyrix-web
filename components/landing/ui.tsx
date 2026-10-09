@@ -28,15 +28,15 @@ export function Btn({
   );
 }
 
-export function Pill({ children }: { children: ReactNode }) {
+export function Pill({ children, className = "bg-mint text-leaf" }: { children: ReactNode; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2.5 rounded-full bg-mint px-5 py-[9px] font-mono text-base font-semibold uppercase tracking-[0.16em] text-leaf max-sm:text-xs">
-      <span className="size-[9px] rounded-full bg-leaf" />
+    <span className={`${className} inline-flex items-center gap-2.5 rounded-full px-5 py-[9px] font-mono text-base font-semibold uppercase tracking-[0.16em] max-sm:text-xs`}>
+      <span className="size-[9px] rounded-full bg-current" />
       {children}
     </span>
   );
 }
 
-export function Accent({ children }: { children: ReactNode }) {
-  return <em className="font-serif font-normal italic tracking-[-0.01em] text-leaf">{children}</em>;
+export function Accent({ children, className = "text-leaf" }: { children: ReactNode; className?: string }) {
+  return <em className={`${className} font-serif font-normal italic tracking-[-0.01em]`}>{children}</em>;
 }
