@@ -12,7 +12,7 @@ import {
   Blocks,
   BookOpen,
 } from "lucide-react";
-import Logo from "@/components/logo";
+import { Btn } from "@/components/landing/ui";
 import { Button } from "@/components/ui/button";
 import s from "./marketing-nav.module.css";
 
@@ -114,8 +114,11 @@ export default function MarketingNav() {
       }}
     >
       <div className={s.bar}>
-        <Link href="/" aria-label="Lyrix home" onClick={close}>
-          <Logo width={60} height={60} />
+        <Link href="/" className={`${s.brand} ${scrolled ? s.tucked : ""}`} aria-label="Lyrix home" onClick={close}>
+          <Image src="/images/Logo.png" alt="" width={71} height={71} priority />
+          <span className={s.wordmark} aria-hidden>
+            <span>Lyrix</span>
+          </span>
         </Link>
         <nav className={s.desktop} aria-label="Main navigation">
           <button
@@ -132,17 +135,10 @@ export default function MarketingNav() {
           <Link href="/pricing">Pricing</Link>
         </nav>
         <div className={s.actions}>
-          <Button
-            asChild
-            variant="outline"
-            size="sm"
-            className="hidden sm:inline-flex h-8 bg-white"
-          >
-            <Link href="/login">Login</Link>
-          </Button>
-          <Button asChild size="sm" className="h-8">
-            <Link href="/register">Register</Link>
-          </Button>
+          <span className={s.login}>
+            <Btn href="/login" size="sm" tone="secondary">Login</Btn>
+          </span>
+          <Btn href="/register" size="sm">Register</Btn>
           <button
             ref={mobileButton}
             className={s.mobileToggle}

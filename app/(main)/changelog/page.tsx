@@ -1,8 +1,7 @@
-import { Footer } from "@/components/blocks/Footer";
+import { PageHero, PageShell } from "@/components/landing/PageShell";
 import { Metadata } from "next";
-import { cn } from "@/lib/utils";
 import {
-    Blocks, Braces, Cpu, FileJson, Globe, Layers, Paintbrush, Puzzle, Terminal, Zap,
+    Braces, Globe, Paintbrush, Terminal, Zap,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -103,102 +102,58 @@ const releases: Release[] = [
 ];
 
 const typeConfig: Record<ChangeType, { label: string; className: string }> = {
-    new: { label: "New", className: "bg-primary/10 text-primary border-primary/20" },
-    improved: { label: "Improved", className: "bg-blue-500/10 text-blue-500 border-blue-500/20" },
-    fixed: { label: "Fixed", className: "bg-destructive/10 text-destructive border-destructive/20" },
-    infra: { label: "Infra", className: "bg-muted text-muted-foreground border-border" },
+    new: { label: "New", className: "bg-mint text-leaf" },
+    improved: { label: "Improved", className: "bg-[#dce6f7] text-[#3b5bc4]" },
+    fixed: { label: "Fixed", className: "bg-[#f5dde6] text-[#c2517a]" },
+    infra: { label: "Infra", className: "bg-[#f1eee7] text-stone" },
 };
 
 export default function ChangelogPage() {
     return (
-        <main className="flex min-h-screen flex-col bg-background text-foreground selection:bg-primary/20 selection:text-primary">
-            {/* Hero */}
-            <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 flex items-center bg-dot-grid overflow-hidden border-b border-border">
-                <div className="container-layout relative z-10 flex flex-col items-start max-w-5xl mx-auto w-full">
-                    <div className="inline-flex items-center rounded-sm border border-border px-2 py-0.5 text-[10px] md:text-xs font-mono uppercase tracking-widest text-muted-foreground bg-muted/20 mb-6">
-                        Changelog
-                    </div>
-                    <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[6rem] leading-[0.9] tracking-tight mb-6">
-                        <span className="block font-medium text-foreground">Every update,</span>
-                        <span className="block italic">
-                            <span className="text-primary underline decoration-1 underline-offset-[10px] sm:underline-offset-[14px]">documented.</span>
-                        </span>
-                    </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-[40rem] font-sans leading-relaxed">
-                        A full history of everything shipped to Lyrix — newest first.
-                    </p>
-                </div>
-            </section>
-
-            {/* Timeline */}
-            <section className="py-16 md:py-24 bg-background">
-                <div className="container-layout max-w-4xl mx-auto">
-                    <div className="relative flex flex-col gap-0">
-                        {/* Vertical line */}
-                        <div className="absolute left-[7px] top-2 bottom-2 w-px bg-border hidden md:block" />
-
-                        {releases.map((release, i) => (
-                            <div key={release.version} className="relative flex flex-col md:flex-row gap-6 md:gap-10 pb-16 last:pb-0">
-                                {/* Dot */}
-                                <div className="hidden md:flex flex-col items-center pt-1 shrink-0">
-                                    <div className={cn(
-                                        "w-4 h-4 rounded-full border-2 z-10",
-                                        i === 0
-                                            ? "bg-primary border-primary shadow-[0_0_10px_oklch(0.55_0.12_155_/_0.6)]"
-                                            : "bg-background border-border"
-                                    )} />
-                                </div>
-
-                                {/* Content */}
-                                <div className="flex-1">
-                                    {/* Release header */}
-                                    <div className="flex flex-wrap items-center gap-3 mb-4">
-                                        <div className="flex items-center gap-2">
-                                            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
-                                                <release.icon className="w-4 h-4" />
-                                            </div>
-                                            <span className="font-mono font-bold text-lg text-foreground tracking-tight">
-                                                {release.version}
-                                            </span>
-                                        </div>
-                                        {release.tag && (
-                                            <span className="text-[10px] font-mono font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                                                {release.tag}
-                                            </span>
-                                        )}
-                                        <span className="text-xs font-mono text-muted-foreground ml-auto">
-                                            {release.date}
-                                        </span>
-                                    </div>
-
-                                    <p className="text-sm text-muted-foreground mb-5 leading-relaxed">
-                                        {release.summary}
-                                    </p>
-
-                                    {/* Changes */}
-                                    <div className="flex flex-col gap-2.5 p-5 rounded-2xl bg-card border border-border">
-                                        {release.changes.map((change, j) => (
-                                            <div key={j} className="flex items-start gap-3">
-                                                <span className={cn(
-                                                    "text-[10px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded border shrink-0 mt-0.5",
-                                                    typeConfig[change.type].className
-                                                )}>
-                                                    {typeConfig[change.type].label}
-                                                </span>
-                                                <span className="text-sm text-foreground/80 leading-relaxed">
-                                                    {change.text}
-                                                </span>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
+        <PageShell>
+            <PageHero
+                eyebrow="Changelog"
+                title="Every update,"
+                accent="documented."
+                text="A full history of everything shipped to Lyrix — newest first."
+            />
+            <section className="px-4 pb-28 font-geist">
+                <ol className="relative mx-auto max-w-[900px]">
+                    <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-line max-md:hidden" />
+                    {releases.map((release, i) => (
+                        <li key={release.version} className="reveal relative grid gap-6 pb-16 last:pb-0 md:grid-cols-[16px_180px_1fr] md:gap-8">
+                            <span className={`mt-2 size-[15px] rounded-full border-2 max-md:hidden ${i === 0 ? "border-leaf bg-leaf shadow-[0_0_0_5px_#ddefe3]" : "border-line bg-paper"}`} />
+                            <div>
+                                <p className="flex items-center gap-2.5">
+                                    <span className="grid size-8 place-items-center rounded-[9px] bg-mint text-leaf">
+                                        <release.icon className="size-4" />
+                                    </span>
+                                    <span className="font-mono text-lg font-semibold tracking-tight text-ink">{release.version}</span>
+                                </p>
+                                <p className="mt-2 font-mono text-xs text-stone">{release.date}</p>
+                                {release.tag && (
+                                    <span className="mt-3 inline-block rounded-full bg-leaf px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.12em] text-white">
+                                        {release.tag}
+                                    </span>
+                                )}
                             </div>
-                        ))}
-                    </div>
-                </div>
+                            <div>
+                                <p className="text-lg leading-[1.45] text-ink">{release.summary}</p>
+                                <ul className="mt-5 space-y-3 rounded-[22px] bg-[#f5f1ea] p-6">
+                                    {release.changes.map((change, j) => (
+                                        <li key={j} className="flex items-start gap-3">
+                                            <span className={`mt-0.5 shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] font-semibold uppercase tracking-[0.08em] ${typeConfig[change.type].className}`}>
+                                                {typeConfig[change.type].label}
+                                            </span>
+                                            <span className="text-[15px] leading-[1.55] text-stone">{change.text}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </li>
+                    ))}
+                </ol>
             </section>
-
-            <Footer />
-        </main>
+        </PageShell>
     );
 }

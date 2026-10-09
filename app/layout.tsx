@@ -1,6 +1,6 @@
 
 import type { Metadata } from "next";
-import { Inter_Tight, Geist_Mono } from "next/font/google";
+import { Inter_Tight, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
 
@@ -8,6 +8,18 @@ const interTight = Inter_Tight({
   variable: "--font-inter-tight",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
+  style: ["normal", "italic"],
+});
+
+const geist = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
   style: ["normal", "italic"],
 });
 
@@ -120,7 +132,7 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <body className={`${interTight.variable} ${geistMono.variable} font-sans antialiased`}>
+      <body className={`${interTight.variable} ${geist.variable} ${instrumentSerif.variable} ${geistMono.variable} font-sans antialiased`}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

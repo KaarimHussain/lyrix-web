@@ -1,13 +1,14 @@
-import { Footer } from "@/components/blocks/Footer";
-import { Metadata } from "next";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
-import { GitBranch, GitPullRequest, Bug, Lightbulb, MessageSquare, Heart } from "lucide-react";
+import type { Metadata } from "next";
+import { GitPullRequest, Bug, Lightbulb, MessageSquare, ArrowUpRight } from "lucide-react";
+import { PageHero, PageShell } from "@/components/landing/PageShell";
+import { Accent, Btn } from "@/components/landing/ui";
 
 export const metadata: Metadata = {
     title: "Contributing",
     description: "Help build the future of developer-first CMS tooling.",
 };
+
+const tints = ["#f5dde6 #c2517a", "#f5e2d6 #c26a2e", "#ddefe3 #258651", "#dce6f7 #3b5bc4"];
 
 const ways = [
     {
@@ -49,112 +50,74 @@ const steps = [
 
 export default function ContributingPage() {
     return (
-        <main className="flex min-h-screen flex-col bg-background text-foreground selection:bg-primary/20 selection:text-primary">
-            {/* Hero */}
-            <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 flex items-center bg-dot-grid overflow-hidden border-b border-border">
-                <div className="container-layout relative z-10 flex flex-col items-start max-w-5xl mx-auto w-full">
-                    <div className="inline-flex items-center rounded-sm border border-border px-2 py-0.5 text-[10px] md:text-xs font-mono uppercase tracking-widest text-muted-foreground bg-muted/20 mb-6">
-                        Open Source
-                    </div>
-                    <h1 className="font-display text-5xl sm:text-6xl md:text-7xl lg:text-[6rem] leading-[0.9] tracking-tight mb-6">
-                        <span className="block font-medium text-foreground">Built by the</span>
-                        <span className="block italic">
-                            <span className="text-primary underline decoration-1 underline-offset-[10px] sm:underline-offset-[14px]">community.</span>
-                        </span>
-                    </h1>
-                    <p className="text-lg md:text-xl text-muted-foreground max-w-[40rem] font-sans leading-relaxed mb-8">
-                        Lyrix is MIT-licensed and open to contributions from everyone. Whether you write code, fix docs, or report bugs — every bit helps.
-                    </p>
-                    <Link href="https://github.com/KaarimHussain/Lyrix" target="_blank">
-                        <Button size="lg" className="font-sans px-8 h-12 text-base">
-                            <GitBranch className="w-4 h-4" />
-                            View on GitHub ↗
-                        </Button>
-                    </Link>
-                </div>
-            </section>
+        <PageShell cta={false}>
+            <PageHero
+                eyebrow="Open Source"
+                title="Built by the"
+                accent="community."
+                text="Lyrix is MIT-licensed and open to contributions from everyone. Whether you write code, fix docs, or report bugs — every bit helps."
+            />
+            <div className="-mt-6 mb-24 flex justify-center">
+                <Btn href="https://github.com/KaarimHussain/Lyrix" size="lg">View on GitHub ↗</Btn>
+            </div>
 
-            {/* Ways to contribute */}
-            <section className="py-16 md:py-24 bg-background border-b border-border">
-                <div className="container-layout max-w-5xl mx-auto">
-                    <div className="mb-12">
-                        <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">01 / Ways to Help</p>
-                        <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">
-                            Every contribution counts.
-                        </h2>
-                    </div>
-
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                        {ways.map((way) => (
-                            <Link
-                                key={way.title}
-                                href={way.href}
-                                target="_blank"
-                                className="group flex flex-col gap-4 p-6 rounded-2xl bg-card border border-border hover:border-primary/40 hover:glow-shadow transition-all duration-300"
-                            >
-                                <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 transition-transform">
-                                    <way.icon className="w-5 h-5" />
-                                </div>
-                                <div>
-                                    <h3 className="font-semibold text-foreground mb-1.5">{way.title}</h3>
-                                    <p className="text-sm text-muted-foreground leading-relaxed">{way.description}</p>
-                                </div>
-                                <span className="text-xs font-medium text-primary mt-auto">{way.label}</span>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* PR Flow */}
-            <section className="py-16 md:py-24 bg-muted/30 border-b border-border">
-                <div className="container-layout max-w-5xl mx-auto">
-                    <div className="mb-12">
-                        <p className="text-xs font-mono text-muted-foreground uppercase tracking-wider mb-3">02 / The Flow</p>
-                        <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight">
-                            How to submit a PR.
-                        </h2>
-                    </div>
-
-                    <div className="flex flex-col gap-0">
-                        {steps.map((s, i) => (
-                            <div key={s.step} className="flex items-start gap-6 group">
-                                <div className="flex flex-col items-center shrink-0">
-                                    <div className="w-10 h-10 rounded-xl border border-border bg-card flex items-center justify-center font-mono text-sm font-bold text-primary group-hover:border-primary/40 transition-colors">
-                                        {s.step}
-                                    </div>
-                                    {i < steps.length - 1 && (
-                                        <div className="w-px h-10 bg-border mt-1" />
-                                    )}
-                                </div>
-                                <p className="text-foreground/80 font-sans leading-relaxed pt-2.5">{s.text}</p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* Thank you note */}
-            <section className="py-16 md:py-24 bg-background">
-                <div className="container-layout max-w-5xl mx-auto flex flex-col items-center text-center gap-6">
-                    <div className="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
-                        <Heart className="w-6 h-6" />
-                    </div>
-                    <h2 className="font-display text-3xl md:text-4xl font-bold tracking-tight max-w-xl">
-                        Thank you for helping build Lyrix.
+            <section className="px-4 pb-24 font-geist">
+                <div className="mx-auto max-w-[1000px]">
+                    <h2 className="reveal text-[clamp(2.25rem,4.4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
+                        Every contribution <Accent><span className="text-[1.13em]">counts.</span></Accent>
                     </h2>
-                    <p className="text-muted-foreground max-w-md leading-relaxed">
-                        Lyrix exists because developers believe content tooling should be open, code-first, and community-owned. You're part of that.
-                    </p>
-                    <Link href="https://github.com/KaarimHussain/Lyrix" target="_blank">
-                        <Button variant="outline" size="lg" className="font-sans px-8 h-12 text-base">
-                            Star the repo ↗
-                        </Button>
-                    </Link>
+                    <div className="reveal-group mt-10 grid gap-5 sm:grid-cols-2">
+                        {ways.map((way, i) => {
+                            const [bg, fg] = tints[i].split(" ");
+                            return (
+                                <a key={way.title} href={way.href} target="_blank" rel="noreferrer" className="group flex flex-col gap-4 rounded-[22px] bg-[#f5f1ea] p-7 transition-colors hover:bg-[#efe9df]">
+                                    <span className="grid size-11 place-items-center rounded-[11px]" style={{ background: bg, color: fg }}>
+                                        <way.icon className="size-5" />
+                                    </span>
+                                    <span>
+                                        <span className="block text-[19px] font-semibold tracking-[-0.01em] text-ink">{way.title}</span>
+                                        <span className="mt-2 block text-[15px] leading-[1.55] text-stone">{way.description}</span>
+                                    </span>
+                                    <span className="mt-auto flex items-center gap-1 text-sm font-medium text-leaf">
+                                        {way.label.replace(" ↗", "")}
+                                        <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                    </span>
+                                </a>
+                            );
+                        })}
+                    </div>
                 </div>
             </section>
 
-            <Footer />
-        </main>
+            <section className="px-4 pb-24 font-geist">
+                <div className="mx-auto max-w-[1000px]">
+                    <h2 className="reveal text-[clamp(2.25rem,4.4vw,3.25rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
+                        How to submit a <Accent><span className="text-[1.13em]">PR.</span></Accent>
+                    </h2>
+                    <ol className="reveal-group mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                        {steps.map((s) => (
+                            <li key={s.step} className="rounded-[22px] border border-line bg-cream p-6">
+                                <span className="font-mono text-sm font-semibold text-leaf">{s.step}</span>
+                                <p className="mt-6 text-[17px] leading-[1.45] text-ink">{s.text}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+
+            <section className="px-4 pb-24 font-geist">
+                <div className="reveal mx-auto max-w-[1000px] rounded-[26px] bg-ink px-6 py-16 text-center text-paper">
+                    <h2 className="mx-auto max-w-[560px] text-[clamp(2rem,3.6vw,2.75rem)] font-semibold leading-[1.05] tracking-[-0.03em]">
+                        Thank you for helping build <Accent className="text-[#5fd99a]">Lyrix.</Accent>
+                    </h2>
+                    <p className="mx-auto mt-5 max-w-[460px] leading-[1.55] text-[#b9b4aa]">
+                        Lyrix exists because developers believe content tooling should be open, code-first, and community-owned. You&apos;re part of that.
+                    </p>
+                    <div className="mt-8">
+                        <Btn href="https://github.com/KaarimHussain/Lyrix" tone="inverse">Star the repo ↗</Btn>
+                    </div>
+                </div>
+            </section>
+        </PageShell>
     );
 }
