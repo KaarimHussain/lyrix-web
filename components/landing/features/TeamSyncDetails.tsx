@@ -185,9 +185,12 @@ export function TeamSyncDetails() {
           </div>
           <div className="bg-cream p-8">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-stone">Self-hosted</p>
-            <h3 className="mt-4 text-[26px] font-semibold tracking-[-0.02em] text-ink">One admin login</h3>
+            <h3 className="mt-4 text-[26px] font-semibold tracking-[-0.02em] text-ink">Not included</h3>
             <p className="mt-5 text-[15px] leading-[1.55] text-stone">
-              Self-hosted projects sign in to the editor with the project ID and password. Team Sync is planned as part of Lyrix Cloud.
+              Team Sync is available on Lyrix Cloud only. Self-hosted projects keep a single admin login with the project ID and password.
+            </p>
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#f1eee7] px-3 py-1.5 text-sm text-stone">
+              <Minus className="size-4" /> No live presence, roles or shared history
             </p>
           </div>
         </div>

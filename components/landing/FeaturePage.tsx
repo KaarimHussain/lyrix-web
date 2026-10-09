@@ -20,12 +20,13 @@ export const features = {
 
 export type FeatureSlug = keyof typeof features;
 
-export function FeaturePage({ slug, eyebrow, title, text, soon, primary, points, children }: {
+export function FeaturePage({ slug, eyebrow, title, text, soon, cloudOnly, primary, points, children }: {
   slug: FeatureSlug;
   eyebrow: string;
   title: string;
   text: string;
   soon?: boolean;
+  cloudOnly?: boolean;
   primary: { label: string; href: string };
   points: Point[];
   children?: ReactNode;
@@ -47,6 +48,7 @@ export function FeaturePage({ slug, eyebrow, title, text, soon, primary, points,
               <span className="size-2.5 rounded-[2px]" style={{ background: tone.label }} />
               {name}
               {soon && <span className="rounded-full bg-white/14 px-[9px] py-1 font-geist text-xs font-medium normal-case tracking-normal text-paper">Coming soon</span>}
+              {cloudOnly && <span className="rounded-full bg-paper px-[9px] py-1 font-geist text-xs font-semibold normal-case tracking-normal text-ink">Lyrix Cloud only</span>}
             </p>
             <h1 className="mt-5 whitespace-pre-line text-[clamp(2.75rem,5.4vw,4.75rem)] font-semibold leading-[1] tracking-[-0.045em] text-paper">
               {title}

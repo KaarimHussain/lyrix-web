@@ -29,7 +29,7 @@ export function Platform() {
           image="team"
           label="Team sync"
           title={"Edit together,\nstay in sync."}
-          text="Editors and developers work on the same pages, with changes shared as you go."
+          text="Editors and developers work on the same pages, with changes shared as you go. On Lyrix Cloud."
           tone={{ bg: "#070707", rgb: "7,7,7", label: "#cfcfcf", body: "#cfcfcf" }}
         />
         <ImageCard

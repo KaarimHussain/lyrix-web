@@ -6,6 +6,7 @@ const rows = [
   ["Editing", "Invite clients and editors, with permissions", "Admin login with your project ID"],
   ["Content", "Managed workspace and project sync", "Plain files in your repo"],
   ["AI", "Managed Lyrix AI", "Your own model or API key"],
+  ["Team Sync", "Live collaboration, roles and history (coming soon)", "Not available"],
   ["Price", "$10 / month, billed yearly", "Free, MIT licensed"],
 ];
 
