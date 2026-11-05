@@ -89,7 +89,6 @@ export const metadata: Metadata = {
   category: "technology",
 };
 
-import { NotificationProvider } from "@/components/providers/notification-provider";
 
 export default function RootLayout({
   children,
@@ -138,7 +137,7 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        <NotificationProvider>{children}</NotificationProvider>
+        {children}
       </body>
     </html>
   );

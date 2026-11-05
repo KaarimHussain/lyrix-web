@@ -2,10 +2,10 @@ import { Accent, Btn, Pill } from "./ui";
 
 const rows = [
   ["Setup", "Minutes, no terminal", "One command: npx create-lyrix-app"],
-  ["Hosting", "Managed by Lyrix", "Anywhere Next.js runs"],
-  ["Editing", "Invite clients and editors, with permissions", "Admin login with your project ID"],
+  ["Hosting", "Managed by Lyrix (coming soon)", "Anywhere Next.js runs"],
+  ["Editing", "Sign in with Google or email", "Admin login with your project ID"],
   ["Content", "Managed workspace and project sync", "Plain files in your repo"],
-  ["AI", "Managed Lyrix AI", "Your own model or API key"],
+  ["AI", "Managed Lyrix AI", "Not included yet"],
   ["Team Sync", "Live collaboration, roles and history (coming soon)", "Not available"],
   ["Price", "$10 / month, billed yearly", "Free, MIT licensed"],
 ];

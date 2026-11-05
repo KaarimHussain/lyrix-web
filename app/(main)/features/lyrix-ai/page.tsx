@@ -5,22 +5,22 @@ import { LyrixAIDetails } from "@/components/landing/features/LyrixAIDetails";
 
 export const metadata: Metadata = {
   title: "Lyrix AI",
-  description: "Describe a page and get a starting point built from your own blocks. Lyrix AI is coming soon.",
+  description: "Describe a page and Lyrix AI builds it from your own widgets, blocks and theme. Available on Lyrix Cloud.",
 };
 
 export default function LyrixAIPage() {
   return (
     <FeaturePage
       slug="lyrix-ai"
-      soon
+      cloudOnly
       eyebrow="Intelligent content generation"
       title={"Describe it.\nBuild it."}
-      text="Stop staring at blank pages. Lyrix AI is being built to help you draft, refine, and translate content right inside the editor, starting from your own blocks."
-      primary={{ label: "See the roadmap", href: "/roadmap" }}
+      text="Stop staring at blank pages. Tell Lyrix AI what you want and it builds and edits your pages right inside your site, using your own widgets, blocks and theme."
+      primary={{ label: "Try Lyrix Cloud", href: "/register" }}
       points={[
-        { Icon: Zap, title: "Instant Generation", text: "Generate landing page copy, blog posts, or product descriptions from a simple prompt." },
-        { Icon: Brain, title: "Context Aware", text: "Lyrix AI will read your existing content to match your brand's tone and style." },
-        { Icon: MessageSquare, title: "Inline Editing", text: "Select any text block to rewrite, expand, summarize, or change the tone without leaving the editor." },
+        { Icon: Zap, title: "Whole Pages", text: "Ask for a page and the agent lays it out, writes the copy and saves it as a draft you can review." },
+        { Icon: Brain, title: "Context Aware", text: "Lyrix AI reads your existing pages and theme, so new work matches your site's tone and style." },
+        { Icon: MessageSquare, title: "Inline Editing", text: "Use Ask AI on any element to rewrite, shorten or change the tone of its text without leaving the editor." },
       ]}
     >
       <LyrixAIDetails />

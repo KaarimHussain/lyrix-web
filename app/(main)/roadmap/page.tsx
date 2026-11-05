@@ -48,19 +48,19 @@ const items: RoadmapItem[] = [
     },
     {
         title: "Visual Feature Pages",
-        description: "Dedicated pages for Lyrix AI, Visual Editor, Renderer, Plugin Engine, Team Sync, and AI Automation.",
+        description: "Dedicated pages for the Visual Editor, Renderer, Lyrix AI, Plugin Engine, Team Sync and Studio.",
         icon: Paintbrush,
         status: "done",
     },
     {
-        title: "Plugin Marketplace UI",
-        description: "Searchable, filterable plugin registry with copy-to-install commands and category filtering.",
+        title: "Plugin Hub",
+        description: "A public catalogue of plugins. Every upload is scanned and AI-reviewed; Cloud runs only approved versions in a sandbox.",
         icon: Puzzle,
         status: "done",
     },
     {
         title: "Pricing Page",
-        description: "Community, Pro, and Enterprise tiers with transparent feature breakdowns and FAQ section.",
+        description: "Free self-hosted and Lyrix Cloud plans, with yearly and monthly billing.",
         icon: Layers,
         status: "done",
     },
@@ -70,12 +70,42 @@ const items: RoadmapItem[] = [
         icon: Braces,
         status: "done",
     },
+    {
+        title: "Visual Page Editor",
+        description: "Drag-and-drop page and block editor with live preview, per-device settings, drafts, publishing and version history.",
+        icon: Blocks,
+        status: "done",
+    },
+    {
+        title: "Plugin System",
+        description: "A plugin is one TypeScript file that adds blocks, commands, fields, AI tools and save or publish hooks. Live on Lyrix Cloud.",
+        icon: Plug,
+        status: "done",
+    },
+    {
+        title: "Lyrix AI",
+        description: "An AI agent that builds and edits pages from your own widgets, blocks and theme, plus Ask AI on any element. Live on Lyrix Cloud.",
+        icon: Sparkles,
+        status: "done",
+    },
+    {
+        title: "Block Registry & Renderer",
+        description: "Maps JSON page data to real React components on the server, with container queries for tablet and mobile.",
+        icon: Cpu,
+        status: "done",
+    },
 
     // In Progress
     {
-        title: "Block Registry & Runtime Renderer",
-        description: "Core block resolution engine that maps JSON page data to React components at runtime.",
-        icon: Cpu,
+        title: "Public Hosting on Lyrix Cloud",
+        description: "Publish Cloud sites to the web on a Lyrix address or your own domain.",
+        icon: Globe,
+        status: "in-progress",
+    },
+    {
+        title: "Plugins and AI for Self-Hosted",
+        description: "Install Plugin Hub plugins with lyrix add, and connect your own AI model or API key.",
+        icon: Puzzle,
         status: "in-progress",
     },
     {
@@ -92,24 +122,6 @@ const items: RoadmapItem[] = [
     },
 
     // Planned
-    {
-        title: "Visual Page Editor",
-        description: "Drag-and-drop block composer with live preview. Build pages visually without leaving your codebase.",
-        icon: Blocks,
-        status: "planned",
-    },
-    {
-        title: "Plugin System",
-        description: "Function-based hook system for extending Lyrix with custom fields, lifecycle hooks, and block presets.",
-        icon: Plug,
-        status: "planned",
-    },
-    {
-        title: "Lyrix AI Integration",
-        description: "AI-assisted block generation, content translation, and inline editing powered by LLMs.",
-        icon: Sparkles,
-        status: "planned",
-    },
     {
         title: "Team Sync & Collaboration",
         description: "Multiplayer editing with presence indicators, granular version history, and role-based permissions.",

@@ -25,7 +25,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
           note="Open source, MIT licensed."
           className="border border-line bg-cream"
           cta={<Btn href="https://github.com/KaarimHussain/lyrix-starter" tone="secondary" className="w-full">View on GitHub</Btn>}
-          features={["Visual editor, block registry and native renderer", "Local content storage (.lyrix.db)", "Lyrix AI with your own model or API key", "Self-host anywhere with the starter template"]}
+          features={["Visual editor, block registry and native renderer", "Local content storage (.lyrix.db)", "Admin login and page editor at /lx-admin", "Self-host anywhere with the starter template"]}
         />
         <Plan
           name="Cloud"
@@ -34,7 +34,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
           note={yearly ? "Or $12 / month, billed monthly." : "Or $10 / month, billed yearly."}
           className="bg-[#f1eee7]"
           cta={<Btn href="/register" className="w-full">Start with Cloud</Btn>}
-          features={["Everything in the open-source starter", "Cloud project dashboard and managed workspace", "Team collaboration, permissions and activity history", "Managed project sync and support"]}
+          features={["Visual page and block editor with version history", "Lyrix AI with monthly credits", "Plugin Hub with reviewed plugins", "Theme editor, forms and media uploads"]}
         />
       </div>
     </section>

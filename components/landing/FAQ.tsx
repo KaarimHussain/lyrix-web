@@ -4,12 +4,13 @@ import { Accent } from "./ui";
 const faqs = [
   ["What is Lyrix?", "An open-source CMS and visual page builder for Next.js. You compose pages from your own React blocks, and Lyrix renders them natively in your App Router project."],
   ["Do I need to know how to code?", "Editors and clients can build pages visually without code. A developer sets up the project and registers the blocks they can use."],
-  ["What is included in the open-source version?", "The visual editor, block registry and native renderer, local content storage, and Lyrix AI with your own model or API key. It is free and MIT licensed."],
-  ["What does Lyrix Cloud add?", "A managed workspace and project dashboard, team collaboration with permissions and activity history, managed project sync, managed Lyrix AI, and support."],
-  ["Can I use my own AI provider?", "Yes. Self-hosted projects bring their own model or API key. Lyrix Cloud includes managed Lyrix AI."],
-  ["Can I start open source and move to Cloud later?", "Yes. Your pages and blocks are plain files in your repo, so you can connect the same project to Lyrix Cloud whenever you need it."],
+  ["What is included in the open-source version?", "The visual editor, block registry, native renderer and local content storage. It is free and MIT licensed. Lyrix AI and plugins run on Lyrix Cloud today and come to self-hosted projects later."],
+  ["What does Lyrix Cloud add?", "A dashboard for all your sites, a visual page and block editor with drafts, publishing and version history, a theme editor, forms, Lyrix AI that builds and edits pages, and reviewed plugins from the Plugin Hub."],
+  ["Can I use my own AI provider?", "Not yet. Lyrix Cloud includes managed Lyrix AI with monthly credits, so there is no model or key to set up. Bringing your own model to self-hosted projects is planned."],
+  ["Can I start open source and move to Cloud later?", "Yes. Both use the same page format, so what you build self-hosted fits Lyrix Cloud. Moving a project over is not automated yet."],
   ["How is Lyrix different from Sanity or Payload?", "Lyrix is built around a visual editor for your own React components. Pages are JSON files in your repo, rendered server-side as real React, so there is no separate content backend to run."],
-  ["Is Lyrix AI available yet?", "It is in development. Self-hosted projects will bring their own model or API key, and we will announce it in the changelog when it ships."],
+  ["Is Lyrix AI available yet?", "Yes, on Lyrix Cloud. Describe a page and it builds it from your site's widgets, blocks and theme, or use Ask AI to rewrite any element. Self-hosted support comes later."],
+  ["Are plugins safe to install?", "Every plugin upload is scanned for unsafe code and reviewed by AI, and the Lyrix team approves each version before it can run on Lyrix Cloud. On Cloud, plugins run in an isolated sandbox with no access to your data."],
 ];
 
 export function FAQ() {

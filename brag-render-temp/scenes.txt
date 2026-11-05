@@ -1,5 +1,0 @@
-file 'C:\Users\AL SYED COMPUTER\Desktop\lyrix\lyrix-web\brag-render-temp/01-promise.mp4'
-file 'C:\Users\AL SYED COMPUTER\Desktop\lyrix\lyrix-web\brag-render-temp/02-registry.mp4'
-file 'C:\Users\AL SYED COMPUTER\Desktop\lyrix\lyrix-web\brag-render-temp/03-render.mp4'
-file 'C:\Users\AL SYED COMPUTER\Desktop\lyrix\lyrix-web\brag-render-temp/04-system.mp4'
-file 'C:\Users\AL SYED COMPUTER\Desktop\lyrix\lyrix-web\brag-render-temp/05-outro.mp4'

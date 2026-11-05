@@ -1,9 +1,7 @@
 import { ArrowRight, Cloud, KeyRound, Sparkles } from "lucide-react";
-import { InDevelopment } from "./InDevelopment";
 import { Accent } from "../ui";
 
-// Lyrix AI is in development. Everything here is framed as the plan, sourced from the
-// landing page, pricing, roadmap and FAQ copy. Keep it labelled until it ships.
+// Lyrix AI is live on Lyrix Cloud; self-hosted AI isn't built yet.
 const violet = "#8200db";
 const lilac = "#c084fc";
 
@@ -71,13 +69,12 @@ export function LyrixAIDetails() {
         <div className="mx-auto max-w-[1160px]">
           <Heading
             dark
-            kicker="How it's planned to work"
+            kicker="How it works"
             title="A starting point,"
             accent="from your own blocks."
             text="Describe the page you want. Lyrix AI drafts it from the widgets and blocks already registered in your project, so the result looks like your site, not a template. Then you finish it in the visual editor."
           />
           <ConceptMock />
-          <p className="reveal mt-6 text-sm text-[#a9a3b5]">Illustration of the planned experience. Details may change before release.</p>
         </div>
       </section>
 
@@ -87,14 +84,14 @@ export function LyrixAIDetails() {
             kicker="Your model, your keys"
             title="Bring your own,"
             accent="or let us run it."
-            text="Lyrix AI is designed to work the same way you run the rest of Lyrix."
+            text="Lyrix AI runs on Lyrix Cloud today. Self-hosted support comes next."
           />
           <div className="reveal-group mt-12 grid gap-5 md:grid-cols-2">
             <div className="rounded-[26px] border border-line bg-cream p-8">
               <span className="grid size-11 place-items-center rounded-[11px] bg-[#f3e8ff]" style={{ color: violet }}><KeyRound className="size-5" /></span>
               <h3 className="mt-6 text-[26px] font-semibold tracking-[-0.02em] text-ink">Self-hosted</h3>
               <p className="mt-3 text-[15px] leading-[1.55] text-stone">
-                Connect a local or custom model, or an API key from the provider you choose. Your credentials and usage stay under your control.
+                Coming later: connect a local model or your own API key. Self-hosted Lyrix doesn&apos;t include AI yet.
               </p>
             </div>
             <div className="rounded-[26px] bg-[#f3e8ff] p-8">
@@ -108,7 +105,6 @@ export function LyrixAIDetails() {
         </div>
       </section>
 
-      <InDevelopment name="Lyrix AI" color={violet} />
     </>
   );
 }

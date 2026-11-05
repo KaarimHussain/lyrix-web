@@ -261,15 +261,15 @@ lyrix add plugin @lyrix/auth-supabase`,
     "plugins-overview": {
         title: "Plugin System Overview",
         badge: "Plugin System",
-        description: "Lyrix's plugin system lets you extend the editor and renderer with zero friction.",
+        description: "Extend the editor, the renderer and Lyrix AI with one TypeScript file. Live on Lyrix Cloud.",
         sections: [
             {
                 heading: "How plugins work",
-                body: "A plugin is a plain TypeScript module that exports hooks, custom field types, or block presets. No proprietary DSL — just functions.",
+                body: "A plugin is one TypeScript file that exports a name, a version and a setup function. Inside setup it registers what it adds through the lyrix object. No proprietary DSL, just functions.",
             },
             {
-                heading: "Plugin types",
-                body: "There are three kinds of plugins: Block plugins (add new blocks), Field plugins (add new schema field types), and Hook plugins (tap into lifecycle events like save and publish).",
+                heading: "What a plugin can add",
+                body: "Blocks editors can drop on any page (addBlock), commands in the editor's command palette (addCommand), field types for block settings (addField), tools Lyrix AI can call (addAiTool), HTML changes after rendering (transformRender), and hooks that run when a page is saved, published or rendered (on).",
             },
         ],
         prev: { label: "lyrix build", slug: "cli-build" },
@@ -282,17 +282,26 @@ lyrix add plugin @lyrix/auth-supabase`,
         sections: [
             {
                 heading: "Basic structure",
-                body: "A plugin is just an object with a name and optional hooks.",
-                code: `// my-plugin/index.ts
-import { definePlugin } from "@lyrix/core";
+                body: "A plugin is an object with a name, a version and a setup function. Types come from @lyrix/plugin; it is the only import allowed.",
+                code: `// hello-badge.ts
+import type { LyrixPlugin } from "@lyrix/plugin";
 
-export default definePlugin({
-  name: "my-plugin",
-  onBeforeSave: async (page) => {
-    console.log("Saving page:", page.slug);
-    return page;
+export default {
+  name: "hello-badge",
+  version: "1.0.0",
+  setup(lyrix) {
+    lyrix.addBlock({
+      type: "badge",
+      label: "Hello badge",
+      fields: {
+        text: { type: "text", label: "Text", default: "Hello" },
+      },
+      render(props) {
+        return \`<span class="badge">\${props.text}</span>\`;
+      },
+    });
   },
-});`,
+} satisfies LyrixPlugin;`,
                 lang: "ts",
             },
         ],
@@ -302,17 +311,15 @@ export default definePlugin({
     "plugins-publish": {
         title: "Publishing a Plugin",
         badge: "Plugin System",
-        description: "Share your plugin with the Lyrix community via npm.",
+        description: "Share your plugin through the Lyrix Plugin Hub.",
         sections: [
             {
-                heading: "Package naming",
-                body: "Follow the convention @lyrix/your-plugin-name for official-style packages, or lyrix-plugin-your-name for community packages.",
+                heading: "Upload to the Plugin Hub",
+                body: "In Lyrix Cloud, open Plugins and upload your .ts file. Names use lowercase letters, digits and dashes, and a published version never changes, so bump the version for every update.",
             },
             {
-                heading: "Publishing",
-                body: "Lyrix plugins are just npm packages. Publish normally.",
-                code: `npm publish --access public`,
-                lang: "bash",
+                heading: "Review",
+                body: "Every upload is checked for unsafe code (no eval, no Node APIs, no hidden or minified code; network access only to domains you declare) and reviewed by AI. The Lyrix team approves each version before it runs on Lyrix Cloud, where plugins run in an isolated sandbox.",
             },
         ],
         prev: { label: "Creating a Plugin", slug: "plugins-create" },

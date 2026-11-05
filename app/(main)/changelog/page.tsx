@@ -1,7 +1,7 @@
 import { PageHero, PageShell } from "@/components/landing/PageShell";
 import { Metadata } from "next";
 import {
-    Braces, Globe, Paintbrush, Terminal, Zap,
+    Braces, Cloud, Globe, Paintbrush, Terminal, Zap,
 } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -27,9 +27,23 @@ type Release = {
 
 const releases: Release[] = [
     {
+        version: "Lyrix Cloud",
+        date: "October 2026",
+        tag: "Latest",
+        icon: Cloud,
+        summary: "Lyrix Cloud is live: a hosted dashboard and editor for your sites, with Lyrix AI and the Plugin Hub.",
+        changes: [
+            { type: "new", text: "Sites dashboard with Overview, Pages, Theme, Forms, AI and Settings for each site" },
+            { type: "new", text: "Visual page and block editor with drafts, publishing, autosave and version history" },
+            { type: "new", text: "Lyrix AI: an agent that builds and edits pages from your widgets, blocks and theme, plus Ask AI on any element" },
+            { type: "new", text: "Plugin Hub: plugins are scanned, AI-reviewed and approved per version, then run in an isolated sandbox" },
+            { type: "new", text: "Theme editor, Form widget with submissions, and image uploads with responsive WebP copies" },
+            { type: "new", text: "Sign in with Google or email, and Cloud plans billed yearly or monthly" },
+        ],
+    },
+    {
         version: "v0.1.0",
         date: "March 2025",
-        tag: "Latest",
         icon: Zap,
         summary: "Initial public release of lyrix-web. Full marketing site, docs, and plugin marketplace shipped.",
         changes: [

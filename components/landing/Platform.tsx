@@ -1,4 +1,5 @@
 import { ImageCard } from "./ImageCard";
+import { PluginMock, StudioMock, TeamMock } from "./mockups";
 import { Accent, Pill } from "./ui";
 
 export function Platform() {
@@ -16,11 +17,11 @@ export function Platform() {
       <div className="reveal-group mx-auto mt-14 grid max-w-[1200px] gap-5 md:grid-cols-2">
         <ImageCard
           scrim="left"
-          soon
           image="plugins"
           label="Plugin engine"
+          mock={<PluginMock />}
           title={"Extend it with\nplain functions."}
-          text="Write a plugin like any JS or TS function to add new blocks, commands and panels."
+          text="A plugin is one TypeScript file that adds blocks, commands, fields and AI tools. On Lyrix Cloud."
           tone={{ bg: "#120600", rgb: "18,6,0", label: "#ff9a4d", body: "#e6cfbf" }}
         />
         <ImageCard
@@ -28,6 +29,7 @@ export function Platform() {
           soon
           image="team"
           label="Team sync"
+          mock={<TeamMock />}
           title={"Edit together,\nstay in sync."}
           text="Editors and developers work on the same pages, with changes shared as you go. On Lyrix Cloud."
           tone={{ bg: "#070707", rgb: "7,7,7", label: "#cfcfcf", body: "#cfcfcf" }}
@@ -37,6 +39,7 @@ export function Platform() {
           scrim="left"
           image="studio"
           label="Studio"
+          mock={<StudioMock />}
           title={"All your pages and\nblocks in one place."}
           text="Manage every page and reusable block from a single dashboard, ready to edit and publish."
           tone={{ bg: "#120004", rgb: "18,0,4", label: "#ff6b80", body: "#ebc9cf" }}
