@@ -1,6 +1,7 @@
 "use client";
 
 import { Box, Check, Puzzle, Search } from "lucide-react";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 
 /** One plugin from the Plugin Hub's public API (GET /api/hub/plugins on lyrix-cloud). */
@@ -16,7 +17,7 @@ export type HubPlugin = {
 };
 
 // Same categories as the Hub (lyrix-cloud lib/plugins/hub.ts).
-const CATEGORIES: Record<string, string> = {
+export const CATEGORIES: Record<string, string> = {
   content: "Content",
   design: "Design",
   marketing: "Marketing",
@@ -109,7 +110,11 @@ export function PluginGrid({ plugins, appUrl }: { plugins: HubPlugin[] | null; a
         ) : (
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {shown.map((p) => (
-              <article key={p.name} className="flex flex-col rounded-[22px] bg-[#f5f1ea] p-6">
+              <Link
+                key={p.name}
+                href={`/plugins/${encodeURIComponent(p.name)}`}
+                className="flex flex-col rounded-[22px] border border-transparent bg-[#f5f1ea] p-6 transition-colors hover:border-leaf focus-visible:border-leaf focus-visible:outline-none"
+              >
                 <div className="flex items-center gap-4">
                   <span className="grid size-12 place-items-center rounded-[12px] bg-cream text-ink">
                     <Puzzle className="size-5" />
@@ -129,7 +134,7 @@ export function PluginGrid({ plugins, appUrl }: { plugins: HubPlugin[] | null; a
                     </p>
                   </div>
                 </div>
-                <p className="mt-5 flex-1 text-[15px] leading-[1.55] text-stone">{p.description}</p>
+                <p className="mt-5 line-clamp-2 flex-1 text-[15px] leading-[1.55] text-stone">{p.description}</p>
                 {p.permissions.length > 0 && (
                   <p className="mt-4 flex flex-wrap gap-2">
                     {p.permissions.map((permission) => (
@@ -140,10 +145,7 @@ export function PluginGrid({ plugins, appUrl }: { plugins: HubPlugin[] | null; a
                 <p className="mt-5 border-t border-line pt-4 text-xs text-stone">
                   By {p.author} · <span className="font-mono">{p.name}</span>
                 </p>
-                <p className="mt-3 rounded-lg border border-line bg-cream px-4 py-2.5 text-xs text-ink">
-                  {p.cloudApproved ? "Install from your site's Plugins page on Lyrix Cloud." : "Self-hosted only for now. The Lyrix CLI will install it into your plugins folder."}
-                </p>
-              </article>
+              </Link>
             ))}
           </div>
         )}

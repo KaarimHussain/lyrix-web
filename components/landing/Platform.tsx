@@ -16,7 +16,6 @@ export function Platform() {
       </header>
       <div className="reveal-group mx-auto mt-14 grid max-w-[1200px] gap-5 md:grid-cols-2">
         <ImageCard
-          scrim="left"
           image="plugins"
           label="Plugin engine"
           mock={<PluginMock />}
@@ -25,7 +24,6 @@ export function Platform() {
           tone={{ bg: "#120600", rgb: "18,6,0", label: "#ff9a4d", body: "#e6cfbf" }}
         />
         <ImageCard
-          scrim="left"
           soon
           image="team"
           label="Team sync"

@@ -1,6 +1,6 @@
 # Lyrix Project Status and Next Execution Plan
 
-**Last Updated:** October 9, 2026  
+**Last Updated:** November 8, 2026  
 **Focus Phase:** Marketing website redesign complete — starter/dashboard integration next
 
 ## 1. Current Snapshot
@@ -54,7 +54,9 @@ The whole public site was rebuilt from the approved Penpot design ("Lyrix Landin
   - All images live locally in `public/images` and were compressed to WebP with ffmpeg: landing images went from ~13.7 MB to ~1.7 MB, and navbar thumbnails from ~32 MB to ~24 KB, resized to 256px.
   - `next.config.ts` serves AVIF/WebP through `next/image`.
 - **Not part of this redesign:** login, register, the password and email pages, and docs.
-- **Placeholder content to replace later:** the testimonials, the empty product screenshot frames, and the privacy policy's contact email.
+- **Hidden until real content exists:** Testimonials and Showcase. The components stay in `components/landing/`; add them back in `LandingPage.tsx`.
+- **Moved out (November 2026):** login, register, password and email pages and the dashboard now live in `lyrix-cloud`. This site redirects to them, and production builds require `LYRIX_APP_URL`.
+- **Product media (November 2026):** product film with voiceover, Lyrix AI video and product images are in `public/`.
 
 ## Dashboard and User Workflow
 
@@ -109,7 +111,7 @@ The whole public site was rebuilt from the approved Penpot design ("Lyrix Landin
 
 The CLI and starter template are shipped and the database migration is complete. The recommended next focus areas are:
 
-1. **Landing page redesign** — ✅ Done (October 2026); see "Marketing Website Redesign" above. Remaining: swap the placeholder testimonials, screenshots and privacy contact email for real ones.
+1. **Landing page redesign** — ✅ Done (October 2026); see "Marketing Website Redesign" above. Remaining: real testimonials and customer sites, then bring those two sections back.
 
 2. **Connect starter to the web dashboard more deeply** — the current `/lx-admin` login proxies auth through `LYRIX_WEB_URL`. Harden this integration, document the env setup clearly, and test end-to-end with a real project ID.
 

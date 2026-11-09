@@ -11,8 +11,8 @@ const sections = [
   { title: "How We Use Information", body: "We use data to provide the service, secure accounts, improve product quality, and communicate service updates." },
   { title: "Data Sharing", body: "We do not sell personal data. We may share data with infrastructure providers needed to operate Lyrix." },
   { title: "Data Retention", body: "We retain data for as long as needed to provide the service, comply with legal obligations, and resolve disputes." },
-  { title: "Your Rights", body: "You can request access, correction, or deletion of personal data by contacting us through official support channels." },
-  { title: "Contact", body: "For privacy questions, contact the Lyrix team at your designated support email." },
+  { title: "Your Rights", body: "You can request access, correction, or deletion of personal data by emailing kaarim.dev@gmail.com." },
+  { title: "Contact", body: "For privacy questions, email the Lyrix team at kaarim.dev@gmail.com." },
 ];
 
 export default function PrivacyPolicyPage() {

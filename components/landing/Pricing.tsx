@@ -41,12 +41,39 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
   );
 }
 
+const DIGITS = "0123456789";
+
+/** Each digit is a 0-9 column that slides to its value, like an odometer. Other characters stay still. */
+function RollingPrice({ price }: { price: string }) {
+  return (
+    <>
+      <span className="sr-only">{price}</span>
+      <span aria-hidden="true" className="inline-flex items-start tabular-nums">
+        {[...price].map((char, index) =>
+          DIGITS.includes(char) ? (
+            <span key={index} className="overflow-hidden" style={{ height: "1em" }}>
+              <span
+                className="block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+                style={{ transform: `translateY(-${Number(char)}em)` }}
+              >
+                {[...DIGITS].map((digit) => <span key={digit} className="block" style={{ height: "1em" }}>{digit}</span>)}
+              </span>
+            </span>
+          ) : (
+            <span key={index}>{char}</span>
+          ),
+        )}
+      </span>
+    </>
+  );
+}
+
 function Plan({ name, price, per, note, className, cta, features }: { name: string; price: string; per: string; note: string; className: string; cta: React.ReactNode; features: string[] }) {
   return (
     <div className={`${className} rounded-[26px] p-8`}>
       <h3 className="text-[30px] font-semibold leading-none tracking-[-0.02em] text-ink">{name}</h3>
       <p className="mt-[22px] flex items-baseline gap-2.5">
-        <span className="text-[54px] font-semibold leading-none tracking-[-0.04em] text-ink">{price}</span>
+        <span className="text-[54px] font-semibold leading-none tracking-[-0.04em] text-ink"><RollingPrice price={price} /></span>
         <span className="text-sm text-stone">{per}</span>
       </p>
       <p className="mt-2 text-[13px] text-stone">{note}</p>

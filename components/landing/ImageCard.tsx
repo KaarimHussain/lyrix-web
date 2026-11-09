@@ -32,7 +32,7 @@ export function ImageCard({
   const scrimStyle =
     scrim === "top"
       ? { background: `linear-gradient(${shade(0.75)}, ${shade(0.35)} 60%, transparent)`, inset: "0 0 auto", height: "61%" }
-      : { background: `linear-gradient(90deg, ${shade(0.93)}, ${shade(0.7)} 55%, transparent)`, inset: "0 auto auto 0", width: wide ? "52%" : "81%", height: wide ? "69%" : "61%" };
+      : { background: `linear-gradient(90deg, ${shade(0.93)}, ${shade(0.7)} 55%, transparent)`, inset: "0 auto 0 0", width: wide ? "52%" : "81%" };
   return (
     <article
       className={`relative flex overflow-hidden rounded-[28px] p-11 font-geist max-sm:p-7 max-sm:pb-0 ${wide ? "min-h-[520px] gap-8 pb-0 max-md:min-h-0 max-md:flex-col md:col-span-2 md:items-start" : "aspect-square flex-col pb-0 max-sm:aspect-auto"}`}

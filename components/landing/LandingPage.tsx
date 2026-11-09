@@ -6,13 +6,12 @@ import { RunItYourWay } from "./RunItYourWay";
 import { Features } from "./Features";
 import { LyrixAI } from "./LyrixAI";
 import { Platform } from "./Platform";
-import { Showcase } from "./Showcase";
 import { Details } from "./Details";
 import { Pricing } from "./Pricing";
-import { Testimonials } from "./Testimonials";
 import { FAQ } from "./FAQ";
 import { Blog } from "./Blog";
 
+// Showcase and Testimonials are hidden until there are real customer sites and quotes.
 export default function LandingPage() {
   return (
     <PageShell>
@@ -23,10 +22,8 @@ export default function LandingPage() {
       <Features />
       <LyrixAI />
       <Platform />
-      <Showcase />
       <Details />
       <Pricing />
-      <Testimonials />
       <FAQ />
       <Blog />
     </PageShell>
