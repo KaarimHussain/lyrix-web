@@ -286,3 +286,18 @@
 .post-body th { background: #f5f1ea; font-weight: 600; }
 .post-body del { color: var(--color-stone); }
 
+
+/* Code colours (rehype-highlight classes) on the dark green code blocks */
+.post-body pre .hljs-comment, .post-body pre .hljs-quote { color: #6f8f7d; font-style: italic; }
+.post-body pre .hljs-keyword, .post-body pre .hljs-selector-tag, .post-body pre .hljs-built_in, .post-body pre .hljs-meta .hljs-keyword { color: #5fd99a; }
+.post-body pre .hljs-string, .post-body pre .hljs-regexp, .post-body pre .hljs-addition, .post-body pre .hljs-attribute { color: #f2c48d; }
+.post-body pre .hljs-number, .post-body pre .hljs-literal, .post-body pre .hljs-symbol, .post-body pre .hljs-bullet { color: #ff9e7a; }
+.post-body pre .hljs-title, .post-body pre .hljs-title.function_, .post-body pre .hljs-section { color: #8fc7ff; }
+.post-body pre .hljs-title.class_, .post-body pre .hljs-type, .post-body pre .hljs-class .hljs-title { color: #c9a7ff; }
+.post-body pre .hljs-attr, .post-body pre .hljs-variable, .post-body pre .hljs-template-variable, .post-body pre .hljs-property, .post-body pre .hljs-params { color: #b8e0c8; }
+.post-body pre .hljs-tag, .post-body pre .hljs-name, .post-body pre .hljs-selector-id, .post-body pre .hljs-selector-class { color: #5fd99a; }
+.post-body pre .hljs-meta, .post-body pre .hljs-doctag { color: #9fb5a9; }
+.post-body pre .hljs-deletion { color: #ff8a8a; }
+.post-body pre .hljs-emphasis { font-style: italic; }
+.post-body pre .hljs-strong { font-weight: 700; }
+
