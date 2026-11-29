@@ -259,3 +259,30 @@
   }
 }
 
+
+/* Blog post body (HTML from lyrix-cloud, cleaned there) */
+.post-body { font-size: 18px; line-height: 1.7; color: var(--color-ink); }
+.post-body > * + * { margin-top: 1.1em; }
+.post-body h2 { margin-top: 1.8em; font-size: 1.6em; font-weight: 600; line-height: 1.2; letter-spacing: -0.03em; }
+.post-body h3 { margin-top: 1.5em; font-size: 1.3em; font-weight: 600; letter-spacing: -0.02em; }
+.post-body h4 { margin-top: 1.4em; font-weight: 600; }
+.post-body a { color: var(--color-leaf); text-decoration: underline; text-underline-offset: 3px; }
+.post-body ul { list-style: disc; padding-left: 1.4em; }
+.post-body ol { list-style: decimal; padding-left: 1.4em; }
+.post-body li + li { margin-top: 0.35em; }
+.post-body blockquote { border-left: 3px solid var(--color-leaf); padding-left: 1em; font-style: italic; color: var(--color-stone); }
+.post-body code { font-family: var(--font-mono); font-size: 0.9em; background: #f5f1ea; border-radius: 4px; padding: 0.1em 0.35em; }
+.post-body h1 { margin-top: 1.8em; font-size: 1.9em; font-weight: 600; line-height: 1.15; letter-spacing: -0.035em; }
+.post-body h5, .post-body h6 { margin-top: 1.3em; font-weight: 600; }
+.post-body li > ul, .post-body li > ol { margin-top: 0.35em; }
+.post-body ul:has(> li > input[type="checkbox"]) { list-style: none; padding-left: 0.2em; }
+.post-body input[type="checkbox"] { margin-right: 0.55em; accent-color: var(--color-leaf); }
+.post-body pre { overflow-x: auto; border-radius: 14px; background: #0c1f16; padding: 1.1em 1.25em; color: #e6f2ea; font-size: 14px; line-height: 1.65; }
+.post-body pre code { background: none; padding: 0; color: inherit; }
+.post-body hr { border: 0; border-top: 1px dashed var(--color-line); margin: 2.4em 0; }
+.post-body img { max-width: 100%; border-radius: 14px; border: 1px solid var(--color-line); }
+.post-body table { width: 100%; border-collapse: collapse; font-size: 0.9em; display: block; overflow-x: auto; }
+.post-body th, .post-body td { border: 1px solid var(--color-line); padding: 0.5em 0.8em; text-align: left; }
+.post-body th { background: #f5f1ea; font-weight: 600; }
+.post-body del { color: var(--color-stone); }
+
