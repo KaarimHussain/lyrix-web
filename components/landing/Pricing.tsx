@@ -34,7 +34,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
           note={yearly ? "Or $12 / month, billed monthly." : "Or $10 / month, billed yearly."}
           className="bg-[#f1eee7]"
           cta={<Btn href="/register" className="w-full">Start with Cloud</Btn>}
-          features={["Visual page and block editor with version history", "Lyrix AI with monthly credits", "Plugin Hub with reviewed plugins", "Theme editor, forms and media uploads"]}
+          features={["Visual page and block editor with version history", "Lyrix AI with 1,000 credits a month (extra: 400 for $5)", "Plugin Hub with reviewed plugins", "Theme editor, forms and media uploads"]}
         />
       </div>
     </section>

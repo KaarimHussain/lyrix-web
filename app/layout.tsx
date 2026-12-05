@@ -1,4 +1,5 @@
 
+import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { Inter_Tight, Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import "./globals.css";
@@ -47,17 +48,17 @@ export const metadata: Metadata = {
     "block editor Next.js",
     "React page builder",
   ],
-  authors: [{ name: "Lyrix", url: "https://lyrix-seven.vercel.app/" }],
+  authors: [{ name: "Lyrix", url: `${siteUrl}/` }],
   creator: "Lyrix",
   applicationName: "Lyrix",
-  metadataBase: new URL("https://lyrix-seven.vercel.app/"),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://lyrix-seven.vercel.app/",
+    url: `${siteUrl}/`,
     siteName: "Lyrix",
     title: "Lyrix - AI-Powered Visual Block Editor for Next.js",
     description:
@@ -100,8 +101,8 @@ export default function RootLayout({
     "@graph": [
       {
         "@type": "WebSite",
-        "@id": "https://lyrix-seven.vercel.app/#website",
-        "url": "https://lyrix-seven.vercel.app/",
+        "@id": `${siteUrl}/#website`,
+        "url": `${siteUrl}/`,
         "name": "Lyrix",
         "description": "Open-source, AI-powered CMS and visual block editor for Next.js.",
         "publisher": {
@@ -109,13 +110,13 @@ export default function RootLayout({
           "name": "Lyrix",
           "logo": {
             "@type": "ImageObject",
-            "url": "https://lyrix-seven.vercel.app/icon.png"
+            "url": `${siteUrl}/icon.png`
           }
         }
       },
       {
         "@type": "SoftwareApplication",
-        "@id": "https://lyrix-seven.vercel.app/#software",
+        "@id": `${siteUrl}/#software`,
         "name": "Lyrix",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",

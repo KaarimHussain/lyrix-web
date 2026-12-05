@@ -3,9 +3,9 @@ import { Watermark } from "./Watermark";
 
 const columns: [string, [string, string][]][] = [
   ["Product", [["Lyrix AI", "/features/lyrix-ai"], ["Visual Editor", "/features/visual-editor"], ["Renderer", "/features/renderer"], ["Plugin Engine", "/features/plugin-engine"], ["Team Sync", "/features/team-sync"], ["Studio", "/features/studio"]]],
-  ["Resources", [["Changelog", "/changelog"], ["Pricing", "/pricing"], ["Blog", "/changelog"], ["FAQ", "/#faq"]]],
+  ["Resources", [["Changelog", "/changelog"], ["Pricing", "/pricing"], ["Blog", "/blog"], ["FAQ", "/#faq"], ["Contact", "/contact"]]],
   ["Developers", [["Docs", "/docs"], ["GitHub", "https://github.com/KaarimHussain/lyrix-starter"], ["Roadmap", "/roadmap"], ["Contributing", "/contributing"]]],
-  ["Legal", [["MIT License", "/mit-license"], ["Privacy Policy", "/privacy-policy"], ["Terms and Services", "/terms-and-services"]]],
+  ["Legal", [["MIT License", "/mit-license"], ["Privacy Policy", "/privacy-policy"], ["Terms and Services", "/terms-and-services"], ["Refund Policy", "/refund-policy"]]],
 ];
 
 export function Footer() {

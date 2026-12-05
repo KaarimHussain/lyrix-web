@@ -1,9 +1,10 @@
+import { siteUrl } from "@/lib/site";
 import type { MetadataRoute } from "next";
 import { loadPosts } from "@/lib/blog";
 
-const base = "https://lyrix-seven.vercel.app"; // keep in sync with metadataBase in app/layout.tsx
+const base = siteUrl;
 
-const pages = ["", "/pricing", "/plugins", "/blog", "/changelog", "/roadmap", "/docs", "/contributing", "/privacy-policy", "/terms-and-services", "/mit-license"];
+const pages = ["", "/pricing", "/plugins", "/blog", "/changelog", "/roadmap", "/docs", "/contributing", "/privacy-policy", "/terms-and-services", "/refund-policy", "/contact", "/mit-license"];
 
 export const revalidate = 3600;
 
