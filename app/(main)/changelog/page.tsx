@@ -31,8 +31,9 @@ const releases: Release[] = [
         date: "December 2026",
         tag: "Latest",
         icon: Cloud,
-        summary: "A new address, a redesigned dashboard and SEO tools for every page.",
+        summary: "Public hosting, a new address, a redesigned dashboard and SEO tools for every page.",
         changes: [
+            { type: "new", text: "Public hosting: published sites open at their own address, like your-site.uselyrix.com" },
             { type: "new", text: "Lyrix Cloud now lives at app.uselyrix.com" },
             { type: "new", text: "SEO tools: page scores, a list of what to fix, Google and social previews, and Fill with AI" },
             { type: "new", text: "Search every site and page with Ctrl+K, plus keyboard shortcuts across the dashboard" },

@@ -14,19 +14,20 @@ export const docs: Record<string, DocPage> = {
     description: "Lyrix is a visual website builder and CMS for Next.js, with an AI assistant built in.",
     sections: [
       { heading: "What you can do with it", body: "Build pages by dragging widgets onto a canvas, save sections as reusable blocks, and set your fonts and colors once for the whole site. Pages are stored as structured data and turned into real React on the server, not shown in an iframe." },
-      { heading: "Lyrix Cloud", body: "The hosted version at app.uselyrix.com. It includes the dashboard, visual editor, version history, theme editor, forms, SEO tools, image library, Lyrix AI and the Plugin Hub. There is a free plan. Public hosting for Cloud sites is coming soon." },
+      { heading: "Lyrix Cloud", body: "The hosted version at app.uselyrix.com. It includes the dashboard, visual editor, version history, theme editor, forms, SEO tools, image library, Lyrix AI and the Plugin Hub. There is a free plan. It also hosts your published sites." },
       { heading: "Self-hosted Lyrix", body: "An open-source Next.js starter with a smaller version of the editor. Pages and blocks are files in your own project. It doesn't include Lyrix AI, plugins, forms or version history yet." },
     ],
   },
   "cloud-start": {
     title: "Create your first site",
     group: "Lyrix Cloud",
-    description: "From a new account to your first published draft.",
+    description: "From a new account to your first live site.",
     sections: [
       { heading: "1. Create an account", body: "Go to app.uselyrix.com and register with Google or your email address. If you use email, we send a 6-digit code to confirm it." },
       { heading: "2. Add a site", body: "In the dashboard, choose New site and give it a name. Each site has its own pages, theme, forms and settings." },
       { heading: "3. Edit a page", body: "Open Pages, pick a page and choose Edit. Drag widgets from the left panel onto the canvas, then click any element to change its content and style." },
-      { heading: "4. Save and publish", body: "Changes are kept as a draft until you publish the page. Publishing marks that version as the finished one. Showing Cloud sites to the public on their own address is coming soon." },
+      { heading: "4. Publish the page", body: "Changes are kept as a draft until you publish the page. Visitors only ever see the published version." },
+      { heading: "5. Put the site online", body: "On the site's overview, turn on Published. The site gets its own address, like your-site.uselyrix.com, and opens for everyone after about a minute. You can change the address in Settings. Turn Published off to take the site down. Connecting your own domain is coming soon." },
     ],
   },
   "cloud-editor": {

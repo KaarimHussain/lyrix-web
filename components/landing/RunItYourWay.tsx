@@ -2,7 +2,7 @@ import { Accent, Btn, Pill } from "./ui";
 
 const rows = [
   ["Setup", "Minutes, no terminal", "One command: npx create-lyrix-app"],
-  ["Hosting", "Editor and content hosted by Lyrix; public site hosting coming soon", "Anywhere Next.js runs"],
+  ["Hosting", "Included, at your-site.uselyrix.com; your own domain coming soon", "Anywhere Next.js runs"],
   ["Editing", "Sign in with Google or email", "Editor at /lx-admin (sign-in is being updated)"],
   ["Content", "Saved for you, with version history", "Plain files in your repo"],
   ["AI", "Managed Lyrix AI", "Not included yet"],

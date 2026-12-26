@@ -95,10 +95,17 @@ const items: RoadmapItem[] = [
         status: "done",
     },
 
-    // In Progress
     {
         title: "Public Hosting on Lyrix Cloud",
-        description: "Publish Cloud sites to the web on a Lyrix address, with your own domain to follow.",
+        description: "Publish a site and it opens at its own address, like your-site.uselyrix.com, with HTTPS included.",
+        icon: Globe,
+        status: "done",
+    },
+
+    // In Progress
+    {
+        title: "Your Own Domain on Lyrix Cloud",
+        description: "Connect a domain you already own to a site you built on Lyrix Cloud.",
         icon: Globe,
         status: "in-progress",
     },

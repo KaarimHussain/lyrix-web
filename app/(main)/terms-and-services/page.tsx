@@ -17,7 +17,7 @@ const sections = [
   { title: "Acceptance of terms", body: "By creating an account or using Lyrix, you agree to these terms. If you do not agree, do not use the service." },
   {
     title: "The service",
-    body: "Lyrix is a visual website builder. Lyrix Cloud is the hosted version: you build and edit websites in a drag-and-drop editor, with reusable blocks, version history, themes, forms, SEO tools, plugins and Lyrix AI, an assistant that drafts pages and copy. Features marked coming soon on our website, such as public hosting for Cloud sites, are not part of the service until we release them. The self-hosted Lyrix starter is open source under the MIT License and is not covered by the payment terms below.",
+    body: "Lyrix is a visual website builder. Lyrix Cloud is the hosted version: you build and edit websites in a drag-and-drop editor, with reusable blocks, version history, themes, forms, SEO tools, plugins and Lyrix AI, an assistant that drafts pages and copy. Sites you publish are hosted by us at an address under uselyrix.com. Features marked coming soon on our website, such as connecting your own domain, are not part of the service until we release them. The self-hosted Lyrix starter is open source under the MIT License and is not covered by the payment terms below.",
   },
   { title: "Accounts and security", body: "You must give accurate details when you sign up and keep your login secure. You are responsible for all activity under your account. Tell us straight away if you think your account has been accessed without permission." },
   {
@@ -49,7 +49,7 @@ const sections = [
     title: "Acceptable use",
     body: "Do not use Lyrix to break the law, infringe others' rights, send spam, host malware or phishing pages, publish harmful or abusive content, or interfere with the service or other users. Plugins you publish to the Plugin Hub must follow the same rules and pass our review.",
   },
-  { title: "Suspension and termination", body: "We may suspend or close accounts that break these terms. You can stop using Lyrix and close your account at any time by contacting us." },
+  { title: "Suspension and termination", body: "We may suspend or close accounts that break these terms, and take their sites offline. You can stop using Lyrix and close your account at any time by contacting us." },
   { title: "Intellectual property", body: "The Lyrix name, branding, website and Lyrix Cloud software belong to the company named above, except the open-source parts released under their own licences." },
   { title: "Disclaimer of warranties", body: "The service is provided as-is and as-available, without warranties of any kind, to the fullest extent allowed by law." },
   { title: "Limitation of liability", body: "To the extent permitted by law, we are not liable for indirect, incidental or consequential damages, and our total liability is limited to the amount you paid us in the 12 months before the claim." },

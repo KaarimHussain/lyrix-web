@@ -3,7 +3,7 @@ import { Accent, Pill } from "./ui";
 
 // Only what works in lyrix-cloud today. Update this list when the app changes.
 const items = [
-  { Icon: FileText, title: "Sites and pages", text: "Run several sites from one dashboard, with an overview, pages and settings for each." },
+  { Icon: FileText, title: "Sites and hosting", text: "Run several sites from one dashboard. Publish each at its own address, like your-site.uselyrix.com, with HTTPS included." },
   { Icon: Blocks, title: "Visual editor", text: "Drag and drop 32 widgets, from heroes and navbars to galleries and pricing tables, with desktop, tablet and mobile views." },
   { Icon: History, title: "Drafts and history", text: "Edits stay in a draft until you publish. Look back through earlier versions and restore one." },
   { Icon: Palette, title: "Theme editor", text: "Set colors, fonts, spacing and button styles once for the whole site." },
@@ -36,7 +36,7 @@ export function CloudFeatures() {
         ))}
       </ul>
       <p className="reveal mx-auto mt-8 max-w-[680px] text-center text-sm leading-[1.55] text-stone">
-        Coming soon and not included yet: public hosting for Cloud sites, custom domains and Team Sync.
+        Coming soon and not included yet: connecting your own domain, and Team Sync.
       </p>
     </section>
   );
