@@ -101,14 +101,14 @@ const items: RoadmapItem[] = [
         icon: Globe,
         status: "done",
     },
-
-    // In Progress
     {
         title: "Your Own Domain on Lyrix Cloud",
-        description: "Connect a domain you already own to a site you built on Lyrix Cloud.",
+        description: "Connect a domain you already own to a site you built on Lyrix Cloud, with HTTPS included. Part of Cloud Pro.",
         icon: Globe,
-        status: "in-progress",
+        status: "done",
     },
+
+    // In Progress
     {
         title: "Plugins and AI for Self-Hosted",
         description: "Install Plugin Hub plugins in your own project, and connect your own AI model or API key.",

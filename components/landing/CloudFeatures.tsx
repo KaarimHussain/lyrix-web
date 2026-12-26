@@ -23,7 +23,7 @@ export function CloudFeatures() {
           Everything you <Accent><span className="text-[1.13em]">get.</span></Accent>
         </h2>
         <p className="mt-[18px] text-[19px] leading-[1.4] text-stone">
-          Every feature below is in both Cloud plans. Pro adds more Lyrix AI credits.
+          Every feature below is in both Cloud plans. Pro adds your own domain and more Lyrix AI credits.
         </p>
       </header>
       <ul className="reveal-group mx-auto mt-14 grid max-w-[1160px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -36,7 +36,7 @@ export function CloudFeatures() {
         ))}
       </ul>
       <p className="reveal mx-auto mt-8 max-w-[680px] text-center text-sm leading-[1.55] text-stone">
-        Coming soon and not included yet: connecting your own domain, and Team Sync.
+        Coming soon and not included yet: Team Sync.
       </p>
     </section>
   );

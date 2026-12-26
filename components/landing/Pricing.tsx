@@ -44,7 +44,7 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
           note={yearly ? "$180 charged once a year. Or $19 billed monthly." : "Or $180 a year, which is $15 a month."}
           className="bg-[#f1eee7]"
           cta={<Btn href="/register" className="w-full">Get Cloud Pro</Btn>}
-          features={["Everything in Cloud Free", "1,000 Lyrix AI credits a month, 50 times the free plan", "Cancel any time and keep Pro until the period ends", "14-day refund policy"]}
+          features={["Everything in Cloud Free", "Your own domain, like bakery.com, with HTTPS", "1,000 Lyrix AI credits a month, 50 times the free plan", "Cancel any time and keep Pro until the period ends", "14-day refund policy"]}
         />
       </div>
 
