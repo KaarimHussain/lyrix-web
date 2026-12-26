@@ -15,28 +15,28 @@ const ways = [
         icon: Bug,
         title: "Report a Bug",
         description: "Found something broken? Open an issue on GitHub with steps to reproduce and we'll get it fixed.",
-        href: "https://github.com/KaarimHussain/Lyrix/issues/new",
+        href: "https://github.com/KaarimHussain/lyrix-starter/issues/new",
         label: "Open Issue ↗",
     },
     {
         icon: Lightbulb,
         title: "Suggest a Feature",
-        description: "Have an idea that would make Lyrix better? Start a discussion and let the community weigh in.",
-        href: "https://github.com/KaarimHussain/Lyrix/discussions/new",
-        label: "Start Discussion ↗",
+        description: "Have an idea that would make Lyrix better? Open an issue and tell us about it.",
+        href: "https://github.com/KaarimHussain/lyrix-starter/issues/new",
+        label: "Suggest It ↗",
     },
     {
         icon: GitPullRequest,
         title: "Submit a PR",
         description: "Fix a bug, add a feature, or improve docs. All pull requests are welcome — big or small.",
-        href: "https://github.com/KaarimHussain/Lyrix/pulls",
+        href: "https://github.com/KaarimHussain/lyrix-starter/pulls",
         label: "View Open PRs ↗",
     },
     {
         icon: MessageSquare,
         title: "Improve the Docs",
         description: "Notice a gap in the documentation? Every improvement helps developers get up and running faster.",
-        href: "https://github.com/KaarimHussain/Lyrix",
+        href: "https://github.com/KaarimHussain/lyrix-starter",
         label: "Edit on GitHub ↗",
     },
 ];
@@ -58,7 +58,7 @@ export default function ContributingPage() {
                 text="Lyrix is MIT-licensed and open to contributions from everyone. Whether you write code, fix docs, or report bugs — every bit helps."
             />
             <div className="-mt-6 mb-24 flex justify-center">
-                <Btn href="https://github.com/KaarimHussain/Lyrix" size="lg">View on GitHub ↗</Btn>
+                <Btn href="https://github.com/KaarimHussain/lyrix-starter" size="lg">View on GitHub ↗</Btn>
             </div>
 
             <section className="px-4 pb-24 font-geist">
@@ -114,7 +114,7 @@ export default function ContributingPage() {
                         Lyrix exists because developers believe content tooling should be open, code-first, and community-owned. You&apos;re part of that.
                     </p>
                     <div className="mt-8">
-                        <Btn href="https://github.com/KaarimHussain/Lyrix" tone="inverse">Star the repo ↗</Btn>
+                        <Btn href="https://github.com/KaarimHussain/lyrix-starter" tone="inverse">Star the repo ↗</Btn>
                     </div>
                 </div>
             </section>

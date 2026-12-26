@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 
-$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$root = Split-Path -Parent $PSScriptRoot
 $tmp = Join-Path $root 'brag-render-temp'
 $font = 'C\:/Windows/Fonts/segoeuib.ttf'
 New-Item -ItemType Directory -Force -Path $tmp | Out-Null

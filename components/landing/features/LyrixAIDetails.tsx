@@ -38,7 +38,7 @@ function ConceptMock() {
           <span className="ml-0.5 inline-block h-5 w-0.5 translate-y-1 animate-pulse" style={{ background: lilac }} />
         </p>
         <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-          <span className="text-xs text-[#a9a3b5]">Uses your registered blocks</span>
+          <span className="text-xs text-[#a9a3b5]">Uses your site's blocks</span>
           <span className="rounded-md px-3 py-1.5 text-xs font-semibold text-white" style={{ background: violet }}>Generate</span>
         </div>
       </div>
@@ -72,7 +72,7 @@ export function LyrixAIDetails() {
             kicker="How it works"
             title="A starting point,"
             accent="from your own blocks."
-            text="Describe the page you want. Lyrix AI drafts it from the widgets and blocks already registered in your project, so the result looks like your site, not a template. Then you finish it in the visual editor."
+            text="Describe the page you want. Lyrix AI drafts it from the widgets and blocks already in your site, so the result looks like your site, not a template. Then you finish it in the visual editor."
           />
           <ConceptMock />
         </div>

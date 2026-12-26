@@ -41,14 +41,14 @@ const items: RoadmapItem[] = [
         status: "done",
     },
     {
-        title: "SEO & Metadata System",
-        description: "Full OpenGraph, Twitter card, JSON-LD structured data, and sitemap support baked into lyrix-web.",
+        title: "SEO Tools",
+        description: "Page scores, Google and social previews, and AI-written titles and descriptions. Live on Lyrix Cloud.",
         icon: Globe,
         status: "done",
     },
     {
-        title: "Visual Feature Pages",
-        description: "Dedicated pages for the Visual Editor, Renderer, Lyrix AI, Plugin Engine, Team Sync and Studio.",
+        title: "Lyrix Cloud Dashboard",
+        description: "Manage all your sites, pages and settings in one place. Sign in with Google or email.",
         icon: Paintbrush,
         status: "done",
     },
@@ -59,8 +59,8 @@ const items: RoadmapItem[] = [
         status: "done",
     },
     {
-        title: "Pricing Page",
-        description: "Free self-hosted and Lyrix Cloud plans, with yearly and monthly billing.",
+        title: "Theme, Forms and Images",
+        description: "Site-wide colors and fonts, forms with an inbox, and an image library. Live on Lyrix Cloud.",
         icon: Layers,
         status: "done",
     },
@@ -89,7 +89,7 @@ const items: RoadmapItem[] = [
         status: "done",
     },
     {
-        title: "Block Registry & Renderer",
+        title: "Native Renderer",
         description: "Maps JSON page data to real React components on the server, with container queries for tablet and mobile.",
         icon: Cpu,
         status: "done",
@@ -98,13 +98,13 @@ const items: RoadmapItem[] = [
     // In Progress
     {
         title: "Public Hosting on Lyrix Cloud",
-        description: "Publish Cloud sites to the web on a Lyrix address or your own domain.",
+        description: "Publish Cloud sites to the web on a Lyrix address, with your own domain to follow.",
         icon: Globe,
         status: "in-progress",
     },
     {
         title: "Plugins and AI for Self-Hosted",
-        description: "Install Plugin Hub plugins with lyrix add, and connect your own AI model or API key.",
+        description: "Install Plugin Hub plugins in your own project, and connect your own AI model or API key.",
         icon: Puzzle,
         status: "in-progress",
     },

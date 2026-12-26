@@ -6,9 +6,9 @@ export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col bg-paper font-geist text-ink [zoom:0.85]">
       <header className="px-10 py-6 max-sm:px-4">
-        <Link href="/" className="inline-flex items-center gap-3 text-[38px] font-semibold leading-none tracking-[-0.04em]">
-          <Image src="/images/Logo.png" alt="" width={71} height={71} priority />
-          Lyrix
+        <Link href="/" className="inline-flex items-center" aria-label="Lyrix home">
+          <Image src="/images/Logo-Mark.svg" alt="" width={38} height={44} priority unoptimized />
+          <Image src="/images/Logo-Wordmark.svg" alt="" width={88} height={44} priority unoptimized />
         </Link>
       </header>
 

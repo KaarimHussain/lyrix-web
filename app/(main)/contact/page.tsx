@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/landing/LegalPage";
+import { companyName, supportEmail as EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -7,7 +8,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-const EMAIL = "kaarim.dev@gmail.com";
 const mail = <a href={`mailto:${EMAIL}`} className="text-leaf underline underline-offset-4">{EMAIL}</a>;
 
 const sections = [
@@ -31,7 +31,7 @@ const sections = [
       </>
     ),
   },
-  { title: "Company", body: "Lyrix is made by Klyron Studio." },
+  { title: "Company", body: <>Lyrix and Lyrix Cloud are made and sold by {companyName}, based in Pakistan.</> },
 ];
 
 export default function ContactPage() {

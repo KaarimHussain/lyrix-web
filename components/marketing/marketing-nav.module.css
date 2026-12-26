@@ -352,12 +352,8 @@
     grid-template-columns: 1fr auto;
   }
   .brand img {
-    width: 48px;
-    height: 48px;
-  }
-  .brand .wordmark > span {
-    padding-left: 8px;
-    font-size: 26px;
+    width: auto;
+    height: 30px;
   }
   .desktop {
     display: none;
@@ -501,11 +497,6 @@
   transition: max-width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .wordmark > span {
-  padding-left: 12px;
-  font-size: 38px; /* cap height ≈ logo mark height */
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.04em;
   transform: translateX(0);
   opacity: 1;
   transition:

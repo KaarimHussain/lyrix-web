@@ -150,7 +150,7 @@ npx create-lyrix-app <project-name>
 
 This clones the `lyrix-starter` template, patches your project name, installs dependencies, and prints next steps. The generated project includes the `/lx-admin` visual editor, `LyrixRenderer`, page and component services, and admin auth wired to the Lyrix web dashboard.
 
-See `LYRIX_PROJECT_STATUS.md` for the full status breakdown and next focus areas.
+See `docs/LYRIX_PROJECT_STATUS.md` for the full status breakdown and next focus areas.
 
 ## Philosophy
 

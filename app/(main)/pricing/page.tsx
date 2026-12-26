@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import { PageHero, PageShell } from "@/components/landing/PageShell";
 import { Pricing } from "@/components/landing/Pricing";
-import { TeamsBand } from "@/components/landing/TeamsBand";
+import { CloudFeatures } from "@/components/landing/CloudFeatures";
 import { RunItYourWay } from "@/components/landing/RunItYourWay";
 import { FAQ } from "@/components/landing/FAQ";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "Lyrix is free and open source to self-host. Lyrix Cloud is $10 / month, billed yearly.",
+  description: "Lyrix Cloud is free to start. Cloud Pro is $19 a month, or $180 a year. The self-hosted version is free and open source.",
 };
 
 export default function PricingPage() {
@@ -17,10 +17,10 @@ export default function PricingPage() {
         eyebrow="Pricing"
         title="Simple"
         accent="pricing."
-        text="Free and open source to self-host. Lyrix Cloud when you want it managed for you."
+        text="Start free on Lyrix Cloud and upgrade when you need more AI. Or self-host the open-source version for nothing."
       />
       <Pricing heading={false} />
-      <TeamsBand />
+      <CloudFeatures />
       <RunItYourWay />
       <FAQ />
     </PageShell>

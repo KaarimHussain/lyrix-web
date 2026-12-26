@@ -10,6 +10,9 @@ const widgets = [
   "Divider", "Spacer", "Container",
 ];
 
+// Only in lyrix-cloud's editor so far.
+const cloudWidgets = ["Navbar", "Form", "Gallery", "Carousel", "Logo cloud", "Pricing table", "Counter", "Countdown", "Team card", "Before / after"];
+
 const shortcuts: [string[], string][] = [
   [["Ctrl", "Z"], "Undo"],
   [["Ctrl", "Y"], "Redo"],
@@ -135,7 +138,7 @@ export function VisualEditorDetails() {
             kicker="Inside /lx-admin"
             title="One canvas,"
             accent="three panels."
-            text="The editor ships inside your project at /lx-admin. Sign in with your project ID and you're editing the real pages of your site."
+            text="Open it from your Lyrix Cloud dashboard, or at /lx-admin in a self-hosted project, and edit the real pages of your site."
           />
           <EditorMock />
           <div className="reveal-group mt-8 grid gap-5 md:grid-cols-3">
@@ -158,13 +161,16 @@ export function VisualEditorDetails() {
           <Heading
             dark
             kicker="The widget library"
-            title={`${widgets.length} widgets,`}
+            title={`${widgets.length + cloudWidgets.length} widgets,`}
             accent="ready to drop in."
             text="Start from the built-in set, then save any section as a block and reuse it on every page. Edit the block once and every page using it updates."
           />
           <ul className="reveal-group mt-12 flex flex-wrap gap-2.5">
             {widgets.map((w) => (
               <li key={w} className="rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-[15px] text-[#e4e8ff]">{w}</li>
+            ))}
+            {cloudWidgets.map((w) => (
+              <li key={w} className="rounded-full border border-[#7c93ff]/60 bg-white/[0.04] px-4 py-2 text-[15px] text-[#e4e8ff]">{w} <span className="text-xs text-[#7c93ff]">Cloud</span></li>
             ))}
             <li className="rounded-full bg-[#7c93ff] px-4 py-2 text-[15px] font-medium text-[#02030f]">+ your own blocks</li>
           </ul>
@@ -225,7 +231,7 @@ export function VisualEditorDetails() {
               Your page becomes <Accent className="text-[#3b5bc4]"><span className="text-[1.13em]">plain JSON.</span></Accent>
             </h2>
             <p className="mt-4 text-lg leading-[1.5] text-stone">
-              Nothing is locked away. Each page is a JSON file in your repo that you can diff, review in a pull request, and roll back like any other code. The renderer turns it into real React on the server.
+              Nothing is locked away. Self-hosted, each page is a JSON file in your repo that you can diff, review in a pull request, and roll back like any other code. The renderer turns it into real React on the server.
             </p>
           </div>
           <pre className="reveal overflow-x-auto rounded-[20px] bg-[#02030f] p-6 font-mono text-[13px] leading-[1.7] text-[#c8d0f0]">

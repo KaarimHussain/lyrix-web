@@ -13,7 +13,7 @@ export function Hero() {
         for <Accent><span className="text-[1.18em] leading-[0.9]">Next.js.</span></Accent>
       </h1>
       <p className="mx-auto mt-7 max-w-[620px] text-xl leading-[1.4] text-stone">
-        Meet Lyrix, a visual page builder and CMS for Next.js with built-in AI. Made for developers, marketers, agencies and their clients.
+        Meet Lyrix, a visual page builder and CMS for Next.js with built-in AI. Start free on Lyrix Cloud, or self-host the open-source version.
       </p>
       <div className="mt-7 flex flex-wrap justify-center gap-4">
         <Btn href="/register" size="lg">Start building</Btn>

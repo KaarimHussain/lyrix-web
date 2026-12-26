@@ -173,7 +173,7 @@ export function TeamSyncDetails() {
         <div className="reveal mx-auto grid max-w-[1160px] overflow-hidden rounded-[26px] border border-line md:grid-cols-2">
           <div className="bg-[#070707] p-8 text-paper">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: silver }}>With Lyrix Cloud</p>
-            <h3 className="mt-4 text-[26px] font-semibold tracking-[-0.02em]">Built for teams</h3>
+            <h3 className="mt-4 text-[26px] font-semibold tracking-[-0.02em]">Planned for teams</h3>
             <ul className="mt-5 space-y-3 text-[15px] text-[#d4d4d4]">
               {["Invite clients and editors, with permissions", "Team collaboration and activity history", "Managed project sync"].map((t) => (
                 <li key={t} className="flex gap-3"><Check className="mt-0.5 size-4 shrink-0 text-[#5fd99a]" />{t}</li>
@@ -187,7 +187,7 @@ export function TeamSyncDetails() {
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-stone">Self-hosted</p>
             <h3 className="mt-4 text-[26px] font-semibold tracking-[-0.02em] text-ink">Not included</h3>
             <p className="mt-5 text-[15px] leading-[1.55] text-stone">
-              Team Sync is available on Lyrix Cloud only. Self-hosted projects keep a single admin login with the project ID and password.
+              Team Sync is being built for Lyrix Cloud only. Self-hosted projects keep a single admin login with the project ID and password.
             </p>
             <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#f1eee7] px-3 py-1.5 text-sm text-stone">
               <Minus className="size-4" /> No live presence, roles or shared history

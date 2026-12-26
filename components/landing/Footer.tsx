@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { companyName, supportEmail } from "@/lib/site";
 import { Watermark } from "./Watermark";
 
 const columns: [string, [string, string][]][] = [
@@ -25,9 +26,10 @@ export function Footer() {
           ))}
         </nav>
         <div className="space-y-4 text-[13px] leading-[1.3] text-stone">
-          <p>Backed by <span className="font-medium text-ink">Klyron Studio</span></p>
-          <p>Open source under the MIT License.</p>
-          <p>© {new Date().getFullYear()} Lyrix</p>
+          <p>Made and sold by <span className="font-medium text-ink">{companyName}</span></p>
+          <p><a href={`mailto:${supportEmail}`} className="hover:text-ink">{supportEmail}</a></p>
+          <p>The self-hosted version is open source (MIT).</p>
+          <p>© {new Date().getFullYear()} {companyName}</p>
         </div>
       </div>
       <Watermark />

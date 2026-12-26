@@ -2,12 +2,12 @@ import { Accent, Btn, Pill } from "./ui";
 
 const rows = [
   ["Setup", "Minutes, no terminal", "One command: npx create-lyrix-app"],
-  ["Hosting", "Managed by Lyrix (coming soon)", "Anywhere Next.js runs"],
-  ["Editing", "Sign in with Google or email", "Admin login with your project ID"],
-  ["Content", "Managed workspace and project sync", "Plain files in your repo"],
+  ["Hosting", "Editor and content hosted by Lyrix; public site hosting coming soon", "Anywhere Next.js runs"],
+  ["Editing", "Sign in with Google or email", "Editor at /lx-admin (sign-in is being updated)"],
+  ["Content", "Saved for you, with version history", "Plain files in your repo"],
   ["AI", "Managed Lyrix AI", "Not included yet"],
   ["Team Sync", "Live collaboration, roles and history (coming soon)", "Not available"],
-  ["Price", "$10 / month, billed yearly", "Free, MIT licensed"],
+  ["Price", "Free, or Pro at $19 / month or $180 / year", "Free, MIT licensed"],
 ];
 
 export function RunItYourWay() {
@@ -28,7 +28,7 @@ export function RunItYourWay() {
           <thead>
             <tr>
               <th className="w-[17%]" />
-              <Head title="Lyrix Cloud" sub="For agencies and teams" cloud>
+              <Head title="Lyrix Cloud" sub="For anyone who wants it managed" cloud>
                 <Btn href="/register">Start with Cloud</Btn>
               </Head>
               <Head title="Self-hosted" sub="For developers">
@@ -53,7 +53,7 @@ export function RunItYourWay() {
       </div>
 
       <div className="reveal-group mx-auto mt-10 grid max-w-[560px] gap-4 font-geist md:hidden">
-        <PlanCard title="Lyrix Cloud" sub="For agencies and teams" col={1} className="bg-[#e7f1ea]">
+        <PlanCard title="Lyrix Cloud" sub="For anyone who wants it managed" col={1} className="bg-[#e7f1ea]">
           <Btn href="/register" className="w-full">Start with Cloud</Btn>
         </PlanCard>
         <PlanCard title="Self-hosted" sub="For developers" col={2} className="border border-line bg-cream">

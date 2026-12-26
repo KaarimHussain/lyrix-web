@@ -1,4 +1,7 @@
+import { supportEmail } from "@/lib/site";
 import { Btn } from "./ui";
+
+// Not shown anywhere: bring it back once Team Sync and a real team plan exist.
 
 const perks = ["Everything in Lyrix Cloud", "Advanced team setup and workspace guidance", "Priority support and implementation help", "A plan shaped around your organization"];
 
@@ -20,7 +23,7 @@ export function TeamsBand() {
         </div>
         <div className="flex flex-col items-start gap-3 md:items-end">
           <p className="text-[40px] font-semibold leading-none tracking-[-0.04em]">Custom</p>
-          <Btn href="mailto:kaarim.dev@gmail.com?subject=Lyrix%20Cloud%20for%20Teams" tone="inverse">Talk to us</Btn>
+          <Btn href={`mailto:${supportEmail}?subject=Lyrix%20Cloud%20for%20Teams`} tone="inverse">Talk to us</Btn>
         </div>
       </div>
     </section>

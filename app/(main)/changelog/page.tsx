@@ -28,8 +28,21 @@ type Release = {
 const releases: Release[] = [
     {
         version: "Lyrix Cloud",
-        date: "October 2026",
+        date: "December 2026",
         tag: "Latest",
+        icon: Cloud,
+        summary: "A new address, a redesigned dashboard and SEO tools for every page.",
+        changes: [
+            { type: "new", text: "Lyrix Cloud now lives at app.uselyrix.com" },
+            { type: "new", text: "SEO tools: page scores, a list of what to fix, Google and social previews, and Fill with AI" },
+            { type: "new", text: "Search every site and page with Ctrl+K, plus keyboard shortcuts across the dashboard" },
+            { type: "improved", text: "Redesigned dashboard, forms inbox and Lyrix AI page" },
+            { type: "fixed", text: "Email addresses must be verified before signing in" },
+        ],
+    },
+    {
+        version: "Lyrix Cloud",
+        date: "October 2026",
         icon: Cloud,
         summary: "Lyrix Cloud is live: a hosted dashboard and editor for your sites, with Lyrix AI and the Plugin Hub.",
         changes: [
@@ -50,7 +63,7 @@ const releases: Release[] = [
             { type: "new", text: "Landing page with Hero, Problem, Solution, Code Showcase, Philosophy, Roadmap Teaser, and CTA sections" },
             { type: "new", text: "Full docs site with sidebar navigation, dynamic slug pages, and prev/next navigation" },
             { type: "new", text: "Plugin marketplace with search, category filtering, and copy-to-install commands" },
-            { type: "new", text: "Pricing page with Community, Pro, and Enterprise tiers plus FAQ" },
+            { type: "new", text: "Pricing page and FAQ" },
             { type: "new", text: "Login and Register pages with GitHub OAuth UI, password strength indicator" },
             { type: "new", text: "404 page with terminal-style error display" },
             { type: "new", text: "Roadmap page with Kanban-style Shipped / In Progress / Planned columns" },
@@ -135,7 +148,7 @@ export default function ChangelogPage() {
                 <ol className="relative mx-auto max-w-[900px]">
                     <span aria-hidden className="absolute top-3 bottom-3 left-[7px] w-px bg-line max-md:hidden" />
                     {releases.map((release, i) => (
-                        <li key={release.version} className="reveal relative grid gap-6 pb-16 last:pb-0 md:grid-cols-[16px_180px_1fr] md:gap-8">
+                        <li key={release.version + release.date} className="reveal relative grid gap-6 pb-16 last:pb-0 md:grid-cols-[16px_180px_1fr] md:gap-8">
                             <span className={`mt-2 size-[15px] rounded-full border-2 max-md:hidden ${i === 0 ? "border-leaf bg-leaf shadow-[0_0_0_5px_#ddefe3]" : "border-line bg-paper"}`} />
                             <div>
                                 <p className="flex items-center gap-2.5">

@@ -5,7 +5,7 @@ import { VisualEditorDetails } from "@/components/landing/features/VisualEditorD
 
 export const metadata: Metadata = {
   title: "Visual Editor",
-  description: "Compose pages visually without losing control over the code.",
+  description: "Drag and drop 32 widgets, reusable blocks and version history, with desktop, tablet and mobile views.",
 };
 
 export default function VisualEditorPage() {
@@ -17,7 +17,7 @@ export default function VisualEditorPage() {
       text="Compose pages visually without losing control over the code. Lyrix's Visual Editor bridges the gap between developers and content creators."
       primary={{ label: "Try the Editor", href: "/register" }}
       points={[
-        { Icon: LayoutTemplate, title: "Code-First Blocks", text: "Every visual element maps directly to your React components, keeping your codebase clean and predictable." },
+        { Icon: LayoutTemplate, title: "Reusable Blocks", text: "Save a section once and use it on any page. Edit it in one place and every page updates." },
         { Icon: Move, title: "True Drag & Drop", text: "Rearrange sections, adjust layouts, and see changes in real-time, exactly as your users will see them." },
         { Icon: Layers, title: "Nested Composition", text: "Build complex, responsive layouts by nesting blocks within slots, giving you unlimited design flexibility." },
       ]}

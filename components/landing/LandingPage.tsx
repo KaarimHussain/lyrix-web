@@ -5,6 +5,7 @@ import { BackedBy } from "./BackedBy";
 import { RunItYourWay } from "./RunItYourWay";
 import { Features } from "./Features";
 import { LyrixAI } from "./LyrixAI";
+import { CloudFeatures } from "./CloudFeatures";
 import { Platform } from "./Platform";
 import { Details } from "./Details";
 import { Pricing } from "./Pricing";
@@ -21,6 +22,7 @@ export default function LandingPage() {
       <RunItYourWay />
       <Features />
       <LyrixAI />
+      <CloudFeatures />
       <Platform />
       <Details />
       <Pricing />

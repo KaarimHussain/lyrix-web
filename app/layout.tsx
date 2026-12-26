@@ -53,12 +53,12 @@ export const metadata: Metadata = {
   applicationName: "Lyrix",
   metadataBase: new URL(siteUrl),
   alternates: {
-    canonical: "/",
+    canonical: "./", // each page's own address; "/" would tell Google every page is a copy of the home page
   },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: `${siteUrl}/`,
+    url: "./",
     siteName: "Lyrix",
     title: "Lyrix - AI-Powered Visual Block Editor for Next.js",
     description:
@@ -120,11 +120,11 @@ export default function RootLayout({
         "name": "Lyrix",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Any",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        },
+        "offers": [
+          { "@type": "Offer", "name": "Cloud Free", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Cloud Pro, monthly", "price": "19", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Cloud Pro, yearly", "price": "180", "priceCurrency": "USD" }
+        ],
         "description": "Lyrix is an open-source, code-first visual block editor for Next.js."
       }
     ]

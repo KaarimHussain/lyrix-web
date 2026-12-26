@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/landing/LegalPage";
+import { companyName, supportEmail as EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Refund and Cancellation Policy",
@@ -7,14 +8,13 @@ export const metadata: Metadata = {
   alternates: { canonical: "/refund-policy" },
 };
 
-const EMAIL = "kaarim.dev@gmail.com";
 
 const sections = [
   {
     title: "Who handles payments",
     body: (
       <>
-        Lyrix Cloud is sold by Klyron Studio. Our order process is conducted by our online reseller Paddle.com, which is the Merchant of Record for all
+        Lyrix Cloud is sold by {companyName}. Our order process is conducted by our online reseller Paddle.com, which is the Merchant of Record for all
         orders. Paddle handles payments, invoices, sales tax and refunds on our behalf.
       </>
     ),
@@ -36,7 +36,7 @@ const sections = [
     body: (
       <>
         Email <a href={`mailto:${EMAIL}`} className="text-leaf underline underline-offset-4">{EMAIL}</a> with the email address on your account and your
-        order number (it's on the receipt Paddle emailed you). You can also contact Paddle directly through the link on that receipt. Approved refunds are
+        order number (it&apos;s on the receipt Paddle emailed you). You can also contact Paddle directly through the link on that receipt. Approved refunds are
         returned to the original payment method; how long they take to appear depends on your bank or card provider.
       </>
     ),

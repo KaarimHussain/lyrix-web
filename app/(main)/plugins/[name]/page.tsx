@@ -64,7 +64,7 @@ export default async function PluginDetailsPage({ params }: { params: Promise<{ 
         <section className="mt-10 border-t border-line pt-8">
           <h2 className="text-lg font-semibold text-ink">Install</h2>
           <p className="mt-2 text-[15px] leading-[1.55] text-stone">
-            {latest?.cloudApproved ? "Install it from your site's Plugins page on Lyrix Cloud." : "Self-hosted only for now. The Lyrix CLI will install it into your plugins folder."}
+            {latest?.cloudApproved ? "Install it from your site's Plugins page on Lyrix Cloud." : "Not available on Lyrix Cloud yet."}
           </p>
         </section>
 

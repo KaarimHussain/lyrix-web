@@ -1,28 +1,28 @@
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/landing/LegalPage";
+import { companyName, supportEmail as EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Terms and Services",
   description: "The terms for using Lyrix and Lyrix Cloud, including plans, billing and cancellation.",
 };
 
-const EMAIL = "kaarim.dev@gmail.com";
 const link = (href: string, text: string) => <a href={href} className="text-leaf underline underline-offset-4">{text}</a>;
 
 const sections = [
   {
     title: "Who we are",
-    body: <>Lyrix and Lyrix Cloud are provided by Klyron Studio (&quot;we&quot;, &quot;us&quot;). You can reach us at {link(`mailto:${EMAIL}`, EMAIL)}.</>,
+    body: <>Lyrix and Lyrix Cloud are provided by {companyName}, based in Pakistan (&quot;we&quot;, &quot;us&quot;). You can reach us at {link(`mailto:${EMAIL}`, EMAIL)}.</>,
   },
   { title: "Acceptance of terms", body: "By creating an account or using Lyrix, you agree to these terms. If you do not agree, do not use the service." },
   {
     title: "The service",
-    body: "Lyrix is a visual website builder. Lyrix Cloud is the hosted version: you build and edit websites in a drag-and-drop editor, with reusable blocks, themes, forms, plugins and Lyrix AI, an assistant that drafts pages and copy. The self-hosted Lyrix starter is open source under the MIT License and is not covered by the payment terms below.",
+    body: "Lyrix is a visual website builder. Lyrix Cloud is the hosted version: you build and edit websites in a drag-and-drop editor, with reusable blocks, version history, themes, forms, SEO tools, plugins and Lyrix AI, an assistant that drafts pages and copy. Features marked coming soon on our website, such as public hosting for Cloud sites, are not part of the service until we release them. The self-hosted Lyrix starter is open source under the MIT License and is not covered by the payment terms below.",
   },
   { title: "Accounts and security", body: "You must give accurate details when you sign up and keep your login secure. You are responsible for all activity under your account. Tell us straight away if you think your account has been accessed without permission." },
   {
     title: "Plans and pricing",
-    body: "Lyrix Cloud has a free plan and a paid Pro plan. Pro costs $12 per month billed monthly, or $120 per year billed yearly ($10 per month). Pro includes 1,000 Lyrix AI credits each month; the free plan includes 100. Extra AI credits are sold as one-off top-ups of 400 credits for $5. Prices are in US dollars; sales tax or VAT is added where required. We will give you notice before any price change affects your subscription.",
+    body: "Lyrix Cloud has a free plan and a paid Pro plan. Pro costs $19 per month billed monthly, or $180 per year billed yearly ($15 per month). Both plans include the same features. Pro includes 1,000 Lyrix AI credits each month; the free plan includes 20. Extra AI credits are sold as one-off top-ups of 400 credits for $5. Prices are in US dollars; sales tax or VAT is added where required. We will give you notice before any price change affects your subscription.",
   },
   {
     title: "Payments and our reseller",
@@ -50,9 +50,10 @@ const sections = [
     body: "Do not use Lyrix to break the law, infringe others' rights, send spam, host malware or phishing pages, publish harmful or abusive content, or interfere with the service or other users. Plugins you publish to the Plugin Hub must follow the same rules and pass our review.",
   },
   { title: "Suspension and termination", body: "We may suspend or close accounts that break these terms. You can stop using Lyrix and close your account at any time by contacting us." },
-  { title: "Intellectual property", body: "The Lyrix name, branding, website and Lyrix Cloud software belong to Klyron Studio, except the open-source parts released under their own licences." },
+  { title: "Intellectual property", body: "The Lyrix name, branding, website and Lyrix Cloud software belong to the company named above, except the open-source parts released under their own licences." },
   { title: "Disclaimer of warranties", body: "The service is provided as-is and as-available, without warranties of any kind, to the fullest extent allowed by law." },
   { title: "Limitation of liability", body: "To the extent permitted by law, we are not liable for indirect, incidental or consequential damages, and our total liability is limited to the amount you paid us in the 12 months before the claim." },
+  { title: "Governing law", body: "These terms are governed by the laws of Pakistan. This does not take away any protection you have under the consumer laws of the country you live in." },
   { title: "Changes to these terms", body: "We may update these terms. If a change is significant, we will tell you by email or in the dashboard before it takes effect. Continuing to use Lyrix after that means you accept the new terms." },
 ];
 
@@ -62,7 +63,7 @@ export default function TermsPage() {
       title="Terms and"
       accent="services."
       intro="These terms govern your access to and use of Lyrix and Lyrix Cloud, including plans, billing and cancellation."
-      updated="November 30, 2026"
+      updated="December 26, 2026"
       sections={sections}
     />
   );

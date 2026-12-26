@@ -115,9 +115,9 @@ export default function MarketingNav() {
     >
       <div className={s.bar}>
         <Link href="/" className={`${s.brand} ${scrolled ? s.tucked : ""}`} aria-label="Lyrix home" onClick={close}>
-          <Image src="/images/Logo.png" alt="" width={71} height={71} priority />
+          <Image src="/images/Logo-Mark.svg" alt="" width={38} height={44} priority unoptimized />
           <span className={s.wordmark} aria-hidden>
-            <span>Lyrix</span>
+            <span><Image src="/images/Logo-Wordmark.svg" alt="" width={88} height={44} priority unoptimized /></span>
           </span>
         </Link>
         <nav className={s.desktop} aria-label="Main navigation">

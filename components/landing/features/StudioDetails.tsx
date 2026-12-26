@@ -90,7 +90,7 @@ export function StudioDetails() {
         <div className="mx-auto max-w-[1160px]">
           <Heading
             dark
-            kicker="Inside /lx-admin"
+            kicker="Self-hosted: inside /lx-admin"
             title="Your project's"
             accent="home base."
             text="Studio is the dashboard that ships with your project. Sign in with your project ID, see every page and block in one list, and open any of them in the editor."
@@ -105,7 +105,7 @@ export function StudioDetails() {
             kicker="Four sections"
             title="Everything,"
             accent="one sidebar away."
-            text="Pages and Blocks are ready today. AI and Site settings are on the way."
+            text="In the self-hosted version, Pages and Blocks are ready today. AI and Site settings are on the way there; Lyrix Cloud already has both."
           />
           <div className="reveal-group mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {tabs.map(({ Icon, label, text, live }) => (

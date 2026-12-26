@@ -16,6 +16,7 @@ export function Details() {
       <h2 className="reveal text-center text-[clamp(2.25rem,4.6vw,3.5rem)] font-semibold leading-none tracking-[-0.04em] text-ink">
         Small details, <Accent><span className="text-[1.13em]">done right.</span></Accent>
       </h2>
+      <p className="reveal mx-auto mt-[18px] max-w-[560px] text-center text-[19px] leading-[1.4] text-stone">What you get when you self-host the open-source version.</p>
       <div className="reveal-group mx-auto mt-[72px] grid max-w-[1160px] gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
         {details.map(({ Icon, bg, fg, title, text }) => (
           <div key={title} className="max-w-[330px]">

@@ -11,7 +11,7 @@ const cards = [
   { theme: "blue", image: "editor", mock: <EditorMock />, label: "Visual editor", title: "Drag. Drop.\nDone.", text: "Compose full pages from ready-made widgets — heroes, feature grids, tabs, testimonials and more — on a live canvas." },
   { theme: "blue", image: "blocks", mock: <BlocksMock />, label: "Reusable blocks", title: "Build it once.\nUse it anywhere.", text: "Save a section as a block and drop it on any page. Edit it in one place and every page updates." },
   { theme: "green", image: "rendering", mock: <RenderMock />, label: "Native rendering", title: "Server-side,\nnot iframes.", text: "Pages are JSON that Lyrix turns into real React on the server. Fast to load, friendly to search." },
-  { theme: "green", image: "lockin", mock: <RepoMock />, label: "No lock-in", title: "Your code.\nYour content.", text: "Pages and blocks are plain files in your repo. Review them in git and take them anywhere." },
+  { theme: "green", image: "lockin", mock: <RepoMock />, label: "No lock-in", title: "Your code.\nYour content.", text: "Self-host Lyrix and your pages and blocks are plain files in your repo. Review them in git and take them anywhere." },
 ] as const;
 
 export function Features() {

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { Accent, Btn } from "./ui";
 
@@ -13,11 +14,11 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
         <button aria-pressed={!yearly} onClick={() => setYearly(false)} className={`rounded-full px-[22px] py-[9px] ${yearly ? "font-medium text-stone" : "bg-white font-semibold text-ink"}`}>Monthly</button>
         <button aria-pressed={yearly} onClick={() => setYearly(true)} className={`flex items-center gap-2 rounded-full px-[22px] py-[9px] ${yearly ? "bg-white font-semibold text-ink" : "font-medium text-stone"}`}>
           Yearly
-          <span className="rounded-full bg-mint px-2 py-[3px] text-xs font-semibold text-leaf">2 months free</span>
+          <span className="rounded-full bg-mint px-2 py-[3px] text-xs font-semibold text-leaf">Save $48</span>
         </button>
       </div>
 
-      <div className="reveal-group mx-auto mt-10 grid max-w-[820px] gap-5 md:grid-cols-2">
+      <div className="reveal-group mx-auto mt-10 grid max-w-[1160px] gap-5 lg:grid-cols-3">
         <Plan
           name="Self-hosted"
           price="Free"
@@ -25,18 +26,38 @@ export function Pricing({ heading = true }: { heading?: boolean }) {
           note="Open source, MIT licensed."
           className="border border-line bg-cream"
           cta={<Btn href="https://github.com/KaarimHussain/lyrix-starter" tone="secondary" className="w-full">View on GitHub</Btn>}
-          features={["Visual editor, block registry and native renderer", "Local content storage (.lyrix.db)", "Admin login and page editor at /lx-admin", "Self-host anywhere with the starter template"]}
+          features={["Page editor, reusable blocks and native renderer", "Pages and blocks saved as files in your project", "Renderer code you can read and change", "Self-host anywhere with the starter template"]}
         />
         <Plan
-          name="Cloud"
-          price={yearly ? "$10" : "$12"}
+          name="Cloud Free"
+          price="$0"
+          per="/ month"
+          note="No card needed."
+          className="border border-line bg-cream"
+          cta={<Btn href="/register" tone="secondary" className="w-full">Start for free</Btn>}
+          features={["Dashboard, visual editor and version history", "Theme editor, forms, SEO tools and image library", "Plugin Hub with reviewed plugins", "20 Lyrix AI credits a month, to try it out"]}
+        />
+        <Plan
+          name="Cloud Pro"
+          price={yearly ? "$15" : "$19"}
           per={yearly ? "/ month, billed yearly" : "/ month, billed monthly"}
-          note={yearly ? "Or $12 / month, billed monthly." : "Or $10 / month, billed yearly."}
+          note={yearly ? "$180 charged once a year. Or $19 billed monthly." : "Or $180 a year, which is $15 a month."}
           className="bg-[#f1eee7]"
-          cta={<Btn href="/register" className="w-full">Start with Cloud</Btn>}
-          features={["Visual page and block editor with version history", "Lyrix AI with 1,000 credits a month (extra: 400 for $5)", "Plugin Hub with reviewed plugins", "Theme editor, forms and media uploads"]}
+          cta={<Btn href="/register" className="w-full">Get Cloud Pro</Btn>}
+          features={["Everything in Cloud Free", "1,000 Lyrix AI credits a month, 50 times the free plan", "Cancel any time and keep Pro until the period ends", "14-day refund policy"]}
         />
       </div>
+
+      <div className="reveal mx-auto mt-5 flex max-w-[1160px] flex-wrap items-baseline justify-between gap-x-8 gap-y-2 rounded-[22px] border border-line bg-cream px-8 py-6">
+        <p className="text-[17px] font-semibold text-ink">Extra AI credits: 400 for $5</p>
+        <p className="text-sm text-stone">A one-time purchase on any Cloud plan. Bought credits don&apos;t expire while your account is open.</p>
+      </div>
+      <p className="reveal mx-auto mt-6 max-w-[760px] text-center text-[13px] leading-[1.6] text-stone">
+        Prices are in US dollars. Sales tax or VAT may be added at checkout. Paid plans renew automatically until you cancel. Payments are handled by
+        Paddle, our Merchant of Record. See the <Link href="/terms-and-services" className="text-leaf underline underline-offset-4">Terms</Link>,{" "}
+        <Link href="/refund-policy" className="text-leaf underline underline-offset-4">Refund policy</Link> and{" "}
+        <Link href="/privacy-policy" className="text-leaf underline underline-offset-4">Privacy policy</Link>.
+      </p>
     </section>
   );
 }

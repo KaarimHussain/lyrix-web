@@ -1,289 +1,140 @@
 export type DocPage = {
-    title: string;
-    badge?: string;
-    description: string;
-    sections: {
-        heading: string;
-        body: string;
-        code?: string;
-        lang?: string;
-    }[];
-    prev?: { label: string; slug: string };
-    next?: { label: string; slug: string };
+  title: string;
+  group: string;
+  description: string;
+  sections: { heading: string; body: string; code?: string; lang?: string }[];
 };
 
+// The order here is the order of the sidebar and the previous/next links.
+// Describe only what works: Cloud facts come from lyrix-cloud, self-hosted facts from lyrix-starter.
 export const docs: Record<string, DocPage> = {
-    introduction: {
-        title: "Introduction",
-        badge: "Getting Started",
-        description:
-            "Lyrix is an open-source, code-first CMS and visual block editor built natively for Next.js. No lock-in, no black boxes.",
-        sections: [
-            {
-                heading: "What is Lyrix?",
-                body: "Lyrix lets you define reusable content blocks directly in TypeScript or JavaScript. Pages are composed visually using those blocks while staying fully owned, versioned, and rendered inside your Next.js app.",
-            },
-            {
-                heading: "Why not just use another headless CMS?",
-                body: "Most headless CMS platforms introduce complex schemas, vendor lock-in, and an abstraction layer between your code and your content. Lyrix removes all of that — your blocks are React components, your pages are JSON, and rendering is 100% yours.",
-            },
-            {
-                heading: "Core Philosophy",
-                body: "Developers should own their content structure as much as they own their code. If you can build a React component, you can build a Lyrix block.",
-                code: `// A Lyrix block is just a component
-export const HeroBlock = defineBlock({
-  name: "Hero",
-  schema: {
-    title: { type: "string", required: true },
-    subtitle: { type: "string" },
+  introduction: {
+    title: "Introduction",
+    group: "Getting started",
+    description: "Lyrix is a visual website builder and CMS for Next.js, with an AI assistant built in.",
+    sections: [
+      { heading: "What you can do with it", body: "Build pages by dragging widgets onto a canvas, save sections as reusable blocks, and set your fonts and colors once for the whole site. Pages are stored as structured data and turned into real React on the server, not shown in an iframe." },
+      { heading: "Lyrix Cloud", body: "The hosted version at app.uselyrix.com. It includes the dashboard, visual editor, version history, theme editor, forms, SEO tools, image library, Lyrix AI and the Plugin Hub. There is a free plan. Public hosting for Cloud sites is coming soon." },
+      { heading: "Self-hosted Lyrix", body: "An open-source Next.js starter with a smaller version of the editor. Pages and blocks are files in your own project. It doesn't include Lyrix AI, plugins, forms or version history yet." },
+    ],
   },
-  render: ({ title, subtitle }) => (
-    <section className="py-24">
-      <h1>{title}</h1>
-      {subtitle && <p>{subtitle}</p>}
-    </section>
-  ),
-});`,
-                lang: "tsx",
-            },
-        ],
-        next: { label: "Installation", slug: "installation" },
-    },
-    installation: {
-        title: "Installation",
-        badge: "Getting Started",
-        description: "Get Lyrix up and running in your Next.js project in under 5 minutes.",
-        sections: [
-            {
-                heading: "Requirements",
-                body: "Lyrix requires Node.js 18+, Next.js 14+ with App Router, and TypeScript (recommended).",
-            },
-            {
-                heading: "Create a new Lyrix project",
-                body: "The fastest way to get started is using the Lyrix CLI scaffolder. This sets up a full Next.js project with Lyrix pre-configured.",
-                code: `npx create-lyrix-app my-project
-cd my-project
-npm run dev`,
-                lang: "bash",
-            },
-            {
-                heading: "Add to an existing project",
-                body: "You can also install Lyrix into an existing Next.js app manually.",
-                code: `npm install @lyrix/core @lyrix/renderer`,
-                lang: "bash",
-            },
-        ],
-        prev: { label: "Introduction", slug: "introduction" },
-        next: { label: "Quick Start", slug: "quick-start" },
-    },
-    "quick-start": {
-        title: "Quick Start",
-        badge: "Getting Started",
-        description: "Build and render your first Lyrix block in minutes.",
-        sections: [
-            {
-                heading: "Define your first block",
-                body: "Create a new file in your blocks directory and define a block using defineBlock().",
-                code: `// blocks/hero.tsx
-import { defineBlock } from "@lyrix/core";
-
-export const HeroBlock = defineBlock({
-  name: "Hero",
-  schema: {
-    title: { type: "string", required: true },
+  "cloud-start": {
+    title: "Create your first site",
+    group: "Lyrix Cloud",
+    description: "From a new account to your first published draft.",
+    sections: [
+      { heading: "1. Create an account", body: "Go to app.uselyrix.com and register with Google or your email address. If you use email, we send a 6-digit code to confirm it." },
+      { heading: "2. Add a site", body: "In the dashboard, choose New site and give it a name. Each site has its own pages, theme, forms and settings." },
+      { heading: "3. Edit a page", body: "Open Pages, pick a page and choose Edit. Drag widgets from the left panel onto the canvas, then click any element to change its content and style." },
+      { heading: "4. Save and publish", body: "Changes are kept as a draft until you publish the page. Publishing marks that version as the finished one. Showing Cloud sites to the public on their own address is coming soon." },
+    ],
   },
-  render: ({ title }) => (
-    <section className="py-24 text-center">
-      <h1 className="text-6xl font-bold">{title}</h1>
-    </section>
-  ),
-});`,
-                lang: "tsx",
-            },
-            {
-                heading: "Render a page",
-                body: "Use LyrixRenderer to render a page from JSON data in any Next.js route.",
-                code: `// app/page.tsx
-import { LyrixRenderer } from "@lyrix/renderer";
-import { HeroBlock } from "@/blocks/hero";
-
-const page = {
-  blocks: [
-    { type: "Hero", props: { title: "Hello, Lyrix!" } },
-  ],
-};
-
-export default function Home() {
-  return <LyrixRenderer page={page} blocks={[HeroBlock]} />;
-}`,
-                lang: "tsx",
-            },
-        ],
-        prev: { label: "Installation", slug: "installation" },
-        next: { label: "What are Blocks?", slug: "blocks" },
-    },
-    blocks: {
-        title: "What are Blocks?",
-        badge: "Core Concepts",
-        description: "Blocks are the fundamental building unit of every Lyrix page.",
-        sections: [
-            {
-                heading: "Blocks are just components",
-                body: "A block is a typed, reusable React component with a declared schema. The schema defines what props the block accepts, which drives the visual editor's UI automatically.",
-            },
-            {
-                heading: "Block anatomy",
-                body: "Every block has three parts: a name, a schema, and a render function.",
-                code: `export const CardBlock = defineBlock({
-  name: "Card",
-  schema: {
-    title: { type: "string", required: true },
-    body: { type: "string" },
-    image: { type: "image" },
+  "cloud-editor": {
+    title: "The visual editor",
+    group: "Lyrix Cloud",
+    description: "Widgets, blocks, screen sizes and version history.",
+    sections: [
+      { heading: "Widgets", body: "There are 32, from headings, images and buttons to navbars, forms, galleries, carousels and pricing tables. Containers hold other widgets, so you can build columns and grids." },
+      { heading: "Blocks", body: "A block is a section you reuse, such as a header or footer. Edit the block once and every page using it updates." },
+      { heading: "Screen sizes", body: "Switch between desktop, tablet and mobile to check the page and change settings for one screen size only." },
+      { heading: "Version history", body: "Lyrix keeps earlier versions of each page. Open the history, look at one and restore it if you need it." },
+      { heading: "Shortcuts", body: "The most useful ones:", code: "Ctrl+S  Save draft\nCtrl+Z  Undo\nCtrl+Y  Redo\nCtrl+C  Copy\nCtrl+X  Cut\nCtrl+V  Paste\nCtrl+D  Duplicate\nCtrl+K  Command palette", lang: "keys" },
+    ],
   },
-  render: ({ title, body, image }) => (
-    <div className="rounded-xl border p-6">
-      {image && <img src={image.url} alt={title} />}
-      <h2>{title}</h2>
-      <p>{body}</p>
-    </div>
-  ),
-});`,
-                lang: "tsx",
-            },
-        ],
-        prev: { label: "Quick Start", slug: "quick-start" },
-        next: { label: "Pages & Composition", slug: "pages" },
-    },
-    pages: {
-        title: "Pages & Composition",
-        badge: "Core Concepts",
-        description: "Pages in Lyrix are serializable JSON structures composed of blocks.",
-        sections: [
-            {
-                heading: "A page is just data",
-                body: "Lyrix pages are plain JSON arrays of block references. This makes them easy to store, version, and transfer between environments.",
-                code: `{
-  "slug": "home",
-  "blocks": [
-    { "type": "Hero", "props": { "title": "Welcome" } },
-    { "type": "Features", "props": { "items": [...] } },
-    { "type": "CTA", "props": { "label": "Get Started" } }
+  "cloud-ai": {
+    title: "Lyrix AI and credits",
+    group: "Lyrix Cloud",
+    description: "Build and edit pages by describing what you want.",
+    sections: [
+      { heading: "The AI page", body: "Open Lyrix AI in a site and describe the page or change you want. It works with that site's own widgets, blocks, images and theme, and shows its plan as it goes. Always check the result before you publish." },
+      { heading: "Ask AI", body: "Select an element in the editor and use Ask AI to rewrite, shorten or redesign just that part." },
+      { heading: "Credits", body: "Each request uses credits, and bigger jobs use more. Your plan's credits refill at the start of each month and don't carry over. Extra credits you buy are used after them and don't expire while your account is open. See the Pricing page for the current amounts." },
+    ],
+  },
+  "cloud-tools": {
+    title: "Theme, forms and SEO",
+    group: "Lyrix Cloud",
+    description: "The tools that apply to your whole site.",
+    sections: [
+      { heading: "Theme", body: "Choose colors, fonts, spacing, corners and button styles in one place. Every page of the site follows them." },
+      { heading: "Forms", body: "Add the Form widget to a page and choose its fields. Messages appear on the site's Forms page, and we email you when one arrives." },
+      { heading: "SEO", body: "The SEO page scores each page and lists what to fix. Edit titles, descriptions and share images, or let Lyrix AI write them, and preview the result in Google and social posts." },
+      { heading: "Images", body: "Uploads can be up to 10 MB each. Lyrix makes smaller copies so pages load faster on phones." },
+    ],
+  },
+  "cloud-billing": {
+    title: "Plans and billing",
+    group: "Lyrix Cloud",
+    description: "Upgrade, buy credits, cancel or ask for a refund.",
+    sections: [
+      { heading: "Upgrade or buy credits", body: "Open Settings in the dashboard. You can move to Pro, billed monthly or yearly, or buy extra AI credits once. Paddle, our Merchant of Record, handles the payment and emails your receipt." },
+      { heading: "Cancel", body: "Choose Manage billing in Settings. You keep Pro until the end of the period you paid for, and your sites are not deleted." },
+      { heading: "Refunds", body: "You can ask for a refund within 14 days of a payment. The Refund Policy explains how it works for subscriptions and for credits." },
+    ],
+  },
+  installation: {
+    title: "Install the starter",
+    group: "Self-hosted",
+    description: "Create a Next.js project with the Lyrix editor and renderer inside.",
+    sections: [
+      { heading: "Create a project", body: "You need Node.js 20.9 or newer. This command downloads the open-source starter into a new folder and installs its packages.", code: "npx create-lyrix-app my-project\ncd my-project\nnpm run dev", lang: "bash" },
+      { heading: "Set the session secret", body: "The editor at /lx-admin signs its login cookie with this value. Put a random text of at least 32 characters in .env.local and restart the server.", code: "LX_ADMIN_SESSION_SECRET=your-long-random-text", lang: "bash" },
+      { heading: "Known issue: signing in to /lx-admin", body: "Editor sign-in for new self-hosted projects isn't working at the moment while we move it to the new Lyrix Cloud address. Rendering pages from their JSON files works. To use the visual editor today, start on Lyrix Cloud." },
+    ],
+  },
+  pages: {
+    title: "Pages and files",
+    group: "Self-hosted",
+    description: "Where a self-hosted project keeps its pages, blocks and theme.",
+    sections: [
+      { heading: "Folder structure", body: "Each page is a normal Next.js route with a JSON file next to it.", code: "app/\n  page.tsx            home route\n  lyrix-page.json     home content\n  about-us/\n    page.tsx          created by the editor\n    lyrix-page.json   written when you publish\n  lyrix-theme.css     your site's colors and fonts\nlx-components/        reusable blocks", lang: "text" },
+      { heading: "The page file", body: "A page has a title, a path and a list of elements. Each element has an id, a type and its settings.", code: `{
+  "version": 1,
+  "title": "Home",
+  "path": "/",
+  "elements": [
+    {
+      "id": "hero-1",
+      "type": "hero",
+      "props": { "title": "Build pages visually" }
+    }
   ]
-}`,
-                lang: "json",
-            },
-        ],
-        prev: { label: "What are Blocks?", slug: "blocks" },
-        next: { label: "Rendering Pipeline", slug: "rendering" },
-    },
-    rendering: {
-        title: "Rendering Pipeline",
-        badge: "Core Concepts",
-        description: "Lyrix renders pages natively inside Next.js — no iframes, no proxies.",
-        sections: [
-            {
-                heading: "How rendering works",
-                body: "LyrixRenderer takes your page JSON and your block registry, maps each block type to its React component, and renders the tree. It's fully compatible with React Server Components and App Router.",
-            },
-            {
-                heading: "Server vs Client blocks",
-                body: "By default, blocks are server components. If a block needs interactivity, add 'use client' at the top of the file just like any Next.js component.",
-                code: `"use client";
-
-import { defineBlock } from "@lyrix/core";
-import { useState } from "react";
-
-export const CounterBlock = defineBlock({
-  name: "Counter",
-  schema: {},
-  render: () => {
-    const [count, setCount] = useState(0);
-    return <button onClick={() => setCount(c => c + 1)}>{count}</button>;
+}`, lang: "json" },
+      { heading: "Addresses you can't use", body: "The page addresses api, lx-admin, _next, static and public are reserved." },
+    ],
   },
-});`,
-                lang: "tsx",
-            },
-        ],
-        prev: { label: "Pages & Composition", slug: "pages" },
-        next: { label: "create-lyrix-app", slug: "cli-create" },
-    },
-    "cli-create": {
-        title: "create-lyrix-app",
-        badge: "CLI Reference",
-        description: "Scaffold a new Lyrix project from scratch.",
-        sections: [
-            {
-                heading: "Usage",
-                body: "Run the following command to bootstrap a new project. You will be prompted for a project name and optional configuration.",
-                code: `npx create-lyrix-app [project-name]`,
-                lang: "bash",
-            },
-            {
-                heading: "Flags",
-                body: "--typescript (default true), --tailwind (default true), --app-router (default true), --no-install (skip npm install).",
-            },
-        ],
-        prev: { label: "Rendering Pipeline", slug: "rendering" },
-        next: { label: "lyrix add", slug: "cli-add" },
-    },
-    "cli-add": {
-        title: "lyrix add",
-        badge: "CLI Reference",
-        description: "Add a block or plugin to your project from the Lyrix registry.",
-        sections: [
-            {
-                heading: "Usage",
-                body: "The add command pulls a block or plugin from the official registry and drops it into your project.",
-                code: `lyrix add block hero-section
-lyrix add plugin @lyrix/auth-supabase`,
-                lang: "bash",
-            },
-        ],
-        prev: { label: "create-lyrix-app", slug: "cli-create" },
-        next: { label: "lyrix build", slug: "cli-build" },
-    },
-    "cli-build": {
-        title: "lyrix build",
-        badge: "CLI Reference",
-        description: "Validate and compile your block registry before production.",
-        sections: [
-            {
-                heading: "Usage",
-                body: "Run lyrix build before next build to typecheck all blocks and validate schemas.",
-                code: `lyrix build`,
-                lang: "bash",
-            },
-        ],
-        prev: { label: "lyrix add", slug: "cli-add" },
-        next: { label: "Plugin Overview", slug: "plugins-overview" },
-    },
-    "plugins-overview": {
-        title: "Plugin System Overview",
-        badge: "Plugin System",
-        description: "Extend the editor, the renderer and Lyrix AI with one TypeScript file. Live on Lyrix Cloud.",
-        sections: [
-            {
-                heading: "How plugins work",
-                body: "A plugin is one TypeScript file that exports a name, a version and a setup function. Inside setup it registers what it adds through the lyrix object. No proprietary DSL, just functions.",
-            },
-            {
-                heading: "What a plugin can add",
-                body: "Blocks editors can drop on any page (addBlock), commands in the editor's command palette (addCommand), field types for block settings (addField), tools Lyrix AI can call (addAiTool), HTML changes after rendering (transformRender), and hooks that run when a page is saved, published or rendered (on).",
-            },
-        ],
-        prev: { label: "lyrix build", slug: "cli-build" },
-        next: { label: "Creating a Plugin", slug: "plugins-create" },
-    },
-    "plugins-create": {
-        title: "Creating a Plugin",
-        badge: "Plugin System",
-        description: "Build your own Lyrix plugin in minutes.",
-        sections: [
-            {
-                heading: "Basic structure",
-                body: "A plugin is an object with a name, a version and a setup function. Types come from @lyrix/plugin; it is the only import allowed.",
-                code: `// hello-badge.ts
+  rendering: {
+    title: "How pages are rendered",
+    group: "Self-hosted",
+    description: "From a JSON file to React on the server.",
+    sections: [
+      { heading: "The route file", body: "The page's route loads its JSON and passes it to LyrixRenderer, a server component in your project. There is no iframe and no separate content server.", code: `import { LyrixRenderer } from "@/components/lyrix/lyrix-renderer";
+import { LyrixPageService } from "@/lib/lyrix-page-service";
+
+export default async function AboutUsPage() {
+  const pageService = new LyrixPageService();
+  const document = await pageService.getPageDocument("/about-us");
+
+  return <LyrixRenderer document={document} />;
+}`, lang: "tsx" },
+      { heading: "Make it yours", body: "The renderer is part of your project, in components/lyrix/lyrix-renderer.tsx. You can read it, change how a widget looks, or add to it." },
+    ],
+  },
+  "plugins-overview": {
+    title: "How plugins work",
+    group: "Plugins",
+    description: "Extend the editor, the renderer and Lyrix AI with one TypeScript file. On Lyrix Cloud.",
+    sections: [
+      { heading: "One file", body: "A plugin is one TypeScript file that exports a name, a version and a setup function. Inside setup it registers what it adds through the lyrix object." },
+      { heading: "What a plugin can add", body: "Blocks editors can drop on any page (addBlock), commands in the editor's command palette (addCommand), field types for block settings (addField), tools Lyrix AI can call (addAiTool), HTML changes after rendering (transformRender), and hooks that run when a page is saved, published or rendered (on)." },
+    ],
+  },
+  "plugins-create": {
+    title: "Create a plugin",
+    group: "Plugins",
+    description: "A small, complete example.",
+    sections: [
+      { heading: "Basic structure", body: "Lyrix reads the types from @lyrix/plugin when you upload the file. It is the only import allowed, and it isn't an npm package, so your own code editor may underline it.", code: `// hello-badge.ts
 import type { LyrixPlugin } from "@lyrix/plugin";
 
 export default {
@@ -301,85 +152,18 @@ export default {
       },
     });
   },
-} satisfies LyrixPlugin;`,
-                lang: "ts",
-            },
-        ],
-        prev: { label: "Plugin Overview", slug: "plugins-overview" },
-        next: { label: "Publishing", slug: "plugins-publish" },
-    },
-    "plugins-publish": {
-        title: "Publishing a Plugin",
-        badge: "Plugin System",
-        description: "Share your plugin through the Lyrix Plugin Hub.",
-        sections: [
-            {
-                heading: "Upload to the Plugin Hub",
-                body: "In Lyrix Cloud, open Plugins and upload your .ts file. Names use lowercase letters, digits and dashes, and a published version never changes, so bump the version for every update.",
-            },
-            {
-                heading: "Review",
-                body: "Every upload is checked for unsafe code (no eval, no Node APIs, no hidden or minified code; network access only to domains you declare) and reviewed by AI. The Lyrix team approves each version before it runs on Lyrix Cloud, where plugins run in an isolated sandbox.",
-            },
-        ],
-        prev: { label: "Creating a Plugin", slug: "plugins-create" },
-        next: { label: "defineBlock()", slug: "api-define-block" },
-    },
-    "api-define-block": {
-        title: "defineBlock()",
-        badge: "API Reference",
-        description: "The core function for registering a Lyrix block.",
-        sections: [
-            {
-                heading: "Signature",
-                body: "defineBlock accepts a config object and returns a typed block definition.",
-                code: `function defineBlock<T extends Schema>(config: {
-  name: string;
-  schema: T;
-  render: (props: InferSchema<T>) => React.ReactNode;
-}): BlockDefinition<T>`,
-                lang: "ts",
-            },
-        ],
-        prev: { label: "Publishing", slug: "plugins-publish" },
-        next: { label: "useLyrix()", slug: "api-use-lyrix" },
-    },
-    "api-use-lyrix": {
-        title: "useLyrix()",
-        badge: "API Reference",
-        description: "A React hook for accessing Lyrix context inside client blocks.",
-        sections: [
-            {
-                heading: "Usage",
-                body: "useLyrix() gives you access to the current page, editor state, and dispatch functions inside any client block.",
-                code: `"use client";
-import { useLyrix } from "@lyrix/core";
-
-export function EditableBlock() {
-  const { page, isEditing } = useLyrix();
-  return <div>{isEditing ? "Editing..." : page.slug}</div>;
-}`,
-                lang: "tsx",
-            },
-        ],
-        prev: { label: "defineBlock()", slug: "api-define-block" },
-        next: { label: "LyrixRenderer", slug: "api-renderer" },
-    },
-    "api-renderer": {
-        title: "LyrixRenderer",
-        badge: "API Reference",
-        description: "The top-level component that renders a Lyrix page from JSON.",
-        sections: [
-            {
-                heading: "Props",
-                body: "LyrixRenderer accepts a page object and a blocks array (your block registry).",
-                code: `<LyrixRenderer
-  page={pageJson}
-  blocks={[HeroBlock, CardBlock, CtaBlock]}
-/>`,
-                lang: "tsx",
-            },
-        ],
-        prev: { label: "useLyrix()", slug: "api-use-lyrix" },
-    },
+} satisfies LyrixPlugin;`, lang: "ts" },
+    ],
+  },
+  "plugins-publish": {
+    title: "Publish a plugin",
+    group: "Plugins",
+    description: "Share your plugin through the Lyrix Plugin Hub.",
+    sections: [
+      { heading: "Upload", body: "In Lyrix Cloud, open Plugins and upload your .ts file. Names use lowercase letters, digits and dashes. A published version never changes, so raise the version number for every update." },
+      { heading: "Review", body: "Every upload is checked for unsafe code (no eval, no Node APIs, no hidden or minified code; network access only to domains you declare) and reviewed by AI. The Lyrix team approves each version before it runs on Lyrix Cloud, where plugins run in an isolated sandbox." },
+    ],
+  },
 };
+
+export const docSlugs = Object.keys(docs);

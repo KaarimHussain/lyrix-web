@@ -1,30 +1,32 @@
 import { notFound } from "next/navigation";
-import { docs } from "@/lib/docs";
+import { docs, docSlugs } from "@/lib/docs";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
 export function generateStaticParams() {
-    return Object.keys(docs).map((slug) => ({ slug }));
+    return docSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const doc = docs[slug];
     if (!doc) return {};
-    return { title: doc.title };
+    return { title: doc.title, description: doc.description };
 }
 
 export default async function DocPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params;
     const doc = docs[slug];
     if (!doc) notFound();
+    const at = docSlugs.indexOf(slug);
+    const [prev, next] = [docSlugs[at - 1], docSlugs[at + 1]].map((s) => (s ? { slug: s, label: docs[s].title } : null));
 
     return (
         <article className="max-w-3xl">
             <div className="mb-10">
-                {doc.badge && (
+                {doc.group && (
                     <span className="inline-flex items-center text-[11px] font-mono font-bold uppercase tracking-widest text-primary mb-3">
-                        {doc.badge}
+                        {doc.group}
                     </span>
                 )}
                 <h1 className="font-display text-4xl md:text-5xl font-bold tracking-tight text-foreground mb-4">
@@ -74,29 +76,29 @@ export default async function DocPage({ params }: { params: Promise<{ slug: stri
                 ))}
             </div>
 
-            {(doc.prev || doc.next) && (
+            {(prev || next) && (
                 <div className="mt-16 pt-8 border-t border-border flex items-center justify-between gap-4">
-                    {doc.prev ? (
+                    {prev ? (
                         <Link
-                            href={`/docs/${doc.prev.slug}`}
+                            href={`/docs/${prev.slug}`}
                             className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
                         >
                             <ArrowLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
                             <div className="flex flex-col">
                                 <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">Previous</span>
-                                <span className="font-medium">{doc.prev.label}</span>
+                                <span className="font-medium">{prev.label}</span>
                             </div>
                         </Link>
                     ) : <div />}
 
-                    {doc.next && (
+                    {next && (
                         <Link
-                            href={`/docs/${doc.next.slug}`}
+                            href={`/docs/${next.slug}`}
                             className="group flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors text-right"
                         >
                             <div className="flex flex-col">
                                 <span className="text-[10px] font-mono uppercase tracking-widest text-muted-foreground/60">Next</span>
-                                <span className="font-medium">{doc.next.label}</span>
+                                <span className="font-medium">{next.label}</span>
                             </div>
                             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                         </Link>
