@@ -24,7 +24,7 @@ export const docs: Record<string, DocPage> = {
     description: "From a new account to your first live site.",
     sections: [
       { heading: "1. Create an account", body: "Go to app.uselyrix.com and register with Google or your email address. If you use email, we send a 6-digit code to confirm it." },
-      { heading: "2. Add a site", body: "In the dashboard, choose New site and give it a name. Each site has its own pages, theme, forms and settings." },
+      { heading: "2. Add a site", body: "In the dashboard, choose New site and give it a name. Each site has its own pages, theme, forms and settings. The free plan includes one site; Pro lets you add more." },
       { heading: "3. Edit a page", body: "Open Pages, pick a page and choose Edit. Drag widgets from the left panel onto the canvas, then click any element to change its content and style." },
       { heading: "4. Publish the page", body: "Changes are kept as a draft until you publish the page. Visitors only ever see the published version." },
       { heading: "5. Put the site online", body: "On the site's overview, turn on Published. The site gets its own address, like your-site.uselyrix.com, and opens for everyone after about a minute. You can change the address in Settings. Turn Published off to take the site down. With Pro you can use a domain you already own: open the site's Settings, type it under Your own domain, and add the two DNS records it shows where you bought the domain. Lyrix sets up HTTPS once they work." },

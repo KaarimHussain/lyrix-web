@@ -22,7 +22,7 @@ const sections = [
   { title: "Accounts and security", body: "You must give accurate details when you sign up and keep your login secure. You are responsible for all activity under your account. Tell us straight away if you think your account has been accessed without permission." },
   {
     title: "Plans and pricing",
-    body: "Lyrix Cloud has a free plan and a paid Pro plan. Pro costs $19 per month billed monthly, or $180 per year billed yearly ($15 per month). Pro includes everything in the free plan, plus connecting your own domain and 1,000 Lyrix AI credits each month; the free plan includes 20. If Pro ends, your site stays online at its uselyrix.com address and your own domain forwards to it. Extra AI credits are sold as one-off top-ups of 400 credits for $5. Prices are in US dollars; sales tax or VAT is added where required. We will give you notice before any price change affects your subscription.",
+    body: "Lyrix Cloud has a free plan and a paid Pro plan. Pro costs $19 per month billed monthly, or $180 per year billed yearly ($15 per month). The free plan includes one site. Pro includes everything in the free plan, plus more sites, connecting your own domain and 1,000 Lyrix AI credits each month; the free plan includes 20. If Pro ends, your sites stay online at their uselyrix.com addresses and your own domains forward to them, but you can’t create another site while you have one or more. Extra AI credits are sold as one-off top-ups of 400 credits for $5. Prices are in US dollars; sales tax or VAT is added where required. We will give you notice before any price change affects your subscription.",
   },
   {
     title: "Payments and our reseller",

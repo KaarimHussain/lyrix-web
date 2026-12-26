@@ -3,7 +3,7 @@ import { Accent, Pill } from "./ui";
 
 // Only what works in lyrix-cloud today. Update this list when the app changes.
 const items = [
-  { Icon: FileText, title: "Sites and hosting", text: "Run several sites from one dashboard. Publish each at its own address, like your-site.uselyrix.com, with HTTPS included." },
+  { Icon: FileText, title: "Sites and hosting", text: "Publish your site at its own address, like your-site.uselyrix.com, with HTTPS included. Pro runs several sites from one dashboard." },
   { Icon: Blocks, title: "Visual editor", text: "Drag and drop 32 widgets, from heroes and navbars to galleries and pricing tables, with desktop, tablet and mobile views." },
   { Icon: History, title: "Drafts and history", text: "Edits stay in a draft until you publish. Look back through earlier versions and restore one." },
   { Icon: Palette, title: "Theme editor", text: "Set colors, fonts, spacing and button styles once for the whole site." },
@@ -23,7 +23,7 @@ export function CloudFeatures() {
           Everything you <Accent><span className="text-[1.13em]">get.</span></Accent>
         </h2>
         <p className="mt-[18px] text-[19px] leading-[1.4] text-stone">
-          Every feature below is in both Cloud plans. Pro adds your own domain and more Lyrix AI credits.
+          Every feature below is in both Cloud plans. Pro adds more sites, your own domain and more Lyrix AI credits.
         </p>
       </header>
       <ul className="reveal-group mx-auto mt-14 grid max-w-[1160px] gap-5 sm:grid-cols-2 lg:grid-cols-3">
