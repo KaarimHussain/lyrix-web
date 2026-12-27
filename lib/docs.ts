@@ -80,7 +80,8 @@ export const docs: Record<string, DocPage> = {
     sections: [
       { heading: "Create a project", body: "You need Node.js 20.9 or newer. This command downloads the open-source starter into a new folder and installs its packages.", code: "npx create-lyrix-app my-project\ncd my-project\nnpm run dev", lang: "bash" },
       { heading: "Set the session secret", body: "The editor at /lx-admin signs its login cookie with this value. Put a random text of at least 32 characters in .env.local and restart the server.", code: "LX_ADMIN_SESSION_SECRET=your-long-random-text", lang: "bash" },
-      { heading: "Known issue: signing in to /lx-admin", body: "Editor sign-in for new self-hosted projects isn't working at the moment while we move it to the new Lyrix Cloud address. Rendering pages from their JSON files works. To use the visual editor today, start on Lyrix Cloud." },
+      { heading: "Sign in to the editor", body: "Create a site on Lyrix Cloud (the free plan is enough) and open its Settings. Under Self-hosted editor you find the project ID and set a password. Then open /lx-admin in your own project and sign in with both. Your pages stay in your project; Lyrix Cloud only checks the sign-in." },
+      { heading: "Projects made before December 27, 2026", body: "Older projects still check the sign-in at an address that no longer works. Replace everything in static/data.ts with this line and restart the server.", code: "export const LYRIX_SERVER_URL = \"https://app.uselyrix.com\";", lang: "ts" },
     ],
   },
   pages: {
